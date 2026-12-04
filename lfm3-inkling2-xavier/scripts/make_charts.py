@@ -247,53 +247,80 @@ def build_summary_json() -> dict:
 
 
 def chart0_headline(data: dict) -> None:
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.5, 4.9), layout="constrained", gridspec_kw={"width_ratios": [1.45, 1]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.8, 5.1), layout="constrained", gridspec_kw={"width_ratios": [1.18, 1.0]})
     perf = data["perf"]
+    omni = data["omni"]
     ink2 = data["ink2"]
 
-    buckets = [
-        ("LFM3-1.7B\nDSpark c=1", lambda st: perf[f"lfm3-17b-{st}-dspark"]["code_T0.0_c1"]["agg_decode_tps_med"]),
-        ("LFM3-1.7B\nDSpark c=4", lambda st: perf[f"lfm3-17b-{st}-dspark"]["code_T0.0_c4"]["agg_decode_tps_med"]),
-        ("LFM3-1.7B\nDSpark c=8", lambda st: perf[f"lfm3-17b-{st}-dspark"]["code_T0.0_c8"]["agg_decode_tps_med"]),
-        ("LFM3-1.7B\nNoDraft c=8", lambda st: perf[f"lfm3-17b-{st}-nodraft"]["code_T0.0_c8"]["agg_decode_tps_med"]),
-        ("Inkling-2 HI2\nDSpark c=1", lambda st: next(r["dec_tps"] for r in ink2["decode"][st] if r["i4"] == 0 and r["case"] == "pp1024" and r["mode"] == "dspark")),
-    ]
     stacks = [("stock", "Stock CUDA 12.6", STACK_COLORS["stock"]), ("vf", "volta-forever 13.0", STACK_COLORS["vf"]), ("nvdrv", "nvdriver Rust Shim", STACK_COLORS["nvdrv"])]
-    x = np.arange(len(buckets))
-    w = 0.25
-    ymax = 0.0
-    for idx, (st, label, col) in enumerate(stacks):
-        vals = [fn(st) for _, fn in buckets]
-        ymax = max(ymax, max(vals))
-        rects = ax1.bar(x + (idx - 1) * w, vals, width=w, label=label, color=col, alpha=0.92, edgecolor="white", linewidth=0.5)
-        annotate_bars(ax1, rects, "{:.1f}", fontsize=7.8, rotation=90, offset=3)
-    ax1.set_title("Decode throughput across CUDA stacks (25W)")
-    ax1.set_xticks(x)
-    ax1.set_xticklabels([b[0] for b in buckets], fontsize=9.2)
-    ax1.set_ylabel("Aggregate Decode Throughput (tok/s)")
-    ax1.set_ylim(0, ymax * 1.24)
-    ax1.legend(loc="upper left", frameon=True)
 
-    # Panel 2: Quality scores and exact 3-stack SHA parity
-    p = data["parity"]
-    rows = [
-        ("LFM3-1.7B Tasks (60 items)", data["tasks"]["lfm3-17b"]["nvdrv"]["accuracy_pct"], f"{data['tasks']['lfm3-17b']['nvdrv']['passed']}/60  ({data['tasks']['lfm3-17b']['nvdrv']['accuracy_pct']:.0f}%)", "#1f77b4"),
-        ("LFM3-Omni-2B Tasks (60 items)", data["tasks"]["omni-2b"]["nvdrv"]["accuracy_pct"], f"{data['tasks']['omni-2b']['nvdrv']['passed']}/60  ({data['tasks']['omni-2b']['nvdrv']['accuracy_pct']:.0f}%)", "#2ca02c"),
-        ("LFM3-Omni-2B Vision OCR (15)", 100.0 * 14.0 / 15.0, "14/15  (93%)", "#9467bd"),
-        ("Greedy SHA Match (3 stacks)", 100.0 * sum(v["matched"] for v in p.values()) / sum(v["total"] for v in p.values()), f"{sum(v['matched'] for v in p.values())}/{sum(v['total'] for v in p.values())}  (100%)", "#ff7f0e"),
+    # Panel 1: Single-stream & vision decode (c = 1) across our three models
+    buckets1 = [
+        ("LFM3-1.7B\nChat DSpark", lambda st: perf[f"lfm3-17b-{st}-dspark"]["chat_T0.0_c1"]["agg_decode_tps_med"]),
+        ("LFM3-Omni-2B\nCode DSpark", lambda st: omni[f"omni-{st}-dspark"]["perf"]["code_T0.0_c1"]["agg_decode_tps_med"]),
+        ("LFM3-Omni-2B\n4×1024² Vis", lambda st: next(e["decode_tps_med"] for e in omni[f"omni-{st}-dspark"]["vision"]["c1"] if e["id"] == "vis_multi4")),
+        ("Inkling-2 HI2\n1K DSpark", lambda st: next(r["dec_tps"] for r in ink2["decode"][st] if r["i4"] == 0 and r["case"] == "pp1024" and r["mode"] == "dspark")),
+        ("Inkling-2 HI2\n16K DSpark", lambda st: next(r["dec_tps"] for r in ink2["decode"][st] if r["i4"] == 0 and r["case"] == "pp16384" and r["mode"] == "dspark")),
     ]
-    y = np.arange(len(rows))[::-1]
-    ax2.barh(y, [r[1] for r in rows], color=[r[3] for r in rows], alpha=0.92, height=0.56)
-    for yi, (_, val, txt, _) in zip(y, rows):
-        ax2.annotate(txt, (val, yi), xytext=(5, 0), textcoords="offset points", va="center", fontsize=8.8)
-    ax2.set_yticks(y)
-    ax2.set_yticklabels([r[0] for r in rows], fontsize=8.8)
-    ax2.set_xlim(0, 128)
-    ax2.set_xlabel("Score / Exact Agreement (%)")
-    ax2.set_title("Quality & 3-stack bit-exact parity")
-    ax2.grid(axis="y", visible=False)
+    x1 = np.arange(len(buckets1))
+    w = 0.25
+    ymax1 = 0.0
+    for idx, (st, label, col) in enumerate(stacks):
+        vals = [fn(st) for _, fn in buckets1]
+        ymax1 = max(ymax1, max(vals))
+        rects = ax1.bar(x1 + (idx - 1) * w, vals, width=w, label=label, color=col, alpha=0.92, edgecolor="white", linewidth=0.5)
+        annotate_bars(ax1, rects, "{:.1f}", fontsize=7.6, rotation=90, offset=3)
+    ax1.set_title("Single-stream & vision decode (c = 1, 25W)")
+    ax1.set_xticks(x1)
+    ax1.set_xticklabels([b[0] for b in buckets1], fontsize=8.8)
+    ax1.set_ylabel("Decode Throughput (tok/s)")
+    ax1.set_ylim(0, max(62.0, ymax1 * 1.24))
 
-    fig.suptitle("Jetson AGX Xavier (25W): Stock CUDA 12.6 vs volta-forever vs open nvdriver")
+    # Panel 2: LFM3-1.7B concurrency scaling + 3-stack verification inset
+    buckets2 = [
+        ("c = 1\nChat DSpark", lambda st: perf[f"lfm3-17b-{st}-dspark"]["chat_T0.0_c1"]["agg_decode_tps_med"]),
+        ("c = 4\nChat DSpark", lambda st: perf[f"lfm3-17b-{st}-dspark"]["chat_T0.0_c4"]["agg_decode_tps_med"]),
+        ("c = 8\nCode DSpark", lambda st: perf[f"lfm3-17b-{st}-dspark"]["code_T0.7_c8"]["agg_decode_tps_med"]),
+        ("c = 8\nCode NoDraft", lambda st: perf[f"lfm3-17b-{st}-nodraft"]["code_T0.7_c8"]["agg_decode_tps_med"]),
+    ]
+    x2 = np.arange(len(buckets2))
+    ymax2 = 0.0
+    for idx, (st, label, col) in enumerate(stacks):
+        vals = [fn(st) for _, fn in buckets2]
+        ymax2 = max(ymax2, max(vals))
+        rects = ax2.bar(x2 + (idx - 1) * w, vals, width=w, color=col, alpha=0.92, edgecolor="white", linewidth=0.5)
+        annotate_bars(ax2, rects, "{:.1f}", fontsize=7.6, rotation=90, offset=3)
+    ax2.set_title("LFM3-1.7B concurrency scaling (25W)")
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels([b[0] for b in buckets2], fontsize=8.8)
+    ax2.set_ylabel("Aggregate Decode Throughput (tok/s)")
+    ax2.set_ylim(0, max(280.0, ymax2 * 1.24))
+
+    p = data["parity"]
+    sha_ok = sum(v["matched"] for v in p.values())
+    sha_tot = sum(v["total"] for v in p.values())
+    lfm_ok = data["tasks"]["lfm3-17b"]["nvdrv"]["passed"]
+    omni_ok = data["tasks"]["omni-2b"]["nvdrv"]["passed"]
+    inset = (
+        "All 3 stacks verified (0 faults, ≤50.5°C):\n"
+        f"• {sha_ok}/{sha_tot} (100%) greedy SHA parity\n"
+        f"• Tasks: LFM3-1.7B {lfm_ok}/60 · Omni-2B {omni_ok}/60\n"
+        "• Vision OCR: Omni-2B 14/15 (93%)"
+    )
+    ax2.text(
+        0.03,
+        0.96,
+        inset,
+        transform=ax2.transAxes,
+        va="top",
+        ha="left",
+        fontsize=8.3,
+        bbox=dict(boxstyle="round,pad=0.45", facecolor="#f8f9fa", edgecolor="#cccccc", linewidth=0.8),
+    )
+
+    handles, labels = ax1.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncol=3, frameon=True)
+    fig.suptitle("Inkling-2-Mini HI2 & LFM3 W8A8 on 25W Jetson AGX Xavier: Stock CUDA, VF & nvdriver")
     fig.savefig(CHARTS / "headline.png", dpi=180, bbox_inches="tight")
     plt.close(fig)
 
@@ -660,7 +687,7 @@ def chart7_agentic_maxctx(data: dict) -> None:
         ("stock", "Stock CUDA 12.6 (4 GiB Cache)", "#1f77b4", "o", "-"),
         ("vf", "volta-forever 13.0 (4 GiB Cache)", "#2ca02c", "s", "--"),
         ("nvdrv", "nvdriver Rust Shim (4 GiB Cache)", "#ff7f0e", "^", ":"),
-        ("stock-nocache", "Stock CUDA 12.6 (No Cache)", "#d62728", "D", "-"),
+        ("stock-nocache", "No-Cache Baseline (0 GiB, Stock)", "#d62728", "D", "-"),
     ]
     turns = [1, 2, 3, 4, 5, 6]
     offsets = {"stock-nocache": (4, 4), "stock": (4, 8), "vf": (4, 0), "nvdrv": (4, -8)}

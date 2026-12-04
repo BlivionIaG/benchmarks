@@ -1,26 +1,26 @@
-# LFM3 and Inkling-2 on Jetson AGX Xavier: CUDA 12.6 vs volta-forever vs nvdriver
+# Inkling-2-Mini HI2 and LFM3 W8A8 on Jetson AGX Xavier: Stock CUDA, volta-forever, and nvdriver
 
 > **Models** `LFM3-1.7B`, `LFM3-Omni-2B`, `Inkling-2-Mini-HI2-3.5bpw` · **Hardware** 1× NVIDIA Jetson AGX Xavier (GV11B `sm_72`, 30.4 GiB unified memory, `25w-perf`) · **Stacks** Stock CUDA `12.6` vs `volta-forever` `13.0` vs open `nvdriver` Rust shim (`TensorFold` `v1.3.7` @ `c83585fa0`) · **Measured** 2026-12-04
 
 ## TL;DR
 
-[![Decode throughput across CUDA stacks and 100% bit-exact cross-stack parity on Jetson AGX Xavier](charts/headline.png)](charts/headline.png)
+[![Inkling-2-Mini HI2 and LFM3 W8A8 single-stream, vision, and concurrency performance across three CUDA stacks on 25W Jetson AGX Xavier](charts/headline.png)](charts/headline.png)
 
-- **Need zero proprietary `libcuda.so.1`?** Use `nvdriver` (`libnvdriver_cuda.so` over `/dev/nvgpu`): 222.9 tok/s undrafted at c=8 on `LFM3-1.7B` (`T=0.7` code), 18.5 tok/s on `Inkling-2-Mini-HI2-3.5bpw` DSpark (`pp1024`), and 161/161 (100%) bit-exact greedy SHA parity across all stacks.
-- **Need peak single-stream latency or concurrency?** On `LFM3-1.7B`, enable `DSpark` (50.3–50.5 tok/s at c=1 chat greedy, 1.30×–1.32× over undrafted) for low concurrency (c=1), and pass `--no-drafts` at c=8 (220.2–224.2 tok/s aggregate, avoiding verification overhead at high batch size).
-- **Need multi-turn agent speed?** Enable `--prompt-cache-gib 4` on `LFM3-1.7B`: cuts 6-turn c=8 session wall time 4.16×–4.18× (580.78 s uncached down to 138.92–139.72 s at an 88.7% cache hit rate).
+- **`LFM3-1.7B` W8A8 thrives at 25W:** hits 50.5 tok/s single-stream decode (`DSpark` c=1 chat greedy, 1.30×–1.32× faster than undrafted), 1,203 tok/s cold prefill at 2K tokens (597 tok/s at 32K), 224.2 tok/s aggregate decode at c=8 (`--no-drafts`), and 39/60 (65%) deterministic task accuracy. With `--prompt-cache-gib 4`, 6-turn c=8 agentic wall time drops 4.18× (580.78 s down to 138.92–139.72 s at 88.7% cache hit), and verified in-RAM context scales up to 221,664 concurrent tokens (`4×64K`).
+- **`LFM3-Omni-2B` W8A8 brings fast multimodal vision:** reaches 50.5 tok/s text decode (`DSpark` c=1 code), 47.9–48.3 tok/s on four interleaved 1024×1024 images (1.05–1.07 s TTFT), 32.3 tok/s aggregate on 4-way concurrent 1080p vision (7.76–8.07 s total wall), 37/60 (62%) deterministic tasks, and 14/15 (93%) strict vision OCR accuracy.
+- **`Inkling-2-Mini-HI2-3.5bpw` & 100% open `nvdriver` parity:** delivers 18.5 tok/s at 1K context with `DSpark` (1.83×–1.85× over undrafted; 15.7 tok/s at 16K; +5.9% to +8.0% with dense-I4 enabled), while the open-source `nvdriver` Rust shim matches Stock CUDA 12.6 and `volta-forever` 13.0 with 161/161 (100%) bit-exact greedy SHA parity, zero proprietary `libcuda.so.1`, and zero kernel faults.
 
-| Dimension | Best | Measured | Runner-up |
+| Workload | Best Config / Stack | Measured | Other Stacks / Notes |
 |---|---|---|---|
-| `LFM3-1.7B` decode, c=1 chat greedy | `volta-forever` `13.0` DSpark | 50.5 tok/s | `nvdriver` DSpark — 50.3 tok/s |
-| `LFM3-1.7B` decode, c=8 code T=0.7 | `volta-forever` `13.0` NoDraft | 224.2 tok/s | `nvdriver` NoDraft — 222.9 tok/s |
-| `LFM3-1.7B` cold prefill, 2K | `volta-forever` `13.0` | 1,203 tok/s (1.69 s) | Stock / `nvdriver` — 1,198 tok/s (1.69 s) |
-| `Inkling-2-Mini-HI2` decode, 1K | `nvdriver` / `volta-forever` DSpark | 18.5 tok/s (1.83×–1.85×) | Stock DSpark — 17.5 tok/s (1.73×) |
-| `LFM3-1.7B` deterministic tasks | Three-way tie | 39/60 (65%) | — (60/60 exact SHA match) |
-| `LFM3-Omni-2B` vision OCR | Three-way tie | 14/15 (93%) | — (4/4 exact image SHA match) |
-| `LFM3-Omni-2B` c=4 1080p vision | Stock DSpark | 32.3 tok/s (7.76 s wall) | `volta-forever` NoDraft — 31.9 tok/s (7.83 s) |
-| Agentic 6-turn c=8 wall | Stock / `volta-forever` + cache | 138.9 s (88.7% hit) | `nvdriver` + cache — 139.7 s (88.7% hit) |
-| Max concurrent verified context | Stock / `nvdriver` tie | 221,664 tok (4×64K) | 221,480 tok (8×32K, 528K RAM pool) |
+| `LFM3-1.7B` c=1 chat greedy | `DSpark` (`volta-forever` `13.0`) | 50.5 tok/s (1.32×) | `nvdriver` 50.3 tok/s · Stock 49.3 tok/s |
+| `LFM3-1.7B` c=8 code T=0.7 | `NoDraft` (`volta-forever` `13.0`) | 224.2 tok/s | `nvdriver` 222.9 tok/s · Stock 215.6 tok/s |
+| `LFM3-1.7B` cold prefill (2K / 32K) | `volta-forever` `13.0` | 1,203 / 597 tok/s | Stock & `nvdriver` 1,198 / 596 tok/s |
+| `LFM3-1.7B` 6-turn agentic c=8 | `--prompt-cache-gib 4` | 138.9–139.7 s (88.7% hit) | 4.16×–4.18× faster vs 580.8 s uncached |
+| `LFM3-1.7B` max concurrent context | Stock / `nvdriver` tie | 221,664 tok (4×64K) | 221,480 tok (8×32K, 528K RAM KV pool) |
+| `LFM3-Omni-2B` c=1 code & 4×1024² vision | `DSpark` (`volta-forever` / Stock) | 50.5 / 48.3 tok/s | `nvdriver` 49.9 / 47.9 tok/s (1.05–1.07 s TTFT) |
+| `LFM3-Omni-2B` c=4 1080p vision | `DSpark` (Stock) | 32.3 tok/s (7.76 s wall) | `nvdriver` 31.3 tok/s · 14/15 (93%) OCR |
+| `Inkling-2-Mini-HI2` 1K / 16K decode | `DSpark` (`nvdriver` / `volta-forever`) | 18.5 / 15.7 tok/s | Stock 17.5 / 15.1 tok/s · +5.9%–+8.0% dense-I4 |
+| Deterministic tasks (`LFM3-1.7B` / `Omni-2B`) | All 3 stacks (exact tie) | 39/60 (65%) / 37/60 (62%) | 161/161 (100%) greedy output SHA match |
 
 ---
 
@@ -219,9 +219,9 @@ All 0/20 scores on `code` stemmed from the 1.7B–2B models exhausting the 1,024
 | Stock CUDA 12.6 (4 GiB cache) | 39.67 s (3.54 s / 3.03 s / 77.3%) | 98.15 s (6.15 s / 5.50 s / 83.0%) | **138.92 s** (2.38 s / **2.97 s** / **88.7%**) | 5.95 s | 16,965 MiB |
 | `volta-forever` 13.0 (4 GiB cache) | **39.31 s** (3.52 s / 3.03 s / 77.3%) | **97.55 s** (6.13 s / 5.50 s / 83.0%) | 138.95 s (2.41 s / 3.01 s / **88.7%**) | **5.88 s** | 17,139 MiB |
 | `nvdriver` Rust Shim (4 GiB cache) | 39.47 s (3.53 s / 3.03 s / 77.3%) | 98.16 s (6.14 s / 5.52 s / 83.0%) | 139.72 s (2.40 s / 3.05 s / **88.7%**) | 5.97 s | 14,207 MiB |
-| Stock CUDA 12.6 (`--prompt-cache-gib 0`) | 84.56 s (3.52 s / 11.44 s / 0.0%) | 299.99 s (10.45 s / 37.23 s / 0.0%) | 580.78 s (24.70 s / 89.56 s / 0.0%) | 135.22 s | 10,293 MiB |
+| No-cache baseline (Stock CUDA, `--prompt-cache-gib 0`) | 84.56 s (3.52 s / 11.44 s / 0.0%) | 299.99 s (10.45 s / 37.23 s / 0.0%) | 580.78 s (24.70 s / 89.56 s / 0.0%) | 135.22 s | 10,293 MiB |
 
-With `--prompt-cache-gib 4`, `nvdriver` matches Stock CUDA `12.6` and `volta-forever` turn-for-turn (T1–T6 output SHAs identical across all 18 concurrent rounds at c=1, 4, 8), holding Turn-6 median TTFT at 5.88–5.97 s vs 135.22 s uncached (22.7×–23.0× lower Turn-6 TTFT) and delivering 4.16×–4.18× faster c=8 session wall time (138.92–139.72 s vs 580.78 s). Note that `tensorfold-native` does not expose `/flush_cache`, so consecutive c=1 to c=4 to c=8 runs on the same server reuse the persistent 4 GiB prompt cache (yielding 25.0% warm Turn-1 hits on session 0 at c=4 and 50.0% across sessions 0–3 at c=8, explaining why Turn-1 TTFT drops from 6.13–6.15 s at c=4 to 2.38–2.41 s at c=8), while Turns 2–6 measure steady-state multi-turn prefix reuse (88.7% cache hit rate at c=8).
+Stock CUDA 12.6 ran the full cached 4 GiB sweep identically to `volta-forever` and `nvdriver` (row 1 above); row 4 isolates `--prompt-cache-gib 0` as the single shared cache-off control baseline. With `--prompt-cache-gib 4`, `nvdriver` matches Stock CUDA `12.6` and `volta-forever` turn-for-turn (T1–T6 output SHAs identical across all 18 concurrent rounds at c=1, 4, 8), holding Turn-6 median TTFT at 5.88–5.97 s vs 135.22 s uncached (22.7×–23.0× lower Turn-6 TTFT) and delivering 4.16×–4.18× faster c=8 session wall time (138.92–139.72 s vs 580.78 s). Note that `tensorfold-native` does not expose `/flush_cache`, so consecutive c=1 to c=4 to c=8 runs on the same server reuse the persistent 4 GiB prompt cache (yielding 25.0% warm Turn-1 hits on session 0 at c=4 and 50.0% across sessions 0–3 at c=8, explaining why Turn-1 TTFT drops from 6.13–6.15 s at c=4 to 2.38–2.41 s at c=8), while Turns 2–6 measure steady-state multi-turn prefix reuse (88.7% cache hit rate at c=8).
 
 ### 9.2 Empirical and analytical concurrent context capacity
 
