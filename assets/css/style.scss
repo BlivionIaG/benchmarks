@@ -3,15 +3,130 @@
 
 @import "jekyll-theme-primer";
 
-/* Benchmark tables are wide; scroll them instead of overflowing the page. */
-.markdown-body table {
-  display: block;
-  width: max-content;
-  max-width: 100%;
-  overflow-x: auto;
+$content-max: 1180px;
+$muted: #57606a;
+$border: #d0d7de;
+$surface: #f6f8fa;
+$accent: #0969da;
+
+body {
+  background: #fff;
 }
 
-.markdown-body img {
-  max-width: 100%;
-  height: auto;
+/* Header / footer chrome */
+.site-header {
+  border-bottom: 1px solid $border;
+  background: $surface;
+}
+
+.site-header-inner,
+.site-footer-inner {
+  max-width: $content-max;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.site-title {
+  font-weight: 600;
+  font-size: 16px;
+  color: #1f2328;
+
+  &:hover {
+    text-decoration: none;
+    color: $accent;
+  }
+}
+
+.site-nav a {
+  margin-left: 20px;
+  font-size: 14px;
+  color: $muted;
+
+  &:hover {
+    color: $accent;
+  }
+}
+
+.site-footer {
+  border-top: 1px solid $border;
+  margin-top: 48px;
+  font-size: 13px;
+  color: $muted;
+
+  a {
+    color: $muted;
+  }
+}
+
+/* Content column: wide enough that 13.5in charts render at ~1150px. */
+.container-xl {
+  max-width: $content-max;
+}
+
+.markdown-body {
+  font-size: 16px;
+  line-height: 1.6;
+
+  h1 {
+    font-size: 2em;
+    border-bottom: none;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    margin-top: 40px;
+  }
+
+  /* Setup line under the title. */
+  blockquote {
+    color: $muted;
+    border-left-color: $border;
+    font-size: 14px;
+  }
+
+  /* Wide benchmark tables scroll instead of overflowing the page. */
+  table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  table th {
+    background: $surface;
+  }
+
+  table td,
+  table th {
+    padding: 6px 12px;
+  }
+
+  /* Charts: full column width, framed, click opens full resolution. */
+  img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid $border;
+    border-radius: 6px;
+    background: #fff;
+  }
+
+  a > img:hover {
+    border-color: $accent;
+  }
+
+  code {
+    font-size: 85%;
+  }
+
+  hr {
+    height: 1px;
+    background: $border;
+  }
 }

@@ -1,55 +1,42 @@
 # Inference Benchmarks
 
-Reproducible, single-node LLM inference benchmarks: decode throughput and prefill under concurrency, speculative-decoding ablation, quality (forced-corpus PPL / KLD vs BF16, deterministic task suites, vision), long-context capacity, and agentic multi-turn behaviour.
+Measured, reproducible LLM inference benchmarks on single nodes: decode throughput under concurrency, cold prefill, speculative-decoding ablations, quality loss, vision, long-context capacity, and agentic multi-turn sessions.
 
-Every benchmark directory is self-contained — frozen datasets, the scripts that produced the numbers, raw JSON receipts, charts, and a written report. Numbers here are measured, not quoted from vendor slides.
+Each benchmark ships with the scripts, frozen datasets, and raw JSON results behind every number, so you can audit or re-run it.
 
-**Live site:** <https://blivioniag.github.io/benchmarks/>
+## Latest
 
-## Index
+**[Qwen3.8-Flash-Next on DGX Spark: TensorFold vs Hibana](qwen38-flash-next-spark/REPORT.md)** · 2026-12-04
 
-| Date | Model | Hardware | Engines compared | Report |
-|---|---|---|---|---|
-| 2026-12-04 | `Qwen3.8-Flash-Next` | 1× NVIDIA GB10 (DGX Spark, `TP=1`) | TensorFold `v1.3.8` · Hibana `main` (`1e8234f7`) | [Report](qwen38-flash-next-spark/REPORT.md) |
+[![Decode throughput and task accuracy: Hibana Fast leads on speed, TensorFold FP4 and Hibana Exact lead on accuracy](qwen38-flash-next-spark/charts/headline.png)](qwen38-flash-next-spark/REPORT.md)
 
-## Reading a report
+## All benchmarks
 
-Each `REPORT.md` opens with an executive verdict table (winner per dimension, with the measured numbers), then environment receipts, then the raw sweeps. Charts live in that benchmark's `charts/` and are referenced with relative paths, so the same file renders identically on GitHub and on the published site.
+| Date | Model | Hardware | Engines | Headline | Report |
+|---|---|---|---|---|---|
+| 2026-12-04 | Qwen3.8-Flash-Next | 1× NVIDIA GB10 (DGX Spark), `TP=1` | TensorFold `v1.3.8` vs Hibana `1e8234f7` | Hibana Fast 328 tok/s at c=8 (2.3× TensorFold); TensorFold FP4 best accuracy, 45/60 | [Read](qwen38-flash-next-spark/REPORT.md) |
 
-Raw results are kept verbatim — `results/*.json` and `results/*.log` are the source of truth behind every table and chart.
-
-## Layout
+## What's in a benchmark
 
 ```
-<benchmark-slug>/
-  REPORT.md      # the write-up
-  scripts/       # datagen, driver, scoring, chart rendering
-  datasets/      # frozen prompts / corpora (committed, so runs are comparable)
-  images/        # synthetic vision eval inputs
-  charts/        # generated PNGs referenced by REPORT.md
-  results/       # raw JSON + logs, one dir per dated sub-study where needed
+<model>-<hardware>/
+  REPORT.md   # verdict up front, then setup and the full sweeps
+  charts/     # PNGs generated from results/ by scripts/make_charts.py
+  results/    # raw JSON and logs: the source of truth for every table
+  scripts/    # dataset generation, load drivers, scoring, charts
+  datasets/   # frozen prompts and corpora, so runs stay comparable
+  images/     # synthetic inputs for vision evals
 ```
 
-`<benchmark-slug>` is `<model>-<hardware>` (e.g. `qwen38-flash-next-spark`). Reproduce a run with the scripts in that directory; they assume the engine is already serving on `127.0.0.1`.
+Scripts assume the engine under test is already serving on `127.0.0.1`. `datasets/tokenizer.json` is not committed (regenerable, 12.8 MB): put the model's tokenizer next to `tokenizer_config.json` before re-running `scripts/make_datasets.py`. Committed datasets already contain token IDs, so scoring needs nothing extra.
 
-## Adding a benchmark
-
-1. `mkdir <model>-<hardware>` and follow the layout above.
-2. Write `REPORT.md` with relative asset paths (`charts/x.png`, `results/y.json`) — never absolute paths.
-3. Add one row to the Index table above.
-
-No build step: GitHub renders the Markdown directly, and GitHub Pages renders the same files through Jekyll (`jekyll-optional-front-matter` + `jekyll-default-layout` + `jekyll-relative-links`), so `.md` links become `.html` links automatically.
-
-## Notes
-
-- `datasets/tokenizer.json` is not committed (12.8 MB, regenerable). Drop the model's `tokenizer.json` next to `tokenizer_config.json` before re-running `scripts/make_datasets.py`; the committed dataset JSONs already contain token IDs, so scoring runs need nothing extra.
-- Chart PNGs are committed so reports stay readable without a Python environment.
+Contributor conventions (report structure, chart rules, sanitization, publishing checks) are in [`AGENTS.md`](https://github.com/BlivionIaG/benchmarks/blob/main/AGENTS.md).
 
 ## License
 
 | Scope | License |
 |---|---|
-| Benchmark code (`*/scripts/`: datagen, drivers, scoring, chart rendering) | [MIT](LICENSE) |
-| Reports, charts, datasets, and result artifacts | [CC BY 4.0](LICENSE-CC-BY-4.0) |
+| Benchmark code (`*/scripts/`) | [MIT](LICENSE) |
+| Reports, charts, datasets, results | [CC BY 4.0](LICENSE-CC-BY-4.0) |
 
 Reusing a report or chart? Attribute as **BlivionIaG — Inference Benchmarks** and link the source page.

@@ -21,15 +21,17 @@ def lj(name: str) -> dict:
     return json.loads((RESULTS / name).read_text())
 
 
+# Charts render ~1000-1170 px wide on the site. Keep figures <= ~13.5 in wide at
+# dpi=180 so these sizes stay legible (see AGENTS.md "Charts").
 plt.rcParams.update({
-    "font.size": 10,
-    "axes.titlesize": 11.5,
+    "font.size": 11,
+    "axes.titlesize": 12.5,
     "axes.titleweight": "bold",
-    "axes.labelsize": 10,
-    "xtick.labelsize": 9,
-    "ytick.labelsize": 9,
-    "legend.fontsize": 8.5,
-    "figure.titlesize": 13.5,
+    "axes.labelsize": 11,
+    "xtick.labelsize": 10,
+    "ytick.labelsize": 10,
+    "legend.fontsize": 9.5,
+    "figure.titlesize": 14.5,
     "figure.titleweight": "bold",
     "axes.grid": True,
     "grid.alpha": 0.25,
@@ -181,7 +183,8 @@ def build_summary_json() -> dict:
 def chart0_headline(perf: dict, rest: dict) -> None:
     """Single hero figure: throughput you gain vs accuracy you give up."""
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(15, 5.1), gridspec_kw={"width_ratios": [1.5, 1]}
+        1, 2, figsize=(12.5, 4.7), layout="constrained",
+        gridspec_kw={"width_ratios": [1.45, 1]},
     )
 
     arms = [
@@ -199,7 +202,7 @@ def chart0_headline(perf: dict, rest: dict) -> None:
             x + (idx - 1.5) * w, vals, width=w, label=label, color=col,
             alpha=0.92, edgecolor="white", linewidth=0.5,
         )
-        annotate_bars(ax1, rects, "{:.0f}", fontsize=7.6)
+        annotate_bars(ax1, rects, "{:.0f}", fontsize=9)
     ax1.set_title("Decode throughput — code workload, greedy (T = 0)")
     ax1.set_xticks(x)
     ax1.set_xticklabels(["1 stream", "4 concurrent", "8 concurrent"])
@@ -229,13 +232,12 @@ def chart0_headline(perf: dict, rest: dict) -> None:
     ax2.grid(axis="y", visible=False)
 
     fig.suptitle("Qwen3.8-Flash-Next on 1× NVIDIA GB10 (TP = 1): speed vs quality at a glance")
-    fig.tight_layout()
     fig.savefig(CHARTS / "headline.png", dpi=180, bbox_inches="tight")
     plt.close(fig)
 
 
 def chart1_decode_throughput(perf: dict) -> None:
-    fig, axes = plt.subplots(2, 2, figsize=(15, 10), sharey=False)
+    fig, axes = plt.subplots(2, 2, figsize=(13, 9.4), sharey=False, layout="constrained")
     panels = [
         (axes[0, 0], "code_T0.0", "Code Workload — Greedy (T = 0.0)"),
         (axes[0, 1], "code_T0.7", "Code Workload — Sampled (T = 0.7, top_p=0.95, top_k=20)"),
@@ -269,15 +271,14 @@ def chart1_decode_throughput(perf: dict) -> None:
         ax.set_ylim(0, ymax * 1.23)
 
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 0.945), frameon=True)
-    fig.suptitle("Qwen3.8-Flash-Next (TP=1 DGX Spark): Decode Throughput Across Concurrency & Sampling", y=0.985)
-    fig.tight_layout(rect=[0, 0, 1, 0.91])
+    fig.legend(handles, labels, loc="outside lower center", ncol=5, frameon=True)
+    fig.suptitle("Qwen3.8-Flash-Next (TP=1 DGX Spark): Decode Throughput Across Concurrency & Sampling")
     fig.savefig(CHARTS / "decode_throughput_concurrency.png", dpi=180, bbox_inches="tight")
     plt.close(fig)
 
 
 def chart2_latency(perf: dict) -> None:
-    fig, axes = plt.subplots(1, 3, figsize=(16.5, 5.2))
+    fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.9), layout="constrained")
     conns = [1, 4, 8]
     x = np.arange(len(conns))
     w = 0.15
@@ -330,15 +331,14 @@ def chart2_latency(perf: dict) -> None:
     ax.set_ylim(0, ymax * 1.18)
 
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 0.92), frameon=True)
-    fig.suptitle("TTFT & Inter-Token Latency (ITL) Scaling (Note: Drafted Rounds Emit Multi-Token Bursts)", y=0.99)
-    fig.tight_layout(rect=[0, 0, 1, 0.87])
+    fig.legend(handles, labels, loc="outside lower center", ncol=5, frameon=True)
+    fig.suptitle("TTFT & Inter-Token Latency (ITL) Scaling (Note: Drafted Rounds Emit Multi-Token Bursts)")
     fig.savefig(CHARTS / "latency_ttft_itl.png", dpi=180, bbox_inches="tight")
     plt.close(fig)
 
 
 def chart3_cold_prefill(rest: dict) -> None:
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.5, 5.5))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.5, 5), layout="constrained")
     lens = [2048, 8192, 32768, 65536, 131072]
     xlabels = ["2K", "8K", "32K", "64K", "128K"]
     arms_cold = [
@@ -384,28 +384,27 @@ def chart3_cold_prefill(rest: dict) -> None:
     ax2.set_ylim(0, 72)
 
     handles, labels = ax1.get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 0.92), frameon=True)
-    fig.suptitle("Cold Prefill Scaling (2K -> 128K Tokens, Flushed Prefix Cache)", y=0.99)
-    fig.tight_layout(rect=[0, 0, 1, 0.87])
+    fig.legend(handles, labels, loc="outside lower center", ncol=4, frameon=True)
+    fig.suptitle("Cold Prefill Scaling (2K -> 128K Tokens, Flushed Prefix Cache)")
     fig.savefig(CHARTS / "cold_prefill_scaling.png", dpi=180, bbox_inches="tight")
     plt.close(fig)
 
 
 def chart4_drafter_ablation(perf: dict, spec_delta: dict) -> None:
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.5, 5.8))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.6), layout="constrained")
 
     # Left: Code T=0.0 throughput at c=1, c=4, c=8 for Hibana Fast (MTP/DFlash2/None), Hibana Exact (MTP/DFlash2/None), TF MLX4 (MTP/None), TF FP4 (MTP/None)
     groups = [
-        ("TF MLX4\nNoDraft", "tf-mlx4-nodraft", "#bbbbbb"),
-        ("TF MLX4\n+MTP", "tf-mlx4-mtp", "#d62728"),
-        ("TF FP4\nNoDraft", "tf-fp4-nodraft", "#d9d9d9"),
-        ("TF FP4\n+MTP", "tf-fp4-mtp", "#ff7f0e"),
-        ("Hib Exact\nNoDraft", "hib-exact-nodraft", "#b5d8b5"),
-        ("Hib Exact\n+MTP", "hib-exact-mtp", "#2ca02c"),
-        ("Hib Exact\n+DFlash2", "hib-exact-dflash2", "#66c2a5"),
-        ("Hib Fast\nNoDraft", "hib-fast-nodraft", "#aec7e8"),
-        ("Hib Fast\n+MTP", "hib-fast-mtp", "#1f77b4"),
-        ("Hib Fast\n+DFlash2", "hib-fast-dflash2", "#17becf"),
+        ("TF MLX4 · none", "tf-mlx4-nodraft", "#bbbbbb"),
+        ("TF MLX4 · MTP", "tf-mlx4-mtp", "#d62728"),
+        ("TF FP4 · none", "tf-fp4-nodraft", "#d9d9d9"),
+        ("TF FP4 · MTP", "tf-fp4-mtp", "#ff7f0e"),
+        ("Hib Exact · none", "hib-exact-nodraft", "#b5d8b5"),
+        ("Hib Exact · MTP", "hib-exact-mtp", "#2ca02c"),
+        ("Hib Exact · DFlash2", "hib-exact-dflash2", "#66c2a5"),
+        ("Hib Fast · none", "hib-fast-nodraft", "#aec7e8"),
+        ("Hib Fast · MTP", "hib-fast-mtp", "#1f77b4"),
+        ("Hib Fast · DFlash2", "hib-fast-dflash2", "#17becf"),
     ]
     x = np.arange(len(groups))
     w = 0.26
@@ -416,22 +415,22 @@ def chart4_drafter_ablation(perf: dict, spec_delta: dict) -> None:
         rects = ax1.bar(x + (j - 1) * w, vals, width=w, label=f"c = {c}", color=colors, alpha=alpha, edgecolor="black", linewidth=0.35)
         for r in rects:
             h = r.get_height()
-            ax1.annotate(f"{h:.0f}", (r.get_x() + r.get_width() / 2, h), textcoords="offset points", xytext=(0, 2), ha="center", fontsize=6.5, rotation=90)
-    ax1.set_title("Drafting Impact on Code Greedy Throughput (c = 1, 4, 8)")
+            ax1.annotate(f"{h:.0f}", (r.get_x() + r.get_width() / 2, h), textcoords="offset points", xytext=(0, 2), ha="center", fontsize=7.5, rotation=90)
+    ax1.set_title("Throughput with and without drafting (code, T = 0)")
     ax1.set_xticks(x)
-    ax1.set_xticklabels([g[0] for g in groups], fontsize=8)
+    ax1.set_xticklabels([g[0] for g in groups], fontsize=9, rotation=35, ha="right", rotation_mode="anchor")
     ax1.set_ylabel("Aggregate Decode Throughput (tok/s)")
     ax1.set_ylim(0, 390)
-    ax1.legend(loc="upper left", title="Concurrency (shading darkens c=1->8)")
+    ax1.legend(loc="upper left", title="Concurrency (darker = more streams)")
 
     # Right: Speedup vs same-backend NoDraft at c=1,4,8 (Code T=0.0) + Hibana tokens/round callout
     pairs = [
-        ("TF MLX4\nMTP / NoDraft", "tf-mlx4-mtp", "tf-mlx4-nodraft", "#d62728"),
-        ("TF FP4\nMTP / NoDraft", "tf-fp4-mtp", "tf-fp4-nodraft", "#ff7f0e"),
-        ("Hib Exact\nMTP / NoDraft", "hib-exact-mtp", "hib-exact-nodraft", "#2ca02c"),
-        ("Hib Exact\nDFlash2 / NoDraft", "hib-exact-dflash2", "hib-exact-nodraft", "#66c2a5"),
-        ("Hib Fast\nMTP / NoDraft", "hib-fast-mtp", "hib-fast-nodraft", "#1f77b4"),
-        ("Hib Fast\nDFlash2 / NoDraft", "hib-fast-dflash2", "hib-fast-nodraft", "#17becf"),
+        ("TF MLX4 · MTP", "tf-mlx4-mtp", "tf-mlx4-nodraft", "#d62728"),
+        ("TF FP4 · MTP", "tf-fp4-mtp", "tf-fp4-nodraft", "#ff7f0e"),
+        ("Hib Exact · MTP", "hib-exact-mtp", "hib-exact-nodraft", "#2ca02c"),
+        ("Hib Exact · DFlash2", "hib-exact-dflash2", "hib-exact-nodraft", "#66c2a5"),
+        ("Hib Fast · MTP", "hib-fast-mtp", "hib-fast-nodraft", "#1f77b4"),
+        ("Hib Fast · DFlash2", "hib-fast-dflash2", "hib-fast-nodraft", "#17becf"),
     ]
     px = np.arange(len(pairs))
     pw = 0.25
@@ -440,30 +439,29 @@ def chart4_drafter_ablation(perf: dict, spec_delta: dict) -> None:
         rects = ax2.bar(px + (j - 1) * pw, ratios, width=pw, label=f"c = {c}", color=[p[3] for p in pairs], alpha=[0.55, 0.80, 1.0][j], edgecolor="black", linewidth=0.35)
         for r in rects:
             h = r.get_height()
-            ax2.annotate(f"{h:.2f}x", (r.get_x() + r.get_width() / 2, h), textcoords="offset points", xytext=(0, 2), ha="center", fontsize=6.5, rotation=90)
+            ax2.annotate(f"{h:.2f}x", (r.get_x() + r.get_width() / 2, h), textcoords="offset points", xytext=(0, 2), ha="center", fontsize=7.5, rotation=90)
     ax2.axhline(1.0, color="gray", linestyle="--", linewidth=1)
-    ax2.set_title("Speculative Speedup Ratio vs Undrafted Baseline")
+    ax2.set_title("Speedup over the same engine without drafting")
     ax2.set_xticks(px)
-    ax2.set_xticklabels([p[0] for p in pairs], fontsize=8)
+    ax2.set_xticklabels([p[0] for p in pairs], fontsize=9, rotation=35, ha="right", rotation_mode="anchor")
     ax2.set_ylabel("Speedup Factor (x)")
-    ax2.set_ylim(0, 3.0)
+    ax2.set_ylim(0, 4.0)
 
     # Add Hibana spec stats inset box
     note_lines = ["Hibana Batch-Aggregated Spec Stats (perf):"]
     for arm in ["hib-fast-mtp", "hib-fast-dflash2", "hib-exact-mtp", "hib-exact-dflash2"]:
         s = spec_delta[arm]
         note_lines.append(f"{arm}: {s['tok_per_round']:.2f} tok/rnd | {s['accept_rate_pct']:.1f}% acc")
-    ax2.text(0.02, 0.97, "\n".join(note_lines), transform=ax2.transAxes, va="top", ha="left", fontsize=7.8,
+    ax2.text(0.02, 0.97, "\n".join(note_lines), transform=ax2.transAxes, va="top", ha="left", fontsize=8.5,
              bbox=dict(boxstyle="round,pad=0.35", facecolor="#f8f9fa", edgecolor="#cccccc"))
 
-    fig.suptitle("Drafter Ablation: MTP vs DFlash2 vs Undrafted (--no-drafts / HIBANA_SPEC=0)", y=0.99)
-    fig.tight_layout(rect=[0, 0, 1, 0.94])
+    fig.suptitle("Drafter Ablation: MTP vs DFlash2 vs Undrafted (--no-drafts / HIBANA_SPEC=0)")
     fig.savefig(CHARTS / "drafter_ablation.png", dpi=180, bbox_inches="tight")
     plt.close(fig)
 
 
 def chart5_quality(summary: dict, rest: dict) -> None:
-    fig, axes = plt.subplots(1, 3, figsize=(17, 5.5))
+    fig, axes = plt.subplots(1, 3, figsize=(13.5, 5.2), layout="constrained")
 
     # Panel A: Hibana official lossy_gate Layer 1 per-domain KL vs floor & argmax
     lg = summary["lossy_gate"]["layer1"]
@@ -481,9 +479,9 @@ def chart5_quality(summary: dict, rest: dict) -> None:
     for i, a in enumerate(arg):
         ax.annotate(f"{a:.1f}%", (x[i], max(kls[i], fls[i])), textcoords="offset points", xytext=(0, 14),
                     ha="center", fontsize=7.2, color="#333333", fontweight="bold")
-    ax.set_title("Hibana Fast vs Exact (lossy_gate L1)\nTruncated KL & Top-1 Agree (%)")
+    ax.set_title("Hibana Fast vs Exact divergence\ntruncated KL · top-1 agreement (%)")
     ax.set_xticks(x)
-    ax.set_xticklabels(doms, rotation=20, ha="right")
+    ax.set_xticklabels(doms, rotation=35, ha="right", rotation_mode="anchor")
     ax.set_ylabel("Truncated KLD (nats)")
     ax.set_ylim(0, 0.165)
     ax.legend(loc="upper left")
@@ -503,7 +501,7 @@ def chart5_quality(summary: dict, rest: dict) -> None:
         vals = [pbf[ak]["domains"][d]["ppl"] if d != "overall" else pbf[ak]["overall_ppl"] for d in pdoms]
         rects = ax.bar(px + (idx - 1) * pw, vals, width=pw, label=al, color=col)
         annotate_bars(ax, rects, "{:.2f}", fontsize=6.8)
-    ax.set_title("In-Process Corpus Perplexity (chunk=1)\nNote: Synthetic Eval Corpus")
+    ax.set_title("Corpus perplexity (chunk = 1)\nsynthetic eval corpus")
     ax.set_xticks(px)
     ax.set_xticklabels(pdoms)
     ax.set_ylabel("Perplexity (lower is better)")
@@ -532,21 +530,20 @@ def chart5_quality(summary: dict, rest: dict) -> None:
     r_v = ax.bar(tx + 0.18, v_acc, width=0.35, color=[a[3] for a in task_arms], alpha=0.45, hatch="//", edgecolor="black", linewidth=0.5, label="15-Check Vision OCR (%)")
     annotate_bars(ax, r_t, "{:.1f}%", fontsize=7.2)
     annotate_bars(ax, r_v, "{:.1f}%", fontsize=7.2)
-    ax.set_title("Deterministic Task & Vision Accuracy\n(T=0, max_tokens=1536; TF logprobs unsupported)")
+    ax.set_title("Task & vision accuracy (T = 0)\n60 text tasks · 15 vision checks")
     ax.set_xticks(tx)
     ax.set_xticklabels([a[1] for a in task_arms], fontsize=8.2)
     ax.set_ylabel("Exact-Match Accuracy (%)")
     ax.set_ylim(0, 112)
     ax.legend(loc="lower right")
 
-    fig.suptitle("Quality Analysis: Hibana Fast vs Exact Loss + Cross-Engine Task/Vision Accuracy", y=0.99)
-    fig.tight_layout(rect=[0, 0, 1, 0.93])
+    fig.suptitle("Quality Analysis: Hibana Fast vs Exact Loss + Cross-Engine Task/Vision Accuracy")
     fig.savefig(CHARTS / "quality_ppl_kld_tasks.png", dpi=180, bbox_inches="tight")
     plt.close(fig)
 
 
 def chart6_vision(rest: dict) -> None:
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(16.5, 5.3))
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(13.5, 5), layout="constrained")
     items = ["vis_512", "vis_1024", "vis_1080p", "vis_multi4"]
     xlabels = ["512x512\n(295 tok)", "1024x1024\n(1070 tok)", "1920x1080\n(2074 tok)", "4x1024^2\n(4139 tok)"]
     x = np.arange(len(items))
@@ -603,15 +600,14 @@ def chart6_vision(rest: dict) -> None:
     ax3.set_ylim(0, max(agg_c4) * 1.25)
 
     handles, labels = ax1.get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 0.92), frameon=True)
-    fig.suptitle("Multimodal Vision Benchmark: Native TensorFold v1.3.8 (--vision) vs Hibana (HIBANA_VISION=1)", y=0.99)
-    fig.tight_layout(rect=[0, 0, 1, 0.86])
+    fig.legend(handles, labels, loc="outside lower center", ncol=5, frameon=True)
+    fig.suptitle("Multimodal Vision Benchmark: Native TensorFold v1.3.8 (--vision) vs Hibana (HIBANA_VISION=1)")
     fig.savefig(CHARTS / "vision_benchmark.png", dpi=180, bbox_inches="tight")
     plt.close(fig)
 
 
 def chart7_agentic_maxctx(rest: dict, summary: dict) -> None:
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(17, 5.5))
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(13.5, 5.2), layout="constrained")
 
     agentic_arms = [
         ("hib-fast-mtp", "Hibana Fast (MTP)", "#1f77b4", "o", "-"),
@@ -629,7 +625,7 @@ def chart7_agentic_maxctx(rest: dict, summary: dict) -> None:
         ax1.plot(turns, ttfts_s, marker=mk, linestyle=ls, color=col, linewidth=2.2, label=label)
         dx, dy = end_offsets[arm]
         ax1.annotate(f"{ttfts_s[-1]:.1f}s", (6, ttfts_s[-1]), textcoords="offset points", xytext=(dx, dy), fontsize=7.8, color=col, va="center")
-    ax1.set_title("6-Turn Coding Session @ c = 8 (to ~25.6K tok)\nTurn-by-Turn TTFT (Hibana 79.8% Hit vs TF 0%)")
+    ax1.set_title("Per-turn TTFT, 6-turn session @ c = 8\nprefix-cache hit: Hibana 79.8%, TF 0%")
     ax1.set_xticks(turns)
     ax1.set_xticklabels([f"T{t}\n(~{8 + (t-1)*3.5:.0f}K)" for t in turns], fontsize=8)
     ax1.set_ylabel("Median Turn TTFT (seconds)")
@@ -650,7 +646,7 @@ def chart7_agentic_maxctx(rest: dict, summary: dict) -> None:
             h = r.get_height()
             ax2.annotate(f"{h:.0f}s", (r.get_x() + r.get_width() / 2, h), xytext=(0, 3), textcoords="offset points",
                          ha="center", va="bottom", fontsize=7.2, rotation=90)
-    ax2.set_title("6-Turn Agentic Session Total Wall Time\n(Prefix Cache + SSD Tier vs No Prompt Cache)")
+    ax2.set_title("6-turn session total wall time\nlower is better")
     ax2.set_xticks(cx)
     ax2.set_xticklabels(["c = 1", "c = 4", "c = 8"])
     ax2.set_ylabel("Total Wall Time (seconds, lower is better)")
@@ -671,15 +667,14 @@ def chart7_agentic_maxctx(rest: dict, summary: dict) -> None:
     r_emp = ax3.bar(bx + 0.18, emp_k, width=0.35, color=[b[3] for b in bars_cfg], label="Empirical c=4/c=8 Agg Verified (K)")
     annotate_bars(ax3, r_pool, "{:.0f}K", fontsize=7.5)
     annotate_bars(ax3, r_emp, "{:.0f}K", fontsize=7.5)
-    ax3.set_title("Concurrent Context Capacity (RAM KV Pool)\n(Hibana Exact @ 524K Uses +200 GiB SSD Spillover)")
+    ax3.set_title("Concurrent context capacity\nHibana Exact 524K spills to SSD")
     ax3.set_xticks(bx)
     ax3.set_xticklabels([b[0] for b in bars_cfg], fontsize=8)
     ax3.set_ylabel("Aggregate Context Tokens (Thousands)")
     ax3.set_ylim(0, max(ram_k) * 1.18)
     ax3.legend(loc="upper right", fontsize=7.8)
 
-    fig.suptitle("Long-Context Agentic Simulation & Concurrent Context Sizing (TP=1 DGX Spark)", y=0.99)
-    fig.tight_layout(rect=[0, 0, 1, 0.93])
+    fig.suptitle("Long-Context Agentic Simulation & Concurrent Context Sizing (TP=1 DGX Spark)")
     fig.savefig(CHARTS / "agentic_and_maxctx.png", dpi=180, bbox_inches="tight")
     plt.close(fig)
 

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: "en-US" }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% seo %}
+    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="site-title" href="{{ "/" | relative_url }}">{{ site.title }}</a>
+        <nav class="site-nav">
+          {% unless page.url == "/" %}<a href="{{ "/" | relative_url }}">All benchmarks</a>{% endunless %}
+          <a href="{{ site.github.repository_url }}">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container-xl px-3 my-5 markdown-body">
+      {{ content }}
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>Code MIT · reports, charts and data CC BY 4.0</span>
+        {% if page.path %}<a href="{{ site.github.repository_url }}/blob/{{ site.github.source.branch | default: "main" }}/{{ page.path }}">View source</a>{% endif %}
+      </div>
+    </footer>
+  </body>
+</html>
