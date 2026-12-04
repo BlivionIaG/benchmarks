@@ -811,6 +811,34 @@ def _draw_xavier(ax) -> None:
     ax.set_axis_off()
 
 
+def _draw_tensorfold(ax) -> None:
+    """Generated TensorFold mark in the card's flat style: the folded lattice
+    sheet reduced to flat facets in the board-green palette, with lattice nodes
+    on the two wings. Coordinates are in a 1254-unit box, y down."""
+    from matplotlib.path import Path as MPath
+
+    facets = [  # back to front
+        ("#6f7d2c", [(700, 540), (820, 470), (960, 410), (1120, 405), (1205, 450), (1150, 560), (1050, 680), (990, 740), (850, 650), (830, 620)]),
+        ("#b9cc5c", [(45, 590), (130, 430), (230, 320), (330, 285), (400, 300), (440, 420), (480, 560), (500, 640), (440, 690), (300, 725), (150, 680)]),
+        ("#93a43e", [(330, 285), (400, 300), (560, 430), (700, 540), (830, 620), (850, 720), (760, 860), (600, 965), (545, 930), (510, 760), (480, 560), (440, 420)]),
+        ("#16181b", [(640, 640), (760, 580), (850, 650), (820, 760), (740, 850), (690, 770)]),
+        ("#a9bc50", [(850, 650), (990, 740), (1100, 850), (1165, 925), (1000, 950), (860, 880), (800, 800), (850, 720)]),
+    ]
+    for color, pts in facets:
+        ax.add_patch(matplotlib.patches.Polygon(pts, closed=True, facecolor=color, edgecolor="#1c1e22", linewidth=0.5, joinstyle="round"))
+    for k, step in ((1, 78), (0, 78)):  # lattice nodes on the left wing and the right wing
+        path = MPath(facets[k][1])
+        for gx in range(0, 1254, step):
+            for gy in range(0, 1254, step):
+                x, y = gx + 0.35 * gy % step, gy
+                if path.contains_point((x, y), radius=-26):
+                    ax.add_patch(matplotlib.patches.Circle((x, y), 9, facecolor="#f4f5f7", edgecolor="none"))
+    ax.set_xlim(30, 1220)
+    ax.set_ylim(980, 270)
+    ax.set_aspect("equal")
+    ax.set_axis_off()
+
+
 def _svg_wordmark(svg_file: Path):
     """Parse a simple SVG wordmark (relative m/h/v/l/z path commands only) into
     one matplotlib Path in SVG coordinates (y down). Holes are wound opposite to
@@ -891,6 +919,22 @@ def chart_social(data: dict) -> None:
     fig.text(0.04, 0.87, "Jetson AGX Xavier at 25 W", fontsize=33, fontweight="bold", color=ink, va="center")
 
     _draw_xavier(fig.add_axes([0.035, 0.20, 0.28, 0.55], facecolor="none"))
+
+    # Engine badge, top right
+    by0, bh0, pad = 0.815, 0.11, 0.014
+    ih = bh0 - 0.026
+    iw = ih * 6.28 / 12.0 * 1190 / 710
+    name = fig.text(0, by0 + bh0 / 2, "TensorFold", fontsize=17, fontweight="bold", color="white", va="center")
+    ver = fig.text(0, by0 + bh0 / 2 - 0.004, hw["tensorfold_version"].split()[-1].join(["v", ""]), fontsize=13, color=dim, va="center")
+    wn, wv = (t.get_window_extent(rend).width / fig.bbox.width for t in (name, ver))
+    bw = pad + iw + 0.010 + wn + 0.009 + wv + pad + 0.004
+    bx = 0.96 - bw
+    badge = rounded(bx, by0, bw, bh0, facecolor="#1c1e22", edgecolor=panel_edge, linewidth=1.0)
+    bg.add_patch(badge)
+    icon = fig.add_axes([bx + pad, by0 + 0.013, iw, ih], facecolor="none")
+    _draw_tensorfold(icon)
+    name.set_x(bx + pad + iw + 0.010)
+    ver.set_x(bx + pad + iw + 0.010 + wn + 0.009)
 
     x0, tw, th, gap, y_top = 0.335, 0.625, 0.255, 0.03, 0.495
     for i, (model, variant, cells) in enumerate(rows):
