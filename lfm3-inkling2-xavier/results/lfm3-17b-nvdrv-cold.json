@@ -1,0 +1,276 @@
+{
+  "arm": "lfm3-17b-nvdrv-cold",
+  "url": "http://127.0.0.1:18423",
+  "server_info": {
+    "/health": {
+      "status": "ok",
+      "model": "LFM3-1.7B",
+      "model_ids": [
+        "LFM3-1.7B"
+      ],
+      "max_batch_size": 1,
+      "warming": false,
+      "memory": {
+        "active": 2708737568,
+        "cache": 0,
+        "peak": 2708737568
+      },
+      "live": {
+        "connections": 0,
+        "waiting": 0,
+        "decode_tokens_per_second": 0.0,
+        "prefill_tokens_per_second": 0.0
+      },
+      "version": "1.3.7",
+      "backend": "cuda",
+      "device": "NVIDIA Jetson AGX Xavier (nvdriver GV11B)"
+    },
+    "/v1/models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "LFM3-1.7B",
+          "object": "model",
+          "created": 1796399197,
+          "owned_by": "tensorfold",
+          "capabilities": {
+            "text_generation": true,
+            "context_fitted": false,
+            "call_gates": false,
+            "loop_guard": true,
+            "thinking_budget": true,
+            "reasoning": true,
+            "reasoning_optional": false,
+            "answer_limit": true,
+            "structures": false,
+            "logprobs": false,
+            "penalties": false,
+            "prompt_logprobs": false,
+            "prompt_cache": false,
+            "cache_salt": false,
+            "warm_turns": false,
+            "plain_only": false,
+            "decides": false,
+            "pictures": false,
+            "greedy_only": false,
+            "slide_conversations": false,
+            "folded_memory": false,
+            "vision": false,
+            "speech": false,
+            "embeddings": false,
+            "readouts": false,
+            "rerank": false,
+            "thinking_switch": true,
+            "thinking_applicable": true
+          },
+          "context_length": 36864,
+          "max_model_len": 36864,
+          "reasoning": {
+            "default_enabled": false
+          },
+          "input_types": [
+            "text"
+          ]
+        }
+      ]
+    }
+  },
+  "ram_initial": {
+    "total_mib": 31119,
+    "used_mib": 8163,
+    "avail_mib": 22955,
+    "cma_free_mib": 422.2,
+    "max_temp_c": 46.5
+  },
+  "cold_prefill": {
+    "2048": {
+      "target_tokens": 2048,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 2030,
+          "cached_tokens": 0,
+          "ttft_ms": 1696.63,
+          "prefill_tps": 1196.5,
+          "decode_tps": 36.97,
+          "text_sha256": "cebfa14c2cfc742f",
+          "ram": {
+            "total_mib": 31119,
+            "used_mib": 8163,
+            "avail_mib": 22955,
+            "cma_free_mib": 422.2,
+            "max_temp_c": 47.5
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 2030,
+          "cached_tokens": 0,
+          "ttft_ms": 1691.28,
+          "prefill_tps": 1200.3,
+          "decode_tps": 37.01,
+          "text_sha256": "cebfa14c2cfc742f",
+          "ram": {
+            "total_mib": 31119,
+            "used_mib": 8163,
+            "avail_mib": 22955,
+            "cma_free_mib": 422.2,
+            "max_temp_c": 47.5
+          }
+        }
+      ],
+      "prompt_tokens_med": 2030,
+      "ttft_ms_med": 1693.95,
+      "prefill_tps_med": 1198.4,
+      "decode_tps_med": 36.99
+    },
+    "4096": {
+      "target_tokens": 4096,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 4078,
+          "cached_tokens": 0,
+          "ttft_ms": 3590.65,
+          "prefill_tps": 1135.7,
+          "decode_tps": 36.06,
+          "text_sha256": "5ddecb7d5b262375",
+          "ram": {
+            "total_mib": 31119,
+            "used_mib": 8164,
+            "avail_mib": 22955,
+            "cma_free_mib": 422.2,
+            "max_temp_c": 47.5
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 4078,
+          "cached_tokens": 0,
+          "ttft_ms": 3590.9,
+          "prefill_tps": 1135.6,
+          "decode_tps": 36.05,
+          "text_sha256": "9fcaef467eba9666",
+          "ram": {
+            "total_mib": 31119,
+            "used_mib": 8164,
+            "avail_mib": 22955,
+            "cma_free_mib": 422.2,
+            "max_temp_c": 47.5
+          }
+        }
+      ],
+      "prompt_tokens_med": 4078,
+      "ttft_ms_med": 3590.78,
+      "prefill_tps_med": 1135.7,
+      "decode_tps_med": 36.05
+    },
+    "8192": {
+      "target_tokens": 8192,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 8174,
+          "cached_tokens": 0,
+          "ttft_ms": 8106.85,
+          "prefill_tps": 1008.3,
+          "decode_tps": 34.38,
+          "text_sha256": "5e20af62a7125ffd",
+          "ram": {
+            "total_mib": 31119,
+            "used_mib": 8164,
+            "avail_mib": 22955,
+            "cma_free_mib": 422.2,
+            "max_temp_c": 47.5
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 8174,
+          "cached_tokens": 0,
+          "ttft_ms": 8102.9,
+          "prefill_tps": 1008.8,
+          "decode_tps": 34.39,
+          "text_sha256": "19f41f7dd0683cdc",
+          "ram": {
+            "total_mib": 31119,
+            "used_mib": 8164,
+            "avail_mib": 22955,
+            "cma_free_mib": 422.2,
+            "max_temp_c": 47.5
+          }
+        }
+      ],
+      "prompt_tokens_med": 8174,
+      "ttft_ms_med": 8104.88,
+      "prefill_tps_med": 1008.5,
+      "decode_tps_med": 34.39
+    },
+    "16384": {
+      "target_tokens": 16384,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 16366,
+          "cached_tokens": 0,
+          "ttft_ms": 19962.28,
+          "prefill_tps": 819.8,
+          "decode_tps": 31.51,
+          "text_sha256": "894b8758432a3382",
+          "ram": {
+            "total_mib": 31119,
+            "used_mib": 8164,
+            "avail_mib": 22955,
+            "cma_free_mib": 422.2,
+            "max_temp_c": 47.0
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 16366,
+          "cached_tokens": 0,
+          "ttft_ms": 19951.61,
+          "prefill_tps": 820.3,
+          "decode_tps": 31.49,
+          "text_sha256": "b2469e094ac5bc89",
+          "ram": {
+            "total_mib": 31119,
+            "used_mib": 8168,
+            "avail_mib": 22951,
+            "cma_free_mib": 422.2,
+            "max_temp_c": 47.0
+          }
+        }
+      ],
+      "prompt_tokens_med": 16366,
+      "ttft_ms_med": 19956.94,
+      "prefill_tps_med": 820.0,
+      "decode_tps_med": 31.5
+    },
+    "32768": {
+      "target_tokens": 32768,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 32750,
+          "cached_tokens": 0,
+          "ttft_ms": 54959.43,
+          "prefill_tps": 595.9,
+          "decode_tps": 26.97,
+          "text_sha256": "3e7210bba0490e35",
+          "ram": {
+            "total_mib": 31119,
+            "used_mib": 8176,
+            "avail_mib": 22942,
+            "cma_free_mib": 422.2,
+            "max_temp_c": 46.0
+          }
+        }
+      ],
+      "prompt_tokens_med": 32750,
+      "ttft_ms_med": 54959.43,
+      "prefill_tps_med": 595.9,
+      "decode_tps_med": 26.97
+    }
+  }
+}

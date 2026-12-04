@@ -1,0 +1,40 @@
+{
+  "alias": "xavier-1",
+  "device_tree_model": "NVIDIA Jetson AGX Xavier Developer Kit",
+  "kernel": "7.3.6-xavier1-gpu",
+  "arch": "aarch64",
+  "os_pretty": "Omarchy",
+  "cpu_summary": "CPU(s):                                  8\nOn-line CPU(s) list:                     0-7\nModel name:                              Carmel\nThread(s) per core:                      1\nCore(s) per cluster:                     8\nCPU(s) scaling MHz:                      100%\nNUMA node0 CPU(s):                       0-7",
+  "gpu": "Volta GV11B (sm_72, 512 CUDA cores, 64 Tensor Cores)",
+  "power_profile_bench": "25w-perf (--allow-over-15w)",
+  "gpu_max_freq_25w_hz": 828750000,
+  "emc_clk_rate_25w_hz": 2133000000,
+  "mem_total_kib": "31866492 kB",
+  "mem_available_kib": "25471284 kB",
+  "cma_free_kib": "434628 kB",
+  "swap_total_kib": "31865852 kB",
+  "nvme_1gib_direct_read": "1073741824 bytes (1.1 GB, 1.0 GiB) copied, 0.560617 s, 1.9 GB/s",
+  "tensorfold_version": "tensorfold-native 1.3.7",
+  "tensorfold_commit": "c83585fa0",
+  "cuda_stock_nvcc": "Build cuda_12.6.r12.6/compiler.35059454_0",
+  "volta_forever_forward": "/opt/volta-forever/forward",
+  "nvdriver_shim_sha256_16": "9b0e26fcc7388b09",
+  "models": {
+    "LFM3-1.7B": {
+      "bytes": 3475559539,
+      "gib": 3.24
+    },
+    "LFM3-1.7B-DSpark": {
+      "bytes": 632861555,
+      "gib": 0.59
+    },
+    "LFM3-Omni-2B": {
+      "bytes": 4351873139,
+      "gib": 4.05
+    },
+    "Inkling-2-Mini-HI2-3.5bpw": {
+      "bytes": 14671538680,
+      "gib": 13.66
+    }
+  }
+}

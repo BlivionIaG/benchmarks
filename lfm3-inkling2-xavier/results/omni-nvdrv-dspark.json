@@ -1,0 +1,1030 @@
+{
+  "arm": "omni-nvdrv-dspark",
+  "url": "http://127.0.0.1:18521",
+  "server_info": {
+    "/health": {
+      "status": "ok",
+      "model": "LFM3-Omni-2B",
+      "model_ids": [
+        "LFM3-Omni-2B"
+      ],
+      "max_batch_size": 4,
+      "warming": false,
+      "memory": {
+        "active": 5747594752,
+        "cache": 0,
+        "peak": 5747594752
+      },
+      "live": {
+        "connections": 0,
+        "waiting": 0,
+        "decode_tokens_per_second": 0.0,
+        "prefill_tokens_per_second": 0.0
+      },
+      "version": "1.3.7",
+      "backend": "cuda",
+      "device": "NVIDIA Jetson AGX Xavier (nvdriver GV11B)"
+    },
+    "/v1/models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "LFM3-Omni-2B",
+          "object": "model",
+          "created": 1796400767,
+          "owned_by": "tensorfold",
+          "capabilities": {
+            "text_generation": true,
+            "context_fitted": false,
+            "call_gates": false,
+            "loop_guard": true,
+            "thinking_budget": true,
+            "reasoning": true,
+            "reasoning_optional": false,
+            "answer_limit": true,
+            "structures": true,
+            "logprobs": false,
+            "penalties": false,
+            "prompt_logprobs": false,
+            "prompt_cache": true,
+            "cache_salt": true,
+            "warm_turns": false,
+            "plain_only": false,
+            "decides": false,
+            "pictures": false,
+            "greedy_only": false,
+            "slide_conversations": false,
+            "folded_memory": false,
+            "vision": true,
+            "speech": false,
+            "embeddings": false,
+            "readouts": false,
+            "rerank": false,
+            "thinking_switch": true,
+            "thinking_applicable": true
+          },
+          "context_length": 16384,
+          "max_model_len": 16384,
+          "reasoning": {
+            "default_enabled": false
+          },
+          "input_types": [
+            "text",
+            "image"
+          ]
+        }
+      ]
+    }
+  },
+  "ram_initial": {
+    "total_mib": 31119,
+    "used_mib": 11210,
+    "avail_mib": 19909,
+    "cma_free_mib": 422.2,
+    "max_temp_c": 45.5
+  },
+  "perf": {
+    "code_T0.0_c1": {
+      "key": "code_T0.0_c1",
+      "workload": "code",
+      "temperature": 0.0,
+      "concurrency": 1,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 2.7586,
+          "total_completion_tokens": 128,
+          "agg_decode_tps": 47.59,
+          "agg_e2e_tps": 46.4,
+          "stream_decode_tps_median": 47.59,
+          "ttft_ms_median": 86.8,
+          "ttft_ms_max": 86.8,
+          "itl_p50_ms": 39.34,
+          "itl_p95_ms": 40.53,
+          "itl_p99_ms": 41.46,
+          "text_shas": [
+            "7a964b1b997a1c99"
+          ]
+        },
+        {
+          "ok": true,
+          "wall_s": 2.5175,
+          "total_completion_tokens": 128,
+          "agg_decode_tps": 52.26,
+          "agg_e2e_tps": 50.84,
+          "stream_decode_tps_median": 52.26,
+          "ttft_ms_median": 84.54,
+          "ttft_ms_max": 84.54,
+          "itl_p50_ms": 39.33,
+          "itl_p95_ms": 40.32,
+          "itl_p99_ms": 40.72,
+          "text_shas": [
+            "6dc929cc2ff4fdcc"
+          ]
+        }
+      ],
+      "agg_decode_tps_med": 49.92,
+      "agg_e2e_tps_med": 48.62,
+      "stream_decode_tps_med": 49.92,
+      "ttft_ms_med": 85.67,
+      "itl_p50_ms_med": 39.34,
+      "itl_p95_ms_med": 40.42,
+      "itl_p99_ms_med": 41.09
+    },
+    "code_T0.7_c1": {
+      "key": "code_T0.7_c1",
+      "workload": "code",
+      "temperature": 0.7,
+      "concurrency": 1,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 2.8537,
+          "total_completion_tokens": 128,
+          "agg_decode_tps": 45.23,
+          "agg_e2e_tps": 44.85,
+          "stream_decode_tps_median": 45.23,
+          "ttft_ms_median": 43.52,
+          "ttft_ms_max": 43.52,
+          "itl_p50_ms": 39.82,
+          "itl_p95_ms": 40.8,
+          "itl_p99_ms": 41.47,
+          "text_shas": [
+            "4bccfaaca6747e84"
+          ]
+        },
+        {
+          "ok": true,
+          "wall_s": 3.2177,
+          "total_completion_tokens": 128,
+          "agg_decode_tps": 40.04,
+          "agg_e2e_tps": 39.78,
+          "stream_decode_tps_median": 40.04,
+          "ttft_ms_median": 43.31,
+          "ttft_ms_max": 43.31,
+          "itl_p50_ms": 38.68,
+          "itl_p95_ms": 40.17,
+          "itl_p99_ms": 41.09,
+          "text_shas": [
+            "2c1436635462abfe"
+          ]
+        }
+      ],
+      "agg_decode_tps_med": 42.63,
+      "agg_e2e_tps_med": 42.31,
+      "stream_decode_tps_med": 42.63,
+      "ttft_ms_med": 43.42,
+      "itl_p50_ms_med": 39.25,
+      "itl_p95_ms_med": 40.48,
+      "itl_p99_ms_med": 41.28
+    },
+    "chat_T0.0_c1": {
+      "key": "chat_T0.0_c1",
+      "workload": "chat",
+      "temperature": 0.0,
+      "concurrency": 1,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 3.2522,
+          "total_completion_tokens": 128,
+          "agg_decode_tps": 40.11,
+          "agg_e2e_tps": 39.36,
+          "stream_decode_tps_median": 40.11,
+          "ttft_ms_median": 83.19,
+          "ttft_ms_max": 83.19,
+          "itl_p50_ms": 38.69,
+          "itl_p95_ms": 40.08,
+          "itl_p99_ms": 42.1,
+          "text_shas": [
+            "bff10e821b6cca7c"
+          ]
+        },
+        {
+          "ok": true,
+          "wall_s": 3.3612,
+          "total_completion_tokens": 128,
+          "agg_decode_tps": 38.77,
+          "agg_e2e_tps": 38.08,
+          "stream_decode_tps_median": 38.77,
+          "ttft_ms_median": 83.35,
+          "ttft_ms_max": 83.35,
+          "itl_p50_ms": 38.75,
+          "itl_p95_ms": 40.19,
+          "itl_p99_ms": 41.96,
+          "text_shas": [
+            "ede475094b9a737b"
+          ]
+        }
+      ],
+      "agg_decode_tps_med": 39.44,
+      "agg_e2e_tps_med": 38.72,
+      "stream_decode_tps_med": 39.44,
+      "ttft_ms_med": 83.27,
+      "itl_p50_ms_med": 38.72,
+      "itl_p95_ms_med": 40.13,
+      "itl_p99_ms_med": 42.03
+    },
+    "chat_T0.7_c1": {
+      "key": "chat_T0.7_c1",
+      "workload": "chat",
+      "temperature": 0.7,
+      "concurrency": 1,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 3.5329,
+          "total_completion_tokens": 128,
+          "agg_decode_tps": 36.43,
+          "agg_e2e_tps": 36.23,
+          "stream_decode_tps_median": 36.43,
+          "ttft_ms_median": 43.85,
+          "ttft_ms_max": 43.85,
+          "itl_p50_ms": 38.33,
+          "itl_p95_ms": 40.06,
+          "itl_p99_ms": 42.43,
+          "text_shas": [
+            "fced160c9acfb82e"
+          ]
+        },
+        {
+          "ok": true,
+          "wall_s": 3.5601,
+          "total_completion_tokens": 128,
+          "agg_decode_tps": 36.13,
+          "agg_e2e_tps": 35.95,
+          "stream_decode_tps_median": 36.13,
+          "ttft_ms_median": 43.29,
+          "ttft_ms_max": 43.29,
+          "itl_p50_ms": 38.75,
+          "itl_p95_ms": 40.06,
+          "itl_p99_ms": 42.52,
+          "text_shas": [
+            "14d9c320ca6186c0"
+          ]
+        }
+      ],
+      "agg_decode_tps_med": 36.28,
+      "agg_e2e_tps_med": 36.09,
+      "stream_decode_tps_med": 36.28,
+      "ttft_ms_med": 43.57,
+      "itl_p50_ms_med": 38.54,
+      "itl_p95_ms_med": 40.06,
+      "itl_p99_ms_med": 42.48
+    },
+    "ram_after_perf": {
+      "total_mib": 31119,
+      "used_mib": 11226,
+      "avail_mib": 19892,
+      "cma_free_mib": 422.2,
+      "max_temp_c": 47.5
+    }
+  },
+  "vision": {
+    "c1": [
+      {
+        "id": "vis_512",
+        "n_images": 1,
+        "resolution": "512x512",
+        "ok": true,
+        "runs": [
+          {
+            "ok": true,
+            "prompt_tokens": 297,
+            "completion_tokens": 46,
+            "ttft_ms": 642.6,
+            "decode_tps": 42.08,
+            "itl_p95_ms": 41.74,
+            "score": 4,
+            "total": 4,
+            "text_sha256": "ff488b6605b0a33e",
+            "sample_text": "{\n  \"red_box\": \"ALPHA-74\",\n  \"green_box\": \"BETA-29\",\n  \"footer_code\": \"GAMMA-83\",\n  \"blue_shape\": \"circle\"\n}"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 297,
+            "completion_tokens": 46,
+            "ttft_ms": 637.0,
+            "decode_tps": 39.05,
+            "itl_p95_ms": 41.75,
+            "score": 4,
+            "total": 4,
+            "text_sha256": "ff488b6605b0a33e",
+            "sample_text": "{\n  \"red_box\": \"ALPHA-74\",\n  \"green_box\": \"BETA-29\",\n  \"footer_code\": \"GAMMA-83\",\n  \"blue_shape\": \"circle\"\n}"
+          }
+        ],
+        "prompt_tokens": 297,
+        "ttft_ms_med": 639.8,
+        "decode_tps_med": 40.56,
+        "accuracy_str": "4/4",
+        "passed": true
+      },
+      {
+        "id": "vis_1024",
+        "n_images": 1,
+        "resolution": "1024x1024",
+        "ok": true,
+        "runs": [
+          {
+            "ok": true,
+            "prompt_tokens": 532,
+            "completion_tokens": 30,
+            "ttft_ms": 1628.8,
+            "decode_tps": 38.43,
+            "itl_p95_ms": 42.71,
+            "score": 3,
+            "total": 3,
+            "text_sha256": "2db51de31b6ef1a1",
+            "sample_text": "Q1 = 142, Q4 = 356. The difference Q4 \u2212 Q1 = 356 \u2212 142 = **214**."
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 532,
+            "completion_tokens": 59,
+            "ttft_ms": 1603.6,
+            "decode_tps": 44.18,
+            "itl_p95_ms": 43.1,
+            "score": 3,
+            "total": 3,
+            "text_sha256": "688f08a3cce92087",
+            "sample_text": "The value for **Q1** is 142, and the value for **Q4** is 356. The difference is 356 \u2212 142 = **214**.\n\n- Q1: 142\n- Q4: 356\n- Q4 \u2212 Q1: 214"
+          }
+        ],
+        "prompt_tokens": 532,
+        "ttft_ms_med": 1616.2,
+        "decode_tps_med": 41.3,
+        "accuracy_str": "3/3",
+        "passed": true
+      },
+      {
+        "id": "vis_1080p",
+        "n_images": 1,
+        "resolution": "1920x1080",
+        "ok": true,
+        "runs": [
+          {
+            "ok": true,
+            "prompt_tokens": 518,
+            "completion_tokens": 54,
+            "ttft_ms": 1610.1,
+            "decode_tps": 44.5,
+            "itl_p95_ms": 42.63,
+            "score": 3,
+            "total": 4,
+            "text_sha256": "450dc7cffba55693",
+            "sample_text": "- **Filename:** `allocator.py`\n- **Line number:** 42\n- **Exception type:** `ZeroDivisionError: integer division or modulo by zero (divisor=0)`\n- **TRACE_ID:** `ERR=9042`"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 518,
+            "completion_tokens": 56,
+            "ttft_ms": 1604.9,
+            "decode_tps": 40.25,
+            "itl_p95_ms": 42.7,
+            "score": 4,
+            "total": 4,
+            "text_sha256": "32c857ad66bcb86d",
+            "sample_text": "- **Filename:** `allocator.py`\n- **Line number:** 42\n- **Exception type:** `ZeroDivisionError` (integer division or modulo by zero (divisor=0))\n- **TRACE_ID:** `ERR-9042`"
+          }
+        ],
+        "prompt_tokens": 518,
+        "ttft_ms_med": 1607.5,
+        "decode_tps_med": 42.38,
+        "accuracy_str": "3/4",
+        "passed": false
+      },
+      {
+        "id": "vis_multi4",
+        "n_images": 4,
+        "resolution": "1024x1024",
+        "ok": true,
+        "runs": [
+          {
+            "ok": true,
+            "prompt_tokens": 531,
+            "completion_tokens": 40,
+            "ttft_ms": 1072.1,
+            "decode_tps": 44.38,
+            "itl_p95_ms": 42.62,
+            "score": 4,
+            "total": 4,
+            "text_sha256": "63aa05db569030ba",
+            "sample_text": "- Panel 1: K7-904\n- Panel 2: M3-218\n- Panel 3: P9-551\n- Panel 4: R2-670"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 531,
+            "completion_tokens": 44,
+            "ttft_ms": 1067.9,
+            "decode_tps": 51.43,
+            "itl_p95_ms": 42.73,
+            "score": 4,
+            "total": 4,
+            "text_sha256": "f632b92d4a0c31fb",
+            "sample_text": "- **Panel 1:** K7-904\n- **Panel 2:** M3-218\n- **Panel 3:** P9-551\n- **Panel 4:** R2-670"
+          }
+        ],
+        "prompt_tokens": 531,
+        "ttft_ms_med": 1070.0,
+        "decode_tps_med": 47.91,
+        "accuracy_str": "4/4",
+        "passed": true
+      }
+    ],
+    "c4": {
+      "id": "vis_1080p",
+      "concurrency": 4,
+      "ok_count": 4,
+      "wall_s": 8.07,
+      "ttft_ms_med": 3973.8,
+      "agg_decode_tps": 30.82,
+      "text_shas": [
+        "2eeb9c37eda8c89e",
+        "ace8b7cb1f8c9318",
+        "4ca16788e95f5d4b",
+        "05908abfba49fbfa"
+      ],
+      "errors": []
+    },
+    "ram_after_vision": {
+      "total_mib": 31119,
+      "used_mib": 11217,
+      "avail_mib": 19901,
+      "cma_free_mib": 422.2,
+      "max_temp_c": 47.5
+    }
+  },
+  "tasks": {
+    "total": 60,
+    "passed": 37,
+    "accuracy_pct": 61.67,
+    "by_category": {
+      "math": {
+        "passed": 24,
+        "total": 25,
+        "pct": 96.0
+      },
+      "code": {
+        "passed": 0,
+        "total": 20,
+        "pct": 0.0
+      },
+      "logic": {
+        "passed": 13,
+        "total": 15,
+        "pct": 86.7
+      }
+    },
+    "items": [
+      {
+        "id": "math_00",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "2015",
+        "text_sha256": "63efee94ba4c942b",
+        "got_tail": "imes (10 + 4) = 1420 + 568 = 1988\\).\n\nThen add 27:  \n\\(1988 + 27 = 2015\\).\n\nThus the result is 2015.\n\nFINAL_ANSWER: 2015"
+      },
+      {
+        "id": "math_01",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "1434",
+        "text_sha256": "ee233e4766cf6ee0",
+        "got_tail": "l number of widgets shipped is \\(16 \\times 3 = 48\\). The remaining widgets are \\(1482 - 48 = 1434\\).\n\nFINAL_ANSWER: 1434"
+      },
+      {
+        "id": "math_02",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4880",
+        "text_sha256": "f78dec79ea9a260d",
+        "got_tail": "22 \\times (4 \\times 10) = (122 \\times 4) \\times 10 = 488 \\times 10 = 4880\\).\n\nSo the result is 4880.\n\nFINAL_ANSWER: 4880"
+      },
+      {
+        "id": "math_03",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4156",
+        "text_sha256": "2ec9f1c5f8f3d7e1",
+        "got_tail": " \\times 10 = 414 \\times 10 = 4140\\).\n\nThen add 16:  \n\\(4140 + 16 = 4156\\).\n\nThus the result is 4156.\n\nFINAL_ANSWER: 4156"
+      },
+      {
+        "id": "math_04",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "14932",
+        "text_sha256": "25e63913250a9708",
+        "got_tail": " number of widgets shipped is \\(26 \\times 3 = 78\\).  \n\nWidgets remaining: \\(15,010 - 78 = 14,932\\).\n\nFINAL_ANSWER: 14932"
+      },
+      {
+        "id": "math_05",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3690",
+        "text_sha256": "78d587947e418356",
+        "got_tail": " = 82 \\times (40 + 5) = 82 \\times 40 + 82 \\times 5 = 3280 + 410 = 3690\\).\n\nThus, the result is 3690.\n\nFINAL_ANSWER: 3690"
+      },
+      {
+        "id": "math_06",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3196",
+        "text_sha256": "475a42fc0428e9dc",
+        "got_tail": "+ 36 \\times 8 = 2880 + 288 = 3168.\\)\n\nThen add 28:  \n\\(3168 + 28 = 3196.\\)\n\nThus the result is 3196.\n\nFINAL_ANSWER: 3196"
+      },
+      {
+        "id": "math_07",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3717",
+        "text_sha256": "f76829746cbf4f9e",
+        "got_tail": "the total widgets shipped is \\(42 \\times 3 = 126\\). The remaining widgets are \\(3843 - 126 = 3717\\).\n\nFINAL_ANSWER: 3717"
+      },
+      {
+        "id": "math_08",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3367",
+        "text_sha256": "ea247df828bf2282",
+        "got_tail": "91 \\times 30 = 2730\\)\n- \\(91 \\times 7 = 637\\)\n\nAdd: \\(2730 + 637 = 3367\\).\n\nThus the result is 3367.\n\nFINAL_ANSWER: 3367"
+      },
+      {
+        "id": "math_09",
+        "category": "math",
+        "ok": true,
+        "pass": false,
+        "expected": "10129",
+        "text_sha256": "40b5243c4e106d6f",
+        "got_tail": "\\times 4 = 9480 + 632 = 10172.\\)\n\nThen add 17:  \n\\(10172 + 17 = 10189.\\)\n\nThus the result is 10189.\n\nFINAL_ANSWER: 10189"
+      },
+      {
+        "id": "math_10",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "1376",
+        "text_sha256": "8945f7c4df70d4e5",
+        "got_tail": "o the number of widgets shipped is \\(23 \\times 3 = 69\\).  \nWidgets remaining = \\(1445 - 69 = 1376\\).\n\nFINAL_ANSWER: 1376"
+      },
+      {
+        "id": "math_11",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4248",
+        "text_sha256": "e3701e550ad060fd",
+        "got_tail": " 118 \\times (30 + 6) = 118 \\times 30 + 118 \\times 6 = 3540 + 708 = 4248\\).\n\nThus the result is 4248.\n\nFINAL_ANSWER: 4248"
+      },
+      {
+        "id": "math_12",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "2425",
+        "text_sha256": "8eeb92058e265dfb",
+        "got_tail": "+ 28 \\times 6 = 2240 + 168 = 2408.\\)\n\nThen add 17:  \n\\(2408 + 17 = 2425.\\)\n\nThus the result is 2425.\n\nFINAL_ANSWER: 2425"
+      },
+      {
+        "id": "math_13",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "492",
+        "text_sha256": "7b70af307b055d41",
+        "got_tail": "idgets. The shipments are \\(21 \\times 3 = 63\\) widgets. The remaining widgets are \\(555 - 63 = 492\\).\n\nFINAL_ANSWER: 492"
+      },
+      {
+        "id": "math_14",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4284",
+        "text_sha256": "19f746f7092edb7f",
+        "got_tail": "iply by 17:\n\n\\(252 \\times 17 = 252 \\times (10 + 7) = 2520 + 1764 = 4284\\).\n\nThus the result is 4284.\n\nFINAL_ANSWER: 4284"
+      },
+      {
+        "id": "math_15",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4451",
+        "text_sha256": "87b214017a4587a6",
+        "got_tail": " 116 \\times 2 = 4640 - 232 = 4408.\\)\n\nThen add 43:  \n\\(4408 + 43 = 4451.\\)\n\nThus the result is 4451.\n\nFINAL_ANSWER: 4451"
+      },
+      {
+        "id": "math_16",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "6316",
+        "text_sha256": "167dcf519bad8c55",
+        "got_tail": "so the number of widgets shipped is \\(13 \\times 3 = 39\\).  \nWidgets remaining: \\(6355 - 39 = 6316\\).\n\nFINAL_ANSWER: 6316"
+      },
+      {
+        "id": "math_17",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "328",
+        "text_sha256": "913a5b8fc7827f2c",
+        "got_tail": "rentheses:  \n\\(20 + 21 = 41\\).\n\nThen multiply by 8:  \n\\(41 \\times 8 = 328\\).\n\nThus the result is 328.\n\nFINAL_ANSWER: 328"
+      },
+      {
+        "id": "math_18",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "5695",
+        "text_sha256": "d9bb6e41825dcf0b",
+        "got_tail": " 132 \\times 3 = 5280 + 396 = 5676\\).\n\nThen add 19:  \n\\(5676 + 19 = 5695\\).\n\nThus the result is 5695.\n\nFINAL_ANSWER: 5695"
+      },
+      {
+        "id": "math_19",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "13234",
+        "text_sha256": "148ce4c68b1ae4c6",
+        "got_tail": " number of widgets shipped is \\(22 \\times 3 = 66\\).  \nWidgets remaining = \\(13,300 - 66 = 13,234\\).\n\nFINAL_ANSWER: 13234"
+      },
+      {
+        "id": "math_20",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3735",
+        "text_sha256": "0530acf6c63ee465",
+        "got_tail": "ltiply by 15:\n\n\\(249 \\times 15 = 249 \\times (10 + 5) = 2490 + 1245 = 3735\\).\n\nSo the result is 3735.\n\nFINAL_ANSWER: 3735"
+      },
+      {
+        "id": "math_21",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "741",
+        "text_sha256": "ac919ff7b4b38739",
+        "got_tail": "times 40 + 17 \\times 2 = 680 + 34 = 714\\).\n\nThen add 27: \\(714 + 27 = 741\\).\n\nThus the result is 741.\n\nFINAL_ANSWER: 741"
+      },
+      {
+        "id": "math_22",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4836",
+        "text_sha256": "10b92d644756ff38",
+        "got_tail": "s, so the total widgets shipped is \\(26 \\times 3 = 78\\).  \nWidgets remaining = \\(4914 - 78 = 4836\\).\n\nFINAL_ANSWER: 4836"
+      },
+      {
+        "id": "math_23",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "5136",
+        "text_sha256": "b1e906e2e60b32e5",
+        "got_tail": "107 \\times (50 - 2) = 107 \\times 50 - 107 \\times 2 = 5350 - 214 = 5136\\).\n\nThus, the result is 5136.\n\nFINAL_ANSWER: 5136"
+      },
+      {
+        "id": "math_24",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "864",
+        "text_sha256": "2fe371c284687f5f",
+        "got_tail": " = 48 \\times (10 + 7) = 480 + 336 = 816\\).\n\nThen add 48: \\(816 + 48 = 864\\).\n\nThus the result is 864.\n\nFINAL_ANSWER: 864"
+      },
+      {
+        "id": "code_00",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "1033",
+        "text_sha256": "36457e07bfcace0a",
+        "got_tail": "integer value is:\n\n`((((33**7 * 3 + 1) * 3 + 2) * 3 + 3) ** 7`.\n\nFINAL_ANSWER: ((((33**7 * 3 + 1) * 3 + 2) * 3 + 3) ** 7"
+      },
+      {
+        "id": "code_01",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "109694",
+        "text_sha256": "3e01da5275661e6b",
+        "got_tail": "3 + 3) = 47463 \u2192 47463^7\n- step 8: (47463*3 + 0) = 14289 \u2192 14289^7\n\nThe final value is `14289^7`.\n\nFINAL_ANSWER: 14289^7"
+      },
+      {
+        "id": "code_02",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "81032",
+        "text_sha256": "a04053ef783afc76",
+        "got_tail": "+ 0 \\right)^7 + 0 \\right)^7 + 0 \\right)^7 + 0 \\right)^7 + 0\n\\]\n\nwhich is:\n\n\\[\n\\left( \\left( 36^7 \\right)^7 + 0 \\right)^7"
+      },
+      {
+        "id": "code_03",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "3001",
+        "text_sha256": "a088bae0ac52b330",
+        "got_tail": "e final integer is simply that huge number plus 39, all raised to the 7th power.\n\nFINAL_ANSWER: (2916 * 36**7 + 39) ** 7"
+      },
+      {
+        "id": "code_04",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "1002",
+        "text_sha256": "1fb1fbfc1467dcc1",
+        "got_tail": "above, but the expression itself is the exact final value.)\n\nFINAL_ANSWER: (181098529)^7 + (181098529 * 3) + (2 * 3) + 3"
+      },
+      {
+        "id": "code_05",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "6960",
+        "text_sha256": "f0cb768e80aebb94",
+        "got_tail": "teration (`step = 5`).\n\nThus, `val` equals `((27^7 * 3 + 1) * 3 + 1) ^ 7`.\n\nFINAL_ANSWER: ((27**7 * 3 + 1) * 3 + 1) ** 7"
+      },
+      {
+        "id": "code_06",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "267158",
+        "text_sha256": "1e33545d9ebe3871",
+        "got_tail": ",000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000"
+      },
+      {
+        "id": "code_07",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "89051",
+        "text_sha256": "8264c233f37d18e0",
+        "got_tail": " power of 100730. Since the problem asks for the exact final integer value, we present it as is.\n\nFINAL_ANSWER: 100730^7"
+      },
+      {
+        "id": "code_08",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "81032",
+        "text_sha256": "a04053ef783afc76",
+        "got_tail": "+ 0 \\right)^7 + 0 \\right)^7 + 0 \\right)^7 + 0 \\right)^7 + 0\n\\]\n\nwhich is:\n\n\\[\n\\left( \\left( 36^7 \\right)^7 + 0 \\right)^7"
+      },
+      {
+        "id": "code_09",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "83719",
+        "text_sha256": "00509d3273128974",
+        "got_tail": " (exponentiation by 7): `1, 45, 68, 106, 2184, 892, 2196, 6558`.\n\nThus after the loop, `val = 6558`.\n\nFINAL_ANSWER: 6558"
+      },
+      {
+        "id": "code_10",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "275",
+        "text_sha256": "fff0d12a5a08cd6c",
+        "got_tail": "s `val` after the loop is the expression above. Evaluating it yields the integer `134,217,728`.\n\nFINAL_ANSWER: 134217728"
+      },
+      {
+        "id": "code_11",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "1883",
+        "text_sha256": "a542cde9c2bc0af5",
+        "got_tail": "000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,"
+      },
+      {
+        "id": "code_12",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "7473",
+        "text_sha256": "fe8678b6bb99032b",
+        "got_tail": "+ 1) = 3808 \u2192 3808^7  \n- step 6: (3808*3 + 2) = 11434 \u2192 11434^7  \n\nThe final value is `11434^7`.\n\nFINAL_ANSWER: 11434**7"
+      },
+      {
+        "id": "code_13",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "50898",
+        "text_sha256": "76c8bc396acb87b8",
+        "got_tail": "= 1\u202f080\u202f448\u202f192  \n  38\u2077 = 1\u202f080\u202f448\u202f192  \n\nThus the final value of `val` is **1\u202f080\u202f448\u202f192**.\n\nFINAL_ANSWER: 1080448192"
+      },
+      {
+        "id": "code_14",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "3100",
+        "text_sha256": "a894ddf9215f67f3",
+        "got_tail": "modulo 3? The instruction says \"exact final integer value\". Could it be that the loop runs 5 times, but the step is from"
+      },
+      {
+        "id": "code_15",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "7271",
+        "text_sha256": "64a578fa78516629",
+        "got_tail": " + 72 = 801`\n- `B6 = 8 + (0+1+2+3+4+5) = 8 + 15 = 23`\n\nThus `val = 801 * 3 + 23 = 2403 + 23 = 2426`.\n\nFINAL_ANSWER: 2426"
+      },
+      {
+        "id": "code_16",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "830",
+        "text_sha256": "37f92d5e6575da9d",
+        "got_tail": "898976129 + 0) ^ 7 = 13898976129 ^ 7`.\n\nThus the final value of `val` is `13898976129 ^ 7`.\n\nFINAL_ANSWER: 13898976129^7"
+      },
+      {
+        "id": "code_17",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "3827",
+        "text_sha256": "d88d40200c114704",
+        "got_tail": ": (6562^7 * 3 + 2) * 3 + 3 = 6562^7 * 9 + 6 + 3 = 6562^7 * 9 + 9\n- step 4: (6562^7 * 9 + 9) * 3 + 0 = 6562^7 * 27 + 27\n\n"
+      },
+      {
+        "id": "code_18",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "914",
+        "text_sha256": "e578c67913f8be72",
+        "got_tail": "ch is far beyond any practical representation.\n\nThus, the exact final integer value of `val` is:\n\nFINAL_ANSWER: 279936^7"
+      },
+      {
+        "id": "code_19",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "31231",
+        "text_sha256": "779051af791c743c",
+        "got_tail": " 10463633022 \u2192 huge\n\nThe final value is an extremely large integer, but the exact integer is:\n\nFINAL_ANSWER: 10463633022"
+      },
+      {
+        "id": "logic_00",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "[92, 53, 41, 18, 7]",
+        "text_sha256": "1cda44bc816d2a06",
+        "got_tail": "The deduplicated list sorted in strictly descending order is: [92, 53, 41, 18, 7].\n\nFINAL_ANSWER: [92, 53, 41, 18, 7]"
+      },
+      {
+        "id": "logic_01",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "144",
+        "text_sha256": "d3fbdc272b277098",
+        "got_tail": "\nF(10) &= 55 \\\\\nF(11) &= 89 \\\\\nF(12) &= 144\n\\end{aligned}\n\\]\n\nThus, the 12th Fibonacci number is 144.\n\nFINAL_ANSWER: 144"
+      },
+      {
+        "id": "logic_02",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "F5",
+        "text_sha256": "940b105d4678f0fa",
+        "got_tail": "The decimal number 245 in hexadecimal is 0x1F5. Removing the 0x prefix gives 1F5.\n\nFINAL_ANSWER: 1F5"
+      },
+      {
+        "id": "logic_03",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "16",
+        "text_sha256": "519c65da5888ddd6",
+        "got_tail": "l binary tree of height\u202f4. In such a tree, the number of leaves is \\(2^{\\text{height}} = 2^{4} = 16\\).\n\nFINAL_ANSWER: 16"
+      },
+      {
+        "id": "logic_04",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "True",
+        "text_sha256": "44b5caa483073319",
+        "got_tail": "\n- `(True and not False) or (False and True)` \u2192 `True or False` \u2192 `True`\n\nThus the result is `True`.\n\nFINAL_ANSWER: True"
+      },
+      {
+        "id": "logic_05",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "7",
+        "text_sha256": "30daaeee6982b325",
+        "got_tail": "The prime numbers strictly between 20 and 50 are: 23, 29, 31, 37, 41, 43, 47. That is 7 primes.\n\nFINAL_ANSWER: 7"
+      },
+      {
+        "id": "logic_06",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "28000",
+        "text_sha256": "ea08d2d0c6a94876",
+        "got_tail": "With 1000 tokens active, the total size is:\n\n\\(28 \\text{ KiB} \\times 1000 = 28{,}000 \\text{ KiB}\\).\n\nFINAL_ANSWER: 28000"
+      },
+      {
+        "id": "logic_07",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "64",
+        "text_sha256": "1e3e7f6d8a7b17b4",
+        "got_tail": " 17 \u00d7 60 = 1020). The remainder 1024 % 17 is 4 (since 1024 - 1020 = 4). Adding them gives 60 + 4 = 64.\n\nFINAL_ANSWER: 64"
+      },
+      {
+        "id": "logic_08",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "18",
+        "text_sha256": "5bd53b3dd50bc8f7",
+        "got_tail": "non\u2011zero remainder is the GCD. The last non\u2011zero remainder is 18.\n\nThus, the GCD of 252 and 198 is 18.\n\nFINAL_ANSWER: 18"
+      },
+      {
+        "id": "logic_09",
+        "category": "logic",
+        "ok": true,
+        "pass": false,
+        "expected": "EVITALUCEPS",
+        "text_sha256": "47a830f21442aeb5",
+        "got_tail": "FINAL_ANSWER: LAVITECPAS"
+      },
+      {
+        "id": "logic_10",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "16",
+        "text_sha256": "e93564eb3e06eec3",
+        "got_tail": "orkers, the time required is \\(\\frac{48 \\text{ worker\u2011hours}}{3 \\text{ workers}} = 16 \\text{ hours}\\).\n\nFINAL_ANSWER: 16"
+      },
+      {
+        "id": "logic_11",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "2",
+        "text_sha256": "a1c0affd87430e11",
+        "got_tail": "= 31\\) remainder \\(2\\) because \\(11 \\times 31 = 341\\) and \\(343 - 341 = 2\\).\n\nThus, the remainder is 2.\n\nFINAL_ANSWER: 2"
+      },
+      {
+        "id": "logic_12",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "36",
+        "text_sha256": "d8a7e648402f2278",
+        "got_tail": "frac{9 \\times 8}{2} = \\frac{72}{2} = 36.\n\\]\n\nThus, the complete undirected graph \\(K_9\\) has 36 edges.\n\nFINAL_ANSWER: 36"
+      },
+      {
+        "id": "logic_13",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "225",
+        "text_sha256": "220cddb21b0c6fbc",
+        "got_tail": ", 29.\n\nThe sum of the first \\(n\\) odd integers is \\(n^2\\). For \\(n = 15\\), the sum is \\(15^2 = 225\\).\n\nFINAL_ANSWER: 225"
+      },
+      {
+        "id": "logic_14",
+        "category": "logic",
+        "ok": true,
+        "pass": false,
+        "expected": "23",
+        "text_sha256": "1a8c99eb0bd50d9e",
+        "got_tail": "ssa). The leading 1 of the fraction is implicit, so the number of explicit fraction/mantissa bits is 8.\n\nFINAL_ANSWER: 8"
+      }
+    ]
+  },
+  "libcuda_maps": [
+    "ffff99c50000-ffff99c6f000 r--p 00000000 103:01 5900238                   /opt/nvdriver-gv11b/cuda-shim/libnvdriver_cuda.so",
+    "ffff99c6f000-ffff99c7e000 ---p 0001f000 103:01 5900238                   /opt/nvdriver-gv11b/cuda-shim/libnvdriver_cuda.so",
+    "ffff99c7e000-ffff99cda000 r-xp 0001e000 103:01 5900238                   /opt/nvdriver-gv11b/cuda-shim/libnvdriver_cuda.so",
+    "ffff99cda000-ffff99ce9000 ---p 0008a000 103:01 5900238                   /opt/nvdriver-gv11b/cuda-shim/libnvdriver_cuda.so",
+    "ffff99ce9000-ffff99ced000 r--p 00079000 103:01 5900238                   /opt/nvdriver-gv11b/cuda-shim/libnvdriver_cuda.so",
+    "ffff99ced000-ffff99cfc000 ---p 0009d000 103:01 5900238                   /opt/nvdriver-gv11b/cuda-shim/libnvdriver_cuda.so",
+    "ffff99cfc000-ffff99cfd000 rw-p 0007c000 103:01 5900238                   /opt/nvdriver-gv11b/cuda-shim/libnvdriver_cuda.so"
+  ]
+}

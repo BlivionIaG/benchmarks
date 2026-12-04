@@ -5,6 +5,7 @@ __pycache__/
 
 # Large regenerable dataset inputs
 qwen38-flash-next-spark/datasets/tokenizer.json
+lfm3-inkling2-xavier/datasets/tokenizer.json
 
 # Jekyll build output (GitHub Pages builds server-side)
 _site/

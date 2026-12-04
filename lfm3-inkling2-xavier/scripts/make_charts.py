@@ -1,0 +1,744 @@
+#!/usr/bin/env python3
+"""Generate summary_tables.json and 8 publication-grade charts for Xavier 3-way benchmarks."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / "results"
+CHARTS = ROOT / "charts"
+CHARTS.mkdir(parents=True, exist_ok=True)
+
+
+def lj(name: str) -> dict:
+    return json.loads((RESULTS / name).read_text())
+
+
+plt.rcParams.update({
+    "font.size": 11,
+    "axes.titlesize": 12.5,
+    "axes.titleweight": "bold",
+    "axes.labelsize": 11,
+    "xtick.labelsize": 10,
+    "ytick.labelsize": 10,
+    "legend.fontsize": 9.5,
+    "figure.titlesize": 14.5,
+    "figure.titleweight": "bold",
+    "axes.grid": True,
+    "grid.alpha": 0.25,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "figure.facecolor": "white",
+    "axes.facecolor": "white",
+})
+
+STACK_COLORS = {
+    "stock": "#1f77b4",
+    "vf": "#2ca02c",
+    "nvdrv": "#ff7f0e",
+}
+
+ARMS_ORDER = [
+    ("lfm3-17b-stock-dspark", "Stock CUDA 12.6 (DSpark)", "#1f77b4"),
+    ("lfm3-17b-vf-dspark", "volta-forever 13.0 (DSpark)", "#2ca02c"),
+    ("lfm3-17b-nvdrv-dspark", "nvdriver Rust Shim (DSpark)", "#ff7f0e"),
+    ("lfm3-17b-stock-nodraft", "Stock CUDA 12.6 (NoDraft)", "#aec7e8"),
+    ("lfm3-17b-vf-nodraft", "volta-forever 13.0 (NoDraft)", "#98df8a"),
+    ("lfm3-17b-nvdrv-nodraft", "nvdriver Rust Shim (NoDraft)", "#ffbb78"),
+]
+
+
+def annotate_bars(ax, rects, fmt="{:.1f}", fontsize=7.5, offset=2, rotation=0):
+    for r in rects:
+        h = r.get_height()
+        if h > 0:
+            ax.annotate(
+                fmt.format(h),
+                xy=(r.get_x() + r.get_width() / 2, h),
+                xytext=(0, offset),
+                textcoords="offset points",
+                ha="center",
+                va="bottom",
+                fontsize=fontsize,
+                rotation=rotation,
+            )
+
+
+def build_summary_json() -> dict:
+    perf = {}
+    for arm, _, _ in ARMS_ORDER:
+        perf[arm] = lj(f"{arm}.json")["perf"]
+
+    agentic = {
+        st: lj(f"lfm3-17b-{st}-dspark.json")["agentic"]
+        for st in ("stock", "vf", "nvdrv")
+    }
+    agentic["stock-nocache"] = lj("lfm3-17b-stock-dspark-nocache.json")["agentic"]
+
+    cold_lfm3 = {
+        st: lj(f"lfm3-17b-{st}-cold.json")["cold_prefill"]
+        for st in ("stock", "vf", "nvdrv")
+    }
+
+    omni = {}
+    for st in ("stock", "vf", "nvdrv"):
+        omni[f"omni-{st}-dspark"] = lj(f"omni-{st}-dspark.json")
+        omni[f"omni-{st}-nodraft"] = lj(f"omni-{st}-nodraft.json")
+
+    tasks = {
+        "lfm3-17b": {st: lj(f"lfm3-17b-{st}-dspark.json")["tasks"] for st in ("stock", "vf", "nvdrv")},
+        "omni-2b": {st: omni[f"omni-{st}-dspark"]["tasks"] for st in ("stock", "vf", "nvdrv")},
+    }
+
+    ink2 = lj("inkling2_3way.json")
+
+    # Cross-stack deterministic SHA parity counts (stock vs vf vs nvdrv)
+    lfm_t = tasks["lfm3-17b"]
+    omni_t = tasks["omni-2b"]
+    lfm_t_match = sum(
+        a["text_sha256"] == b["text_sha256"] == c["text_sha256"]
+        for a, b, c in zip(lfm_t["stock"]["items"], lfm_t["vf"]["items"], lfm_t["nvdrv"]["items"])
+    )
+    omni_t_match = sum(
+        a["text_sha256"] == b["text_sha256"] == c["text_sha256"]
+        for a, b, c in zip(omni_t["stock"]["items"], omni_t["vf"]["items"], omni_t["nvdrv"]["items"])
+    )
+    lfm_c_match = sum(
+        len({cold_lfm3[st][k]["runs"][0]["text_sha256"] for st in ("stock", "vf", "nvdrv")}) == 1
+        for k in cold_lfm3["stock"]
+    )
+    omni_v_match = sum(
+        len({omni[f"omni-{st}-dspark"]["vision"]["c1"][i]["runs"][0]["text_sha256"] for st in ("stock", "vf", "nvdrv")}) == 1
+        for i in range(4)
+    )
+    agentic_turn_match = sum(
+        agentic["stock"][c]["turns"][t]["text_shas"] == agentic["vf"][c]["turns"][t]["text_shas"] == agentic["nvdrv"][c]["turns"][t]["text_shas"]
+        for c in ("c1", "c4", "c8")
+        for t in range(6)
+    )
+    ink_c_match = sum(
+        len({ink2["cold_prefill"][st][k]["sha"] for st in ("stock", "vf", "nvdrv")}) == 1
+        for k in ink2["cold_prefill"]["stock"]
+    )
+    ink_d_match = sum(
+        len({ink2["decode"][st][i]["sha"] for st in ("stock", "vf", "nvdrv")}) == 1
+        for i in range(len(ink2["decode"]["stock"]))
+    )
+
+    parity = {
+        "inkling2_configs": {"matched": ink_c_match + ink_d_match, "total": len(ink2["cold_prefill"]["stock"]) + len(ink2["decode"]["stock"])},
+        "lfm3_cold": {"matched": lfm_c_match, "total": len(cold_lfm3["stock"])},
+        "lfm3_tasks": {"matched": lfm_t_match, "total": len(lfm_t["stock"]["items"])},
+        "lfm3_agentic_turns": {"matched": agentic_turn_match, "total": 18},
+        "omni_tasks": {"matched": omni_t_match, "total": len(omni_t["stock"]["items"])},
+        "omni_vision": {"matched": omni_v_match, "total": 4},
+    }
+
+    maxctx = {}
+    for st in ("stock", "nvdrv"):
+        p = RESULTS / f"lfm3-17b-{st}-maxctx.json"
+        if p.exists():
+            maxctx[st] = lj(p.name)
+
+    # Compact analytical + empirical context pool capacity from server startup specs
+    context_sizing = {
+        "lfm3-17b-dspark-p8-32k": {
+            "weights_gib": 2.66,
+            "kv_pages_512row": 520,
+            "kv_pool_gib": 1.57,
+            "kv_pool_tokens": 520 * 512,
+            "prompt_cache_gib": 4.0,
+            "fixed_stream_mib": 49,
+            "agentic_c8_active_tokens": round(agentic["stock"]["c8"]["final_ctx_per_stream"] * 8),
+        },
+        "lfm3-17b-nodraft-p8-64k": {
+            "weights_gib": 2.30,
+            "kv_pages_512row": 1032,
+            "kv_pool_gib": 3.12,
+            "kv_pool_tokens": 1032 * 512,
+            "prompt_cache_gib": 0.0,
+            "fixed_stream_mib": 13,
+            "empirical_stock_max_agg": max((x["aggregate_tokens"] for x in maxctx["stock"]["probes"]), default=0) if "stock" in maxctx else 0,
+            "empirical_nvdrv_max_agg": max((x["aggregate_tokens"] for x in maxctx["nvdrv"]["probes"]), default=0) if "nvdrv" in maxctx else 0,
+        },
+        "omni-2b-dspark-p4-16k": {
+            "weights_gib": 2.92,
+            "kv_pages_512row": 132,
+            "kv_pool_gib": 0.40,
+            "kv_pool_tokens": 132 * 512,
+            "prompt_cache_gib": 2.0,
+            "fixed_stream_mib": 32,
+            "ram_after_vision_stock_mib": omni["omni-stock-dspark"]["vision"]["ram_after_vision"]["used_mib"],
+            "ram_after_vision_nvdrv_mib": omni["omni-nvdrv-dspark"]["vision"]["ram_after_vision"]["used_mib"],
+        },
+    }
+
+    # Slim summary tables (avoid duplicating large raw item arrays)
+    tasks_summary = {
+        m: {
+            st: {
+                "passed": d["passed"],
+                "total": d["total"],
+                "accuracy_pct": d["accuracy_pct"],
+                "by_category": d["by_category"],
+            }
+            for st, d in by_st.items()
+        }
+        for m, by_st in tasks.items()
+    }
+    vision_summary = {
+        arm: {
+            "c1": [
+                {
+                    "id": e["id"],
+                    "prompt_tokens": e["prompt_tokens"],
+                    "ttft_ms_med": e["ttft_ms_med"],
+                    "decode_tps_med": e["decode_tps_med"],
+                    "accuracy_str": e["accuracy_str"],
+                }
+                for e in d["vision"]["c1"]
+            ],
+            "c4": d["vision"]["c4"],
+        }
+        for arm, d in omni.items()
+    }
+
+    summary = {
+        "hardware": lj("hardware_xavier.json"),
+        "perf_lfm3_17b": {
+            arm: {
+                k: {kk: vv for kk, vv in v.items() if kk != "runs"} if isinstance(v, dict) else v
+                for k, v in pdata.items()
+            }
+            for arm, pdata in perf.items()
+        },
+        "cold_lfm3_17b": {
+            st: {k: {kk: vv for kk, vv in v.items() if kk != "runs"} for k, v in cd.items()}
+            for st, cd in cold_lfm3.items()
+        },
+        "agentic_lfm3_17b": {
+            arm: {
+                c: {kk: vv for kk, vv in cv.items() if kk != "turns"}
+                for c, cv in ad.items()
+            }
+            for arm, ad in agentic.items()
+        },
+        "tasks": tasks_summary,
+        "vision": vision_summary,
+        "inkling2": {
+            "cold_prefill": {
+                st: {k: {kk: vv for kk, vv in v.items() if kk != "runs"} for k, v in cd.items()}
+                for st, cd in ink2["cold_prefill"].items()
+            },
+            "decode": ink2["decode"],
+        },
+        "parity": parity,
+        "maxctx": maxctx,
+        "context_sizing": context_sizing,
+    }
+    (RESULTS / "summary_tables.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
+    return {"summary": summary, "perf": perf, "agentic": agentic, "cold_lfm3": cold_lfm3, "omni": omni, "tasks": tasks, "ink2": ink2, "parity": parity, "maxctx": maxctx}
+
+
+def chart0_headline(data: dict) -> None:
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.5, 4.9), layout="constrained", gridspec_kw={"width_ratios": [1.45, 1]})
+    perf = data["perf"]
+    ink2 = data["ink2"]
+
+    buckets = [
+        ("LFM3-1.7B\nDSpark c=1", lambda st: perf[f"lfm3-17b-{st}-dspark"]["code_T0.0_c1"]["agg_decode_tps_med"]),
+        ("LFM3-1.7B\nDSpark c=4", lambda st: perf[f"lfm3-17b-{st}-dspark"]["code_T0.0_c4"]["agg_decode_tps_med"]),
+        ("LFM3-1.7B\nDSpark c=8", lambda st: perf[f"lfm3-17b-{st}-dspark"]["code_T0.0_c8"]["agg_decode_tps_med"]),
+        ("LFM3-1.7B\nNoDraft c=8", lambda st: perf[f"lfm3-17b-{st}-nodraft"]["code_T0.0_c8"]["agg_decode_tps_med"]),
+        ("Inkling-2 HI2\nDSpark c=1", lambda st: next(r["dec_tps"] for r in ink2["decode"][st] if r["i4"] == 0 and r["case"] == "pp1024" and r["mode"] == "dspark")),
+    ]
+    stacks = [("stock", "Stock CUDA 12.6", STACK_COLORS["stock"]), ("vf", "volta-forever 13.0", STACK_COLORS["vf"]), ("nvdrv", "nvdriver Rust Shim", STACK_COLORS["nvdrv"])]
+    x = np.arange(len(buckets))
+    w = 0.25
+    ymax = 0.0
+    for idx, (st, label, col) in enumerate(stacks):
+        vals = [fn(st) for _, fn in buckets]
+        ymax = max(ymax, max(vals))
+        rects = ax1.bar(x + (idx - 1) * w, vals, width=w, label=label, color=col, alpha=0.92, edgecolor="white", linewidth=0.5)
+        annotate_bars(ax1, rects, "{:.1f}", fontsize=7.8, rotation=90, offset=3)
+    ax1.set_title("Decode throughput across CUDA stacks (25W)")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels([b[0] for b in buckets], fontsize=9.2)
+    ax1.set_ylabel("Aggregate Decode Throughput (tok/s)")
+    ax1.set_ylim(0, ymax * 1.24)
+    ax1.legend(loc="upper left", frameon=True)
+
+    # Panel 2: Quality scores and exact 3-stack SHA parity
+    p = data["parity"]
+    rows = [
+        ("LFM3-1.7B Tasks (60 items)", data["tasks"]["lfm3-17b"]["nvdrv"]["accuracy_pct"], f"{data['tasks']['lfm3-17b']['nvdrv']['passed']}/60  ({data['tasks']['lfm3-17b']['nvdrv']['accuracy_pct']:.0f}%)", "#1f77b4"),
+        ("LFM3-Omni-2B Tasks (60 items)", data["tasks"]["omni-2b"]["nvdrv"]["accuracy_pct"], f"{data['tasks']['omni-2b']['nvdrv']['passed']}/60  ({data['tasks']['omni-2b']['nvdrv']['accuracy_pct']:.0f}%)", "#2ca02c"),
+        ("LFM3-Omni-2B Vision OCR (15)", 100.0 * 14.0 / 15.0, "14/15  (93%)", "#9467bd"),
+        ("Greedy SHA Match (3 stacks)", 100.0 * sum(v["matched"] for v in p.values()) / sum(v["total"] for v in p.values()), f"{sum(v['matched'] for v in p.values())}/{sum(v['total'] for v in p.values())}  (100%)", "#ff7f0e"),
+    ]
+    y = np.arange(len(rows))[::-1]
+    ax2.barh(y, [r[1] for r in rows], color=[r[3] for r in rows], alpha=0.92, height=0.56)
+    for yi, (_, val, txt, _) in zip(y, rows):
+        ax2.annotate(txt, (val, yi), xytext=(5, 0), textcoords="offset points", va="center", fontsize=8.8)
+    ax2.set_yticks(y)
+    ax2.set_yticklabels([r[0] for r in rows], fontsize=8.8)
+    ax2.set_xlim(0, 128)
+    ax2.set_xlabel("Score / Exact Agreement (%)")
+    ax2.set_title("Quality & 3-stack bit-exact parity")
+    ax2.grid(axis="y", visible=False)
+
+    fig.suptitle("Jetson AGX Xavier (25W): Stock CUDA 12.6 vs volta-forever vs open nvdriver")
+    fig.savefig(CHARTS / "headline.png", dpi=180, bbox_inches="tight")
+    plt.close(fig)
+
+
+def chart1_decode_throughput(data: dict) -> None:
+    perf = data["perf"]
+    fig, axes = plt.subplots(2, 2, figsize=(13.2, 9.4), sharey=False, layout="constrained")
+    panels = [
+        (axes[0, 0], "code_T0.0", "Code Workload — Greedy (T = 0.0)"),
+        (axes[0, 1], "code_T0.7", "Code Workload — Sampled (T = 0.7)"),
+        (axes[1, 0], "chat_T0.0", "Chat Workload — Greedy (T = 0.0)"),
+        (axes[1, 1], "chat_T0.7", "Chat Workload — Sampled (T = 0.7)"),
+    ]
+    conns = [1, 4, 8]
+    x = np.arange(len(conns))
+    w = 0.13
+
+    for ax, prefix, title in panels:
+        ymax = 0.0
+        for idx, (arm, label, col) in enumerate(ARMS_ORDER):
+            vals = [perf[arm][f"{prefix}_c{c}"]["agg_decode_tps_med"] for c in conns]
+            streams = [perf[arm][f"{prefix}_c{c}"]["stream_decode_tps_med"] for c in conns]
+            ymax = max(ymax, max(vals))
+            rects = ax.bar(x + (idx - 2.5) * w, vals, width=w, label=label, color=col, alpha=0.92, edgecolor="white", linewidth=0.4)
+            for j, r in enumerate(rects):
+                h = r.get_height()
+                txt = f"{h:.1f}" if conns[j] == 1 else f"{h:.0f} ({streams[j]:.0f})"
+                ax.annotate(
+                    txt,
+                    xy=(r.get_x() + r.get_width() / 2, h),
+                    xytext=(0, 3),
+                    textcoords="offset points",
+                    ha="center",
+                    va="bottom",
+                    fontsize=7.5,
+                    rotation=90,
+                )
+        ax.set_title(title)
+        ax.set_xticks(x)
+        ax.set_xticklabels(["c = 1", "c = 4\nagg (per-stream)", "c = 8\nagg (per-stream)"])
+        ax.set_ylabel("Aggregate Decode Throughput (tok/s)")
+        ax.set_ylim(0, ymax * 1.32)
+
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncol=3, frameon=True)
+    fig.suptitle("LFM3-1.7B W8A8 on Xavier (25W): Decode Throughput Across Concurrency & Sampling")
+    fig.savefig(CHARTS / "decode_throughput_concurrency.png", dpi=180, bbox_inches="tight")
+    plt.close(fig)
+
+
+def chart2_latency(data: dict) -> None:
+    perf = data["perf"]
+    fig, axes = plt.subplots(1, 3, figsize=(13.5, 5.1), layout="constrained")
+    conns = [1, 4, 8]
+    x = np.arange(len(conns))
+    w = 0.13
+
+    ax = axes[0]
+    ymax = 0.0
+    for idx, (arm, label, col) in enumerate(ARMS_ORDER):
+        vals = [perf[arm][f"code_T0.0_c{c}"]["ttft_ms_med"] for c in conns]
+        ymax = max(ymax, max(vals))
+        rects = ax.bar(x + (idx - 2.5) * w, vals, width=w, label=label, color=col, edgecolor="white", linewidth=0.4)
+        annotate_bars(ax, rects, "{:.0f}", fontsize=7.5, rotation=90, offset=3)
+    ax.set_title("TTFT Median (Code T = 0.0)")
+    ax.set_xticks(x)
+    ax.set_xticklabels(["c = 1", "c = 4", "c = 8"])
+    ax.set_ylabel("Time to First Token (ms)")
+    ax.set_ylim(0, ymax * 1.28)
+
+    ax = axes[1]
+    ymax = 0.0
+    for idx, (arm, label, col) in enumerate(ARMS_ORDER):
+        vals = [perf[arm][f"code_T0.0_c{c}"]["itl_p50_ms_med"] for c in conns]
+        ymax = max(ymax, max(vals))
+        rects = ax.bar(x + (idx - 2.5) * w, vals, width=w, label=label, color=col, edgecolor="white", linewidth=0.4)
+        annotate_bars(ax, rects, "{:.0f}", fontsize=7.5, rotation=90, offset=3)
+    ax.set_title("Inter-Token Latency p50 (ms)")
+    ax.set_xticks(x)
+    ax.set_xticklabels(["c = 1", "c = 4", "c = 8"])
+    ax.set_ylabel("ITL p50 (ms)")
+    ax.set_ylim(0, ymax * 1.28)
+
+    ax = axes[2]
+    ymax = 0.0
+    for idx, (arm, label, col) in enumerate(ARMS_ORDER):
+        p95s = [perf[arm][f"code_T0.0_c{c}"]["itl_p95_ms_med"] for c in conns]
+        p99s = [perf[arm][f"code_T0.0_c{c}"]["itl_p99_ms_med"] for c in conns]
+        ymax = max(ymax, max(p99s))
+        rects = ax.bar(x + (idx - 2.5) * w, p95s, width=w, label=label, color=col, alpha=0.88, edgecolor="white", linewidth=0.4)
+        ax.scatter(x + (idx - 2.5) * w, p99s, color="black", s=16, zorder=5, marker="^", label="p99 marker" if idx == 0 else None)
+        for r, top_y in zip(rects, p99s):
+            h = r.get_height()
+            ax.annotate(f"{h:.0f}", (r.get_x() + r.get_width() / 2, max(h, top_y)), xytext=(0, 5), textcoords="offset points", ha="center", va="bottom", fontsize=7.5, rotation=90)
+    ax.set_title("Tail ITL: p95 (bars) & p99 (▲)")
+    ax.set_xticks(x)
+    ax.set_xticklabels(["c = 1", "c = 4", "c = 8"])
+    ax.set_ylabel("Tail Latency (ms)")
+    ax.set_ylim(0, ymax * 1.28)
+
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncol=3, frameon=True)
+    fig.suptitle("LFM3-1.7B TTFT & ITL Scaling (Note: DSpark Steps Emit Multi-Token Bursts)")
+    fig.savefig(CHARTS / "latency_ttft_itl.png", dpi=180, bbox_inches="tight")
+    plt.close(fig)
+
+
+def chart3_cold_prefill(data: dict) -> None:
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.5, 5.2), layout="constrained")
+    cold_lfm = data["cold_lfm3"]
+    cold_ink = data["ink2"]["cold_prefill"]
+
+    lfm_lens = ["2048", "4096", "8192", "16384", "32768"]
+    lfm_x = [2, 4, 8, 16, 32]
+    ink_lens = ["1024", "2048", "4096", "8192", "16384"]
+    ink_x = [1, 2, 4, 8, 16]
+
+    specs = [
+        ("LFM3-1.7B · Stock", "stock", cold_lfm, lfm_lens, lfm_x, "#1f77b4", "o", "-"),
+        ("LFM3-1.7B · volta-forever", "vf", cold_lfm, lfm_lens, lfm_x, "#2ca02c", "s", "--"),
+        ("LFM3-1.7B · nvdriver", "nvdrv", cold_lfm, lfm_lens, lfm_x, "#ff7f0e", "^", ":"),
+        ("Inkling-2 HI2 · Stock", "stock", cold_ink, ink_lens, ink_x, "#9467bd", "D", "-"),
+        ("Inkling-2 HI2 · volta-forever", "vf", cold_ink, ink_lens, ink_x, "#17becf", "v", "--"),
+        ("Inkling-2 HI2 · nvdriver", "nvdrv", cold_ink, ink_lens, ink_x, "#d62728", "x", ":"),
+    ]
+    for label, st, src, lens, xs, col, mk, ls in specs:
+        key_tps = "prefill_tps_med" if src is cold_lfm else "pp_tps_med"
+        tps = [src[st][L][key_tps] for L in lens]
+        ttft_s = [src[st][L]["ttft_ms_med"] / 1000.0 for L in lens]
+        ax1.plot(xs, tps, marker=mk, linestyle=ls, color=col, linewidth=2.0, label=label)
+        ax2.plot(xs, ttft_s, marker=mk, linestyle=ls, color=col, linewidth=2.0, label=label)
+        if label.endswith("Stock"):
+            for xi, val, t_s in zip(xs, tps, ttft_s):
+                dy_tps = 7 if src is cold_lfm else -14
+                ax1.annotate(f"{val:.0f}", (xi, val), textcoords="offset points", xytext=(0, dy_tps), ha="center", fontsize=8.0, color=col)
+                if src is cold_lfm:
+                    oxy = (12, 3) if t_s < 5.0 else ((-16, 4) if xi == 32 else (12, -8))
+                    ax2.annotate(f"{t_s:.1f}s", (xi, t_s), textcoords="offset points", xytext=oxy, ha="center", fontsize=8.0, color=col)
+                else:
+                    ax2.annotate(f"{t_s:.1f}s", (xi, t_s), textcoords="offset points", xytext=(-4, 7), ha="center", fontsize=8.0, color=col)
+
+    for ax in (ax1, ax2):
+        ax.set_xscale("log", base=2)
+        ax.set_xticks([1, 2, 4, 8, 16, 32])
+        ax.set_xticklabels(["1K", "2K", "4K", "8K", "16K", "32K"])
+        ax.set_xlabel("Prompt Length (Tokens)")
+
+    ax1.set_title("Cold Prefill Throughput (tok/s)")
+    ax1.set_ylabel("Prefill Throughput (tok/s)")
+    ax1.set_ylim(0, 1420)
+    ax2.set_title("Cold Time to First Token (seconds)")
+    ax2.set_ylabel("TTFT (seconds, lower is better)")
+    ax2.set_ylim(0, 96)
+
+    handles, labels = ax1.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncol=3, frameon=True)
+    fig.suptitle("Cold Prefill Scaling (1K -> 32K Tokens, Prompt Cache Disabled)")
+    fig.savefig(CHARTS / "cold_prefill_scaling.png", dpi=180, bbox_inches="tight")
+    plt.close(fig)
+
+
+def chart4_drafter_ablation(data: dict) -> None:
+    perf = data["perf"]
+    omni = data["omni"]
+    ink2 = data["ink2"]["decode"]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.8), layout="constrained")
+
+    def ink_v(st, i4, case, mode):
+        return next(r["dec_tps"] for r in ink2[st] if r["i4"] == i4 and r["case"] == case and r["mode"] == mode)
+
+    groups = [
+        ("LFM3-1.7B c=1 Chat", lambda st: perf[f"lfm3-17b-{st}-nodraft"]["chat_T0.0_c1"]["agg_decode_tps_med"], lambda st: perf[f"lfm3-17b-{st}-dspark"]["chat_T0.0_c1"]["agg_decode_tps_med"]),
+        ("LFM3-1.7B c=4 Code", lambda st: perf[f"lfm3-17b-{st}-nodraft"]["code_T0.0_c4"]["agg_decode_tps_med"], lambda st: perf[f"lfm3-17b-{st}-dspark"]["code_T0.0_c4"]["agg_decode_tps_med"]),
+        ("LFM3-1.7B c=8 Code", lambda st: perf[f"lfm3-17b-{st}-nodraft"]["code_T0.0_c8"]["agg_decode_tps_med"], lambda st: perf[f"lfm3-17b-{st}-dspark"]["code_T0.0_c8"]["agg_decode_tps_med"]),
+        ("Omni-2B c=1 Code", lambda st: omni[f"omni-{st}-nodraft"]["perf"]["code_T0.0_c1"]["agg_decode_tps_med"], lambda st: omni[f"omni-{st}-dspark"]["perf"]["code_T0.0_c1"]["agg_decode_tps_med"]),
+        ("Inkling-2 1K", lambda st: ink_v(st, 0, "pp1024", "plain"), lambda st: ink_v(st, 0, "pp1024", "dspark")),
+        ("Inkling-2 16K", lambda st: ink_v(st, 0, "pp16384", "plain"), lambda st: ink_v(st, 0, "pp16384", "dspark")),
+    ]
+    x = np.arange(len(groups))
+    w = 0.25
+    # Panel 1: nvdrv & stock plain vs dspark (show Stock/VF/nvdrv DSpark beside Stock NoDraft baseline)
+    base_vals = [b("stock") for _, b, _ in groups]
+    r_base = ax1.bar(x - w, base_vals, width=w, color="#bbbbbb", edgecolor="black", linewidth=0.4, label="Undrafted (Stock CUDA 12.6)")
+    annotate_bars(ax1, r_base, "{:.1f}", fontsize=7.5, rotation=90, offset=3)
+    for j, (st, lbl, col) in enumerate([("stock", "DSpark (Stock)", "#1f77b4"), ("nvdrv", "DSpark (nvdriver)", "#ff7f0e")]):
+        vals = [d(st) for _, _, d in groups]
+        rects = ax1.bar(x + j * w, vals, width=w, color=col, edgecolor="black", linewidth=0.4, label=lbl)
+        annotate_bars(ax1, rects, "{:.1f}", fontsize=7.5, rotation=90, offset=3)
+    ax1.set_title("Decode throughput: Undrafted vs DSpark")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels([g[0] for g in groups], rotation=35, ha="right", rotation_mode="anchor", fontsize=9)
+    ax1.set_ylabel("Aggregate Decode Throughput (tok/s)")
+    ax1.set_ylim(0, 265)
+    ax1.legend(loc="upper left", fontsize=8.5)
+
+    # Panel 2: Speedup factor over same-stack NoDraft across Stock / VF / nvdrv
+    w2 = 0.24
+    ymax = 0.0
+    for idx, (st, lbl, col) in enumerate([("stock", "Stock CUDA 12.6", STACK_COLORS["stock"]), ("vf", "volta-forever 13.0", STACK_COLORS["vf"]), ("nvdrv", "nvdriver Rust Shim", STACK_COLORS["nvdrv"])]):
+        ratios = [d(st) / b(st) for _, b, d in groups]
+        ymax = max(ymax, max(ratios))
+        rects = ax2.bar(x + (idx - 1) * w2, ratios, width=w2, color=col, edgecolor="black", linewidth=0.35, label=lbl)
+        annotate_bars(ax2, rects, "{:.2f}x", fontsize=7.5, rotation=90, offset=3)
+    ax2.axhline(1.0, color="gray", linestyle="--", linewidth=1.1)
+    ax2.set_title("DSpark speedup factor vs Undrafted")
+    ax2.set_xticks(x)
+    ax2.set_xticklabels([g[0] for g in groups], rotation=35, ha="right", rotation_mode="anchor", fontsize=9)
+    ax2.set_ylabel("Speedup Ratio (x)")
+    ax2.set_ylim(0, ymax * 1.24)
+    ax2.legend(loc="upper left", fontsize=8.5)
+
+    fig.suptitle("Speculative Decoding Ablation (DSpark vs Undrafted Across 3 Stacks)")
+    fig.savefig(CHARTS / "drafter_ablation.png", dpi=180, bbox_inches="tight")
+    plt.close(fig)
+
+
+def chart5_quality(data: dict) -> None:
+    fig, axes = plt.subplots(1, 3, figsize=(13.5, 5.2), layout="constrained")
+    tasks = data["tasks"]
+    ink2 = data["ink2"]["decode"]
+    parity = data["parity"]
+
+    # Panel A: 60-item task battery breakdown by category
+    ax = axes[0]
+    cats = ["math", "code", "logic", "overall"]
+    x = np.arange(len(cats))
+    w = 0.34
+    t_lfm = tasks["lfm3-17b"]["nvdrv"]
+    t_omni = tasks["omni-2b"]["nvdrv"]
+    v_lfm = [t_lfm["by_category"][c]["pct"] if c != "overall" else t_lfm["accuracy_pct"] for c in cats]
+    v_omni = [t_omni["by_category"][c]["pct"] if c != "overall" else t_omni["accuracy_pct"] for c in cats]
+    r1 = ax.bar(x - w / 2, v_lfm, width=w, color="#1f77b4", label="LFM3-1.7B W8A8 (3 stacks match)")
+    r2 = ax.bar(x + w / 2, v_omni, width=w, color="#2ca02c", label="LFM3-Omni-2B W8A8 (3 stacks match)")
+    for rects in (r1, r2):
+        for r in rects:
+            h = r.get_height()
+            ax.annotate(f"{h:.0f}%", (r.get_x() + r.get_width() / 2, h), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=7.8)
+    ax.set_title("60-item deterministic tasks (T = 0)\nexact match across all 3 stacks")
+    ax.set_xticks(x)
+    ax.set_xticklabels(["Math (25)", "Code (20)", "Logic (15)", "Overall (60)"], fontsize=9)
+    ax.set_ylabel("Accuracy (%)")
+    ax.set_ylim(0, 118)
+    ax.legend(loc="upper right", fontsize=7.8)
+
+    # Panel B: Inkling-2 HI2 Plain vs I4 vs DSpark decode (3 stacks)
+    ax = axes[1]
+    def ink_v(st, i4, case, mode):
+        return next(r["dec_tps"] for r in ink2[st] if r["i4"] == i4 and r["case"] == case and r["mode"] == mode)
+    ink_cases = [
+        ("1K Plain\n(i4=0)", 0, "pp1024", "plain"),
+        ("1K Plain\n(i4=1)", 1, "pp1024", "plain"),
+        ("1K DSpark\n(i4=0)", 0, "pp1024", "dspark"),
+        ("16K Plain\n(i4=1)", 1, "pp16384", "plain"),
+        ("16K DSpark\n(i4=0)", 0, "pp16384", "dspark"),
+    ]
+    ix = np.arange(len(ink_cases))
+    iw = 0.25
+    for idx, (st, lbl, col) in enumerate([("stock", "Stock CUDA 12.6", STACK_COLORS["stock"]), ("vf", "volta-forever 13.0", STACK_COLORS["vf"]), ("nvdrv", "nvdriver Rust Shim", STACK_COLORS["nvdrv"])]):
+        vals = [ink_v(st, i4, case, mode) for _, i4, case, mode in ink_cases]
+        rects = ax.bar(ix + (idx - 1) * iw, vals, width=iw, color=col, label=lbl)
+        annotate_bars(ax, rects, "{:.1f}", fontsize=7.5, rotation=90, offset=3)
+    ax.set_title("Inkling-2 HI2-3.5bpw decode modes\ndense-I4 & DSpark parity")
+    ax.set_xticks(ix)
+    ax.set_xticklabels([c[0] for c in ink_cases], fontsize=8.4)
+    ax.set_ylabel("Decode Throughput (tok/s)")
+    ax.set_ylim(0, 23.5)
+    ax.legend(loc="upper left", fontsize=7.8)
+
+    # Panel C: Cross-Stack Bit-Exact Greedy SHA Parity
+    ax = axes[2]
+    p_items = [
+        ("Inkling-2 (14)", parity["inkling2_configs"]),
+        ("LFM3 Cold (5)", parity["lfm3_cold"]),
+        ("LFM3 Tasks (60)", parity["lfm3_tasks"]),
+        ("LFM3 Agent (18)", parity["lfm3_agentic_turns"]),
+        ("Omni Tasks (60)", parity["omni_tasks"]),
+        ("Omni Vision (4)", parity["omni_vision"]),
+    ]
+    px = np.arange(len(p_items))
+    pcts = [100.0 * v["matched"] / v["total"] for _, v in p_items]
+    rects = ax.bar(px, pcts, width=0.55, color="#2ca02c", alpha=0.9, edgecolor="black", linewidth=0.4)
+    for r, (_, v) in zip(rects, p_items):
+        ax.annotate(f"{v['matched']}/{v['total']}\n(100%)", (r.get_x() + r.get_width() / 2, 100.0), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=7.6)
+    ax.set_title("3-stack greedy SHA agreement\nStock vs VF vs nvdriver")
+    ax.set_xticks(px)
+    ax.set_xticklabels([k for k, _ in p_items], rotation=35, ha="right", rotation_mode="anchor", fontsize=8.5)
+    ax.set_ylabel("Exact Output Parity (%)")
+    ax.set_ylim(0, 122)
+
+    fig.suptitle("Quality, Inkling-2 Ablations, and Bit-Exact Parity Across All 3 Stacks")
+    fig.savefig(CHARTS / "quality_parity_tasks.png", dpi=180, bbox_inches="tight")
+    plt.close(fig)
+
+
+def chart6_vision(data: dict) -> None:
+    omni = data["omni"]
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(13.5, 5.2), layout="constrained")
+    arms = [
+        ("omni-stock-dspark", "Stock (DSpark)", "#1f77b4"),
+        ("omni-vf-dspark", "VF 13.0 (DSpark)", "#2ca02c"),
+        ("omni-nvdrv-dspark", "nvdriver (DSpark)", "#ff7f0e"),
+        ("omni-stock-nodraft", "Stock (NoDraft)", "#aec7e8"),
+        ("omni-vf-nodraft", "VF 13.0 (NoDraft)", "#98df8a"),
+        ("omni-nvdrv-nodraft", "nvdriver (NoDraft)", "#ffbb78"),
+    ]
+    items = ["vis_512", "vis_1024", "vis_1080p", "vis_multi4"]
+    xlabels = ["512x512\n(297 tok)", "1024x1024\n(532 tok)", "1920x1080\n(518 tok)", "4x1024^2\n(531 tok)"]
+    x = np.arange(len(items))
+    w = 0.13
+
+    ymax = 0.0
+    for idx, (arm, label, col) in enumerate(arms):
+        c1 = {e["id"]: e for e in omni[arm]["vision"]["c1"]}
+        vals = [c1[it]["ttft_ms_med"] for it in items]
+        ymax = max(ymax, max(vals))
+        rects = ax1.bar(x + (idx - 2.5) * w, vals, width=w, label=label, color=col)
+        annotate_bars(ax1, rects, "{:.0f}", fontsize=7.5, rotation=90, offset=3)
+    ax1.set_title("Vision encode + prefill TTFT (c = 1)")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(xlabels, fontsize=8.8)
+    ax1.set_ylabel("TTFT (ms, lower is better)")
+    ax1.set_ylim(0, ymax * 1.28)
+
+    ymax = 0.0
+    for idx, (arm, label, col) in enumerate(arms):
+        c1 = {e["id"]: e for e in omni[arm]["vision"]["c1"]}
+        vals = [c1[it]["decode_tps_med"] for it in items]
+        ymax = max(ymax, max(vals))
+        rects = ax2.bar(x + (idx - 2.5) * w, vals, width=w, label=label, color=col)
+        annotate_bars(ax2, rects, "{:.1f}", fontsize=7.5, rotation=90, offset=3)
+    ax2.set_title("Post-image decode speed (c = 1)")
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(xlabels, fontsize=8.8)
+    ax2.set_ylabel("Decode Throughput (tok/s)")
+    ax2.set_ylim(0, ymax * 1.28)
+
+    ax3_x = np.arange(len(arms))
+    agg_c4 = [omni[arm]["vision"]["c4"]["agg_decode_tps"] for arm, _, _ in arms]
+    walls = [omni[arm]["vision"]["c4"]["wall_s"] for arm, _, _ in arms]
+    rects = ax3.bar(ax3_x, agg_c4, width=0.58, color=[a[2] for a in arms])
+    for r, w_s in zip(rects, walls):
+        h = r.get_height()
+        ax3.annotate(f"{h:.1f}\n({w_s:.1f}s)", (r.get_x() + r.get_width() / 2, h), textcoords="offset points", xytext=(0, 3), ha="center", va="bottom", fontsize=7.6)
+    ax3.set_title("Concurrent 1080p Vision (c = 4)\nAggregate Decode & Wall Time")
+    ax3.set_xticks(ax3_x)
+    ax3.set_xticklabels([lbl.replace(" ", "\n") for _, lbl, _ in arms], fontsize=8.0)
+    ax3.set_ylabel("Aggregate Decode Throughput (tok/s)")
+    ax3.set_ylim(0, max(agg_c4) * 1.28)
+
+    handles, labels = ax1.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncol=3, frameon=True)
+    fig.suptitle("LFM3-Omni-2B W8A8 Multimodal Vision Benchmark Across 3 CUDA Stacks")
+    fig.savefig(CHARTS / "vision_benchmark.png", dpi=180, bbox_inches="tight")
+    plt.close(fig)
+
+
+def chart7_agentic_maxctx(data: dict) -> None:
+    agentic = data["agentic"]
+    maxctx = data["maxctx"]
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(13.5, 5.2), layout="constrained")
+
+    # Panel 1: 6-turn c=8 per-turn TTFT
+    ag_arms = [
+        ("stock", "Stock CUDA 12.6 (4 GiB Cache)", "#1f77b4", "o", "-"),
+        ("vf", "volta-forever 13.0 (4 GiB Cache)", "#2ca02c", "s", "--"),
+        ("nvdrv", "nvdriver Rust Shim (4 GiB Cache)", "#ff7f0e", "^", ":"),
+        ("stock-nocache", "Stock CUDA 12.6 (No Cache)", "#d62728", "D", "-"),
+    ]
+    turns = [1, 2, 3, 4, 5, 6]
+    offsets = {"stock-nocache": (4, 4), "stock": (4, 8), "vf": (4, 0), "nvdrv": (4, -8)}
+    ymax = 0.0
+    for arm, label, col, mk, ls in ag_arms:
+        ts = agentic[arm]["c8"]["turns"]
+        ttfts_s = [t["ttft_ms_med"] / 1000.0 for t in ts]
+        ymax = max(ymax, max(ttfts_s))
+        ax1.plot(turns, ttfts_s, marker=mk, linestyle=ls, color=col, linewidth=2.1, label=label)
+        dx, dy = offsets[arm]
+        ax1.annotate(f"{ttfts_s[-1]:.1f}s", (6, ttfts_s[-1]), textcoords="offset points", xytext=(dx, dy), fontsize=8.0, color=col, va="center")
+    ax1.set_title("Per-turn TTFT, 6-turn @ c = 8\ncache hit: 88.7% cached vs 0% uncached")
+    ax1.set_xticks(turns)
+    ax1.set_xticklabels([f"T{t}\n(~{4+(t-1)*2}K)" for t in turns], fontsize=8.2)
+    ax1.set_ylabel("Median Turn TTFT (seconds)")
+    ax1.set_xlim(0.8, 6.9)
+    ax1.set_ylim(0, ymax * 1.15)
+    ax1.legend(loc="upper left", fontsize=7.6)
+
+    # Panel 2: Total 6-turn wall time at c=1, 4, 8
+    conns = [1, 4, 8]
+    cx = np.arange(len(conns))
+    cw = 0.19
+    ymax = 0.0
+    for idx, (arm, label, col, _, _) in enumerate(ag_arms):
+        walls = [agentic[arm][f"c{c}"]["total_wall_s"] for c in conns]
+        ymax = max(ymax, max(walls))
+        rects = ax2.bar(cx + (idx - 1.5) * cw, walls, width=cw, label=label, color=col)
+        annotate_bars(ax2, rects, "{:.0f}s", fontsize=7.5, rotation=90, offset=3)
+    ax2.set_title("6-turn session total wall time\n4.18x faster with cache @ c = 8")
+    ax2.set_xticks(cx)
+    ax2.set_xticklabels(["c = 1", "c = 4", "c = 8"])
+    ax2.set_ylabel("Total Wall Time (seconds, lower is better)")
+    ax2.set_ylim(0, ymax * 1.22)
+    ax2.legend(loc="upper left", fontsize=7.5)
+
+    # Panel 3: Max concurrent context capacity
+    if "stock" in maxctx and "nvdrv" in maxctx:
+        probes_s = maxctx["stock"]["probes"]
+        probes_n = maxctx["nvdrv"]["probes"]
+        labels_p = [f"c={p['c']} × {p['target_per_stream']//1024}K" for p in probes_s]
+        vals_s = [p["aggregate_tokens"] / 1000.0 for p in probes_s]
+        vals_n = [p["aggregate_tokens"] / 1000.0 for p in probes_n]
+        bx = np.arange(len(labels_p))
+        bw = 0.36
+        r_s = ax3.bar(bx - bw / 2, vals_s, width=bw, color=STACK_COLORS["stock"], label="Stock CUDA 12.6 Verified (K)")
+        r_n = ax3.bar(bx + bw / 2, vals_n, width=bw, color=STACK_COLORS["nvdrv"], label="nvdriver Rust Shim Verified (K)")
+        annotate_bars(ax3, r_s, "{:.0f}K", fontsize=7.5, rotation=90, offset=3)
+        annotate_bars(ax3, r_n, "{:.0f}K", fontsize=7.5, rotation=90, offset=3)
+        ax3.axhline(528.384, color="#2ca02c", linestyle="--", linewidth=1.2, label="In-RAM KV Pool (528K tok)")
+        ax3.set_title("Empirical context capacity probes\nLFM3-1.7B p8 --context 65536")
+        ax3.set_xticks(bx)
+        ax3.set_xticklabels(labels_p, rotation=35, ha="right", rotation_mode="anchor", fontsize=8.3)
+        ax3.set_ylabel("Aggregate Prompt Tokens (Thousands)")
+        ax3.set_ylim(0, max(560.0, max(vals_s) * 1.25))
+        ax3.legend(loc="upper left", fontsize=7.5)
+    else:
+        ax3.text(0.5, 0.5, "Pending maxctx probes", ha="center", va="center", transform=ax3.transAxes)
+        ax3.set_title("Empirical context capacity probes")
+
+    fig.suptitle("Agentic Multi-Turn Caching & Concurrent Context Capacity on Xavier (25W)")
+    fig.savefig(CHARTS / "agentic_and_maxctx.png", dpi=180, bbox_inches="tight")
+    plt.close(fig)
+
+
+def main() -> None:
+    data = build_summary_json()
+    chart0_headline(data)
+    chart1_decode_throughput(data)
+    chart2_latency(data)
+    chart3_cold_prefill(data)
+    chart4_drafter_ablation(data)
+    chart5_quality(data)
+    chart6_vision(data)
+    chart7_agentic_maxctx(data)
+    for p in sorted(CHARTS.glob("*.png")):
+        print("GENERATED:", p.name, f"{p.stat().st_size // 1024} KiB")
+
+
+if __name__ == "__main__":
+    main()

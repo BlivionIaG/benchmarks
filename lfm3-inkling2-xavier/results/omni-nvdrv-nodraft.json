@@ -1,0 +1,466 @@
+{
+  "arm": "omni-nvdrv-nodraft",
+  "url": "http://127.0.0.1:18522",
+  "server_info": {
+    "/health": {
+      "status": "ok",
+      "model": "LFM3-Omni-2B",
+      "model_ids": [
+        "LFM3-Omni-2B"
+      ],
+      "max_batch_size": 4,
+      "warming": false,
+      "memory": {
+        "active": 5362912512,
+        "cache": 0,
+        "peak": 5362912512
+      },
+      "live": {
+        "connections": 0,
+        "waiting": 0,
+        "decode_tokens_per_second": 0.0,
+        "prefill_tokens_per_second": 0.0
+      },
+      "version": "1.3.7",
+      "backend": "cuda",
+      "device": "NVIDIA Jetson AGX Xavier (nvdriver GV11B)"
+    },
+    "/v1/models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "LFM3-Omni-2B",
+          "object": "model",
+          "created": 1796400929,
+          "owned_by": "tensorfold",
+          "capabilities": {
+            "text_generation": true,
+            "context_fitted": false,
+            "call_gates": false,
+            "loop_guard": true,
+            "thinking_budget": true,
+            "reasoning": true,
+            "reasoning_optional": false,
+            "answer_limit": true,
+            "structures": false,
+            "logprobs": false,
+            "penalties": false,
+            "prompt_logprobs": false,
+            "prompt_cache": true,
+            "cache_salt": true,
+            "warm_turns": false,
+            "plain_only": false,
+            "decides": false,
+            "pictures": false,
+            "greedy_only": false,
+            "slide_conversations": false,
+            "folded_memory": false,
+            "vision": true,
+            "speech": false,
+            "embeddings": false,
+            "readouts": false,
+            "rerank": false,
+            "thinking_switch": true,
+            "thinking_applicable": true
+          },
+          "context_length": 16384,
+          "max_model_len": 16384,
+          "reasoning": {
+            "default_enabled": false
+          },
+          "input_types": [
+            "text",
+            "image"
+          ]
+        }
+      ]
+    }
+  },
+  "ram_initial": {
+    "total_mib": 31119,
+    "used_mib": 10981,
+    "avail_mib": 20137,
+    "cma_free_mib": 422.2,
+    "max_temp_c": 46.5
+  },
+  "perf": {
+    "code_T0.0_c1": {
+      "key": "code_T0.0_c1",
+      "workload": "code",
+      "temperature": 0.0,
+      "concurrency": 1,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 3.4047,
+          "total_completion_tokens": 128,
+          "agg_decode_tps": 38.26,
+          "agg_e2e_tps": 37.59,
+          "stream_decode_tps_median": 38.26,
+          "ttft_ms_median": 81.55,
+          "ttft_ms_max": 81.55,
+          "itl_p50_ms": 26.12,
+          "itl_p95_ms": 26.35,
+          "itl_p99_ms": 26.41,
+          "text_shas": [
+            "7a964b1b997a1c99"
+          ]
+        },
+        {
+          "ok": true,
+          "wall_s": 3.3941,
+          "total_completion_tokens": 128,
+          "agg_decode_tps": 38.33,
+          "agg_e2e_tps": 37.71,
+          "stream_decode_tps_median": 38.33,
+          "ttft_ms_median": 78.36,
+          "ttft_ms_max": 78.36,
+          "itl_p50_ms": 26.08,
+          "itl_p95_ms": 26.23,
+          "itl_p99_ms": 26.31,
+          "text_shas": [
+            "6dc929cc2ff4fdcc"
+          ]
+        }
+      ],
+      "agg_decode_tps_med": 38.3,
+      "agg_e2e_tps_med": 37.65,
+      "stream_decode_tps_med": 38.3,
+      "ttft_ms_med": 79.95,
+      "itl_p50_ms_med": 26.1,
+      "itl_p95_ms_med": 26.29,
+      "itl_p99_ms_med": 26.36
+    },
+    "code_T0.7_c1": {
+      "key": "code_T0.7_c1",
+      "workload": "code",
+      "temperature": 0.7,
+      "concurrency": 1,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 3.3741,
+          "total_completion_tokens": 128,
+          "agg_decode_tps": 38.08,
+          "agg_e2e_tps": 37.94,
+          "stream_decode_tps_median": 38.08,
+          "ttft_ms_median": 36.64,
+          "ttft_ms_max": 36.64,
+          "itl_p50_ms": 26.2,
+          "itl_p95_ms": 26.64,
+          "itl_p99_ms": 26.71,
+          "text_shas": [
+            "4bccfaaca6747e84"
+          ]
+        },
+        {
+          "ok": true,
+          "wall_s": 3.3639,
+          "total_completion_tokens": 128,
+          "agg_decode_tps": 38.2,
+          "agg_e2e_tps": 38.05,
+          "stream_decode_tps_median": 38.2,
+          "ttft_ms_median": 36.69,
+          "ttft_ms_max": 36.69,
+          "itl_p50_ms": 26.12,
+          "itl_p95_ms": 26.55,
+          "itl_p99_ms": 26.71,
+          "text_shas": [
+            "2c1436635462abfe"
+          ]
+        }
+      ],
+      "agg_decode_tps_med": 38.14,
+      "agg_e2e_tps_med": 37.99,
+      "stream_decode_tps_med": 38.14,
+      "ttft_ms_med": 36.66,
+      "itl_p50_ms_med": 26.16,
+      "itl_p95_ms_med": 26.59,
+      "itl_p99_ms_med": 26.71
+    },
+    "chat_T0.0_c1": {
+      "key": "chat_T0.0_c1",
+      "workload": "chat",
+      "temperature": 0.0,
+      "concurrency": 1,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 3.389,
+          "total_completion_tokens": 128,
+          "agg_decode_tps": 38.36,
+          "agg_e2e_tps": 37.77,
+          "stream_decode_tps_median": 38.36,
+          "ttft_ms_median": 76.1,
+          "ttft_ms_max": 76.1,
+          "itl_p50_ms": 26.06,
+          "itl_p95_ms": 26.23,
+          "itl_p99_ms": 26.25,
+          "text_shas": [
+            "bff10e821b6cca7c"
+          ]
+        },
+        {
+          "ok": true,
+          "wall_s": 3.3888,
+          "total_completion_tokens": 128,
+          "agg_decode_tps": 38.36,
+          "agg_e2e_tps": 37.77,
+          "stream_decode_tps_median": 38.36,
+          "ttft_ms_median": 75.59,
+          "ttft_ms_max": 75.59,
+          "itl_p50_ms": 26.06,
+          "itl_p95_ms": 26.22,
+          "itl_p99_ms": 26.26,
+          "text_shas": [
+            "ede475094b9a737b"
+          ]
+        }
+      ],
+      "agg_decode_tps_med": 38.36,
+      "agg_e2e_tps_med": 37.77,
+      "stream_decode_tps_med": 38.36,
+      "ttft_ms_med": 75.84,
+      "itl_p50_ms_med": 26.06,
+      "itl_p95_ms_med": 26.23,
+      "itl_p99_ms_med": 26.26
+    },
+    "chat_T0.7_c1": {
+      "key": "chat_T0.7_c1",
+      "workload": "chat",
+      "temperature": 0.7,
+      "concurrency": 1,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 3.3623,
+          "total_completion_tokens": 128,
+          "agg_decode_tps": 38.22,
+          "agg_e2e_tps": 38.07,
+          "stream_decode_tps_median": 38.22,
+          "ttft_ms_median": 36.88,
+          "ttft_ms_max": 36.88,
+          "itl_p50_ms": 26.11,
+          "itl_p95_ms": 26.55,
+          "itl_p99_ms": 26.71,
+          "text_shas": [
+            "fced160c9acfb82e"
+          ]
+        },
+        {
+          "ok": true,
+          "wall_s": 3.3637,
+          "total_completion_tokens": 128,
+          "agg_decode_tps": 38.2,
+          "agg_e2e_tps": 38.05,
+          "stream_decode_tps_median": 38.2,
+          "ttft_ms_median": 36.52,
+          "ttft_ms_max": 36.52,
+          "itl_p50_ms": 26.13,
+          "itl_p95_ms": 26.52,
+          "itl_p99_ms": 26.62,
+          "text_shas": [
+            "14d9c320ca6186c0"
+          ]
+        }
+      ],
+      "agg_decode_tps_med": 38.21,
+      "agg_e2e_tps_med": 38.06,
+      "stream_decode_tps_med": 38.21,
+      "ttft_ms_med": 36.7,
+      "itl_p50_ms_med": 26.12,
+      "itl_p95_ms_med": 26.54,
+      "itl_p99_ms_med": 26.66
+    },
+    "ram_after_perf": {
+      "total_mib": 31119,
+      "used_mib": 10978,
+      "avail_mib": 20141,
+      "cma_free_mib": 422.2,
+      "max_temp_c": 47.0
+    }
+  },
+  "vision": {
+    "c1": [
+      {
+        "id": "vis_512",
+        "n_images": 1,
+        "resolution": "512x512",
+        "ok": true,
+        "runs": [
+          {
+            "ok": true,
+            "prompt_tokens": 297,
+            "completion_tokens": 46,
+            "ttft_ms": 624.6,
+            "decode_tps": 37.9,
+            "itl_p95_ms": 26.43,
+            "score": 4,
+            "total": 4,
+            "text_sha256": "ff488b6605b0a33e",
+            "sample_text": "{\n  \"red_box\": \"ALPHA-74\",\n  \"green_box\": \"BETA-29\",\n  \"footer_code\": \"GAMMA-83\",\n  \"blue_shape\": \"circle\"\n}"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 297,
+            "completion_tokens": 46,
+            "ttft_ms": 634.2,
+            "decode_tps": 37.89,
+            "itl_p95_ms": 26.44,
+            "score": 4,
+            "total": 4,
+            "text_sha256": "ff488b6605b0a33e",
+            "sample_text": "{\n  \"red_box\": \"ALPHA-74\",\n  \"green_box\": \"BETA-29\",\n  \"footer_code\": \"GAMMA-83\",\n  \"blue_shape\": \"circle\"\n}"
+          }
+        ],
+        "prompt_tokens": 297,
+        "ttft_ms_med": 629.4,
+        "decode_tps_med": 37.89,
+        "accuracy_str": "4/4",
+        "passed": true
+      },
+      {
+        "id": "vis_1024",
+        "n_images": 1,
+        "resolution": "1024x1024",
+        "ok": true,
+        "runs": [
+          {
+            "ok": true,
+            "prompt_tokens": 532,
+            "completion_tokens": 30,
+            "ttft_ms": 1617.5,
+            "decode_tps": 37.75,
+            "itl_p95_ms": 26.53,
+            "score": 3,
+            "total": 3,
+            "text_sha256": "2db51de31b6ef1a1",
+            "sample_text": "Q1 = 142, Q4 = 356. The difference Q4 \u2212 Q1 = 356 \u2212 142 = **214**."
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 532,
+            "completion_tokens": 59,
+            "ttft_ms": 1594.8,
+            "decode_tps": 37.75,
+            "itl_p95_ms": 26.54,
+            "score": 3,
+            "total": 3,
+            "text_sha256": "688f08a3cce92087",
+            "sample_text": "The value for **Q1** is 142, and the value for **Q4** is 356. The difference is 356 \u2212 142 = **214**.\n\n- Q1: 142\n- Q4: 356\n- Q4 \u2212 Q1: 214"
+          }
+        ],
+        "prompt_tokens": 532,
+        "ttft_ms_med": 1606.2,
+        "decode_tps_med": 37.75,
+        "accuracy_str": "3/3",
+        "passed": true
+      },
+      {
+        "id": "vis_1080p",
+        "n_images": 1,
+        "resolution": "1920x1080",
+        "ok": true,
+        "runs": [
+          {
+            "ok": true,
+            "prompt_tokens": 518,
+            "completion_tokens": 54,
+            "ttft_ms": 1579.2,
+            "decode_tps": 37.76,
+            "itl_p95_ms": 26.54,
+            "score": 3,
+            "total": 4,
+            "text_sha256": "450dc7cffba55693",
+            "sample_text": "- **Filename:** `allocator.py`\n- **Line number:** 42\n- **Exception type:** `ZeroDivisionError: integer division or modulo by zero (divisor=0)`\n- **TRACE_ID:** `ERR=9042`"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 518,
+            "completion_tokens": 56,
+            "ttft_ms": 1587.0,
+            "decode_tps": 37.75,
+            "itl_p95_ms": 26.55,
+            "score": 4,
+            "total": 4,
+            "text_sha256": "32c857ad66bcb86d",
+            "sample_text": "- **Filename:** `allocator.py`\n- **Line number:** 42\n- **Exception type:** `ZeroDivisionError` (integer division or modulo by zero (divisor=0))\n- **TRACE_ID:** `ERR-9042`"
+          }
+        ],
+        "prompt_tokens": 518,
+        "ttft_ms_med": 1583.1,
+        "decode_tps_med": 37.75,
+        "accuracy_str": "3/4",
+        "passed": false
+      },
+      {
+        "id": "vis_multi4",
+        "n_images": 4,
+        "resolution": "1024x1024",
+        "ok": true,
+        "runs": [
+          {
+            "ok": true,
+            "prompt_tokens": 531,
+            "completion_tokens": 40,
+            "ttft_ms": 1052.8,
+            "decode_tps": 37.74,
+            "itl_p95_ms": 26.6,
+            "score": 4,
+            "total": 4,
+            "text_sha256": "63aa05db569030ba",
+            "sample_text": "- Panel 1: K7-904\n- Panel 2: M3-218\n- Panel 3: P9-551\n- Panel 4: R2-670"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 531,
+            "completion_tokens": 44,
+            "ttft_ms": 1057.6,
+            "decode_tps": 37.76,
+            "itl_p95_ms": 26.58,
+            "score": 4,
+            "total": 4,
+            "text_sha256": "f632b92d4a0c31fb",
+            "sample_text": "- **Panel 1:** K7-904\n- **Panel 2:** M3-218\n- **Panel 3:** P9-551\n- **Panel 4:** R2-670"
+          }
+        ],
+        "prompt_tokens": 531,
+        "ttft_ms_med": 1055.2,
+        "decode_tps_med": 37.75,
+        "accuracy_str": "4/4",
+        "passed": true
+      }
+    ],
+    "c4": {
+      "id": "vis_1080p",
+      "concurrency": 4,
+      "ok_count": 4,
+      "wall_s": 8.07,
+      "ttft_ms_med": 3899.6,
+      "agg_decode_tps": 30.8,
+      "text_shas": [
+        "2eeb9c37eda8c89e",
+        "ace8b7cb1f8c9318",
+        "4ca16788e95f5d4b",
+        "05908abfba49fbfa"
+      ],
+      "errors": []
+    },
+    "ram_after_vision": {
+      "total_mib": 31119,
+      "used_mib": 10916,
+      "avail_mib": 20202,
+      "cma_free_mib": 422.2,
+      "max_temp_c": 47.5
+    }
+  },
+  "libcuda_maps": [
+    "ffff96240000-ffff9625f000 r--p 00000000 103:01 5900238                   /opt/nvdriver-gv11b/cuda-shim/libnvdriver_cuda.so",
+    "ffff9625f000-ffff9626e000 ---p 0001f000 103:01 5900238                   /opt/nvdriver-gv11b/cuda-shim/libnvdriver_cuda.so",
+    "ffff9626e000-ffff962ca000 r-xp 0001e000 103:01 5900238                   /opt/nvdriver-gv11b/cuda-shim/libnvdriver_cuda.so",
+    "ffff962ca000-ffff962d9000 ---p 0008a000 103:01 5900238                   /opt/nvdriver-gv11b/cuda-shim/libnvdriver_cuda.so",
+    "ffff962d9000-ffff962dd000 r--p 00079000 103:01 5900238                   /opt/nvdriver-gv11b/cuda-shim/libnvdriver_cuda.so",
+    "ffff962dd000-ffff962ec000 ---p 0009d000 103:01 5900238                   /opt/nvdriver-gv11b/cuda-shim/libnvdriver_cuda.so",
+    "ffff962ec000-ffff962ed000 rw-p 0007c000 103:01 5900238                   /opt/nvdriver-gv11b/cuda-shim/libnvdriver_cuda.so"
+  ]
+}

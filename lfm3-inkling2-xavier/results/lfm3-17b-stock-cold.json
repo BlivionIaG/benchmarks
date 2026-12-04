@@ -1,0 +1,276 @@
+{
+  "arm": "lfm3-17b-stock-cold",
+  "url": "http://127.0.0.1:18403",
+  "server_info": {
+    "/health": {
+      "status": "ok",
+      "model": "LFM3-1.7B",
+      "model_ids": [
+        "LFM3-1.7B"
+      ],
+      "max_batch_size": 1,
+      "warming": false,
+      "memory": {
+        "active": 2708737568,
+        "cache": 0,
+        "peak": 2708737568
+      },
+      "live": {
+        "connections": 0,
+        "waiting": 0,
+        "decode_tokens_per_second": 0.0,
+        "prefill_tokens_per_second": 0.0
+      },
+      "version": "1.3.7",
+      "backend": "cuda",
+      "device": "Xavier"
+    },
+    "/v1/models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "LFM3-1.7B",
+          "object": "model",
+          "created": 1796397533,
+          "owned_by": "tensorfold",
+          "capabilities": {
+            "text_generation": true,
+            "context_fitted": false,
+            "call_gates": false,
+            "loop_guard": true,
+            "thinking_budget": true,
+            "reasoning": true,
+            "reasoning_optional": false,
+            "answer_limit": true,
+            "structures": false,
+            "logprobs": false,
+            "penalties": false,
+            "prompt_logprobs": false,
+            "prompt_cache": false,
+            "cache_salt": false,
+            "warm_turns": false,
+            "plain_only": false,
+            "decides": false,
+            "pictures": false,
+            "greedy_only": false,
+            "slide_conversations": false,
+            "folded_memory": false,
+            "vision": false,
+            "speech": false,
+            "embeddings": false,
+            "readouts": false,
+            "rerank": false,
+            "thinking_switch": true,
+            "thinking_applicable": true
+          },
+          "context_length": 36864,
+          "max_model_len": 36864,
+          "reasoning": {
+            "default_enabled": false
+          },
+          "input_types": [
+            "text"
+          ]
+        }
+      ]
+    }
+  },
+  "ram_initial": {
+    "total_mib": 31119,
+    "used_mib": 10882,
+    "avail_mib": 20237,
+    "cma_free_mib": 412.2,
+    "max_temp_c": 48.0
+  },
+  "cold_prefill": {
+    "2048": {
+      "target_tokens": 2048,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 2030,
+          "cached_tokens": 0,
+          "ttft_ms": 1695.09,
+          "prefill_tps": 1197.6,
+          "decode_tps": 36.91,
+          "text_sha256": "cebfa14c2cfc742f",
+          "ram": {
+            "total_mib": 31119,
+            "used_mib": 10884,
+            "avail_mib": 20235,
+            "cma_free_mib": 412.2,
+            "max_temp_c": 49.0
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 2030,
+          "cached_tokens": 0,
+          "ttft_ms": 1692.72,
+          "prefill_tps": 1199.3,
+          "decode_tps": 36.9,
+          "text_sha256": "cebfa14c2cfc742f",
+          "ram": {
+            "total_mib": 31119,
+            "used_mib": 10884,
+            "avail_mib": 20235,
+            "cma_free_mib": 412.2,
+            "max_temp_c": 49.0
+          }
+        }
+      ],
+      "prompt_tokens_med": 2030,
+      "ttft_ms_med": 1693.9,
+      "prefill_tps_med": 1198.4,
+      "decode_tps_med": 36.91
+    },
+    "4096": {
+      "target_tokens": 4096,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 4078,
+          "cached_tokens": 0,
+          "ttft_ms": 3590.79,
+          "prefill_tps": 1135.7,
+          "decode_tps": 35.97,
+          "text_sha256": "5ddecb7d5b262375",
+          "ram": {
+            "total_mib": 31119,
+            "used_mib": 10884,
+            "avail_mib": 20235,
+            "cma_free_mib": 412.2,
+            "max_temp_c": 49.0
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 4078,
+          "cached_tokens": 0,
+          "ttft_ms": 3590.61,
+          "prefill_tps": 1135.7,
+          "decode_tps": 36.06,
+          "text_sha256": "9fcaef467eba9666",
+          "ram": {
+            "total_mib": 31119,
+            "used_mib": 10292,
+            "avail_mib": 20827,
+            "cma_free_mib": 412.2,
+            "max_temp_c": 49.5
+          }
+        }
+      ],
+      "prompt_tokens_med": 4078,
+      "ttft_ms_med": 3590.7,
+      "prefill_tps_med": 1135.7,
+      "decode_tps_med": 36.02
+    },
+    "8192": {
+      "target_tokens": 8192,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 8174,
+          "cached_tokens": 0,
+          "ttft_ms": 8121.94,
+          "prefill_tps": 1006.4,
+          "decode_tps": 34.28,
+          "text_sha256": "5e20af62a7125ffd",
+          "ram": {
+            "total_mib": 31119,
+            "used_mib": 10502,
+            "avail_mib": 20616,
+            "cma_free_mib": 412.2,
+            "max_temp_c": 49.0
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 8174,
+          "cached_tokens": 0,
+          "ttft_ms": 8101.69,
+          "prefill_tps": 1008.9,
+          "decode_tps": 34.44,
+          "text_sha256": "19f41f7dd0683cdc",
+          "ram": {
+            "total_mib": 31119,
+            "used_mib": 10485,
+            "avail_mib": 20633,
+            "cma_free_mib": 412.2,
+            "max_temp_c": 49.0
+          }
+        }
+      ],
+      "prompt_tokens_med": 8174,
+      "ttft_ms_med": 8111.81,
+      "prefill_tps_med": 1007.6,
+      "decode_tps_med": 34.36
+    },
+    "16384": {
+      "target_tokens": 16384,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 16366,
+          "cached_tokens": 0,
+          "ttft_ms": 19938.83,
+          "prefill_tps": 820.8,
+          "decode_tps": 31.55,
+          "text_sha256": "894b8758432a3382",
+          "ram": {
+            "total_mib": 31119,
+            "used_mib": 10372,
+            "avail_mib": 20746,
+            "cma_free_mib": 412.2,
+            "max_temp_c": 49.0
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 16366,
+          "cached_tokens": 0,
+          "ttft_ms": 19945.74,
+          "prefill_tps": 820.5,
+          "decode_tps": 31.43,
+          "text_sha256": "b2469e094ac5bc89",
+          "ram": {
+            "total_mib": 31119,
+            "used_mib": 10374,
+            "avail_mib": 20744,
+            "cma_free_mib": 412.2,
+            "max_temp_c": 49.5
+          }
+        }
+      ],
+      "prompt_tokens_med": 16366,
+      "ttft_ms_med": 19942.29,
+      "prefill_tps_med": 820.6,
+      "decode_tps_med": 31.49
+    },
+    "32768": {
+      "target_tokens": 32768,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 32750,
+          "cached_tokens": 0,
+          "ttft_ms": 54957.04,
+          "prefill_tps": 595.9,
+          "decode_tps": 27.1,
+          "text_sha256": "3e7210bba0490e35",
+          "ram": {
+            "total_mib": 31119,
+            "used_mib": 10326,
+            "avail_mib": 20792,
+            "cma_free_mib": 412.2,
+            "max_temp_c": 48.0
+          }
+        }
+      ],
+      "prompt_tokens_med": 32750,
+      "ttft_ms_med": 54957.04,
+      "prefill_tps_med": 595.9,
+      "decode_tps_med": 27.1
+    }
+  }
+}

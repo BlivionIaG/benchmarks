@@ -1,0 +1,64 @@
+[
+  {
+    "id": "vis_512",
+    "images": [
+      "images/img_512.png"
+    ],
+    "width": 512,
+    "height": 512,
+    "prompt": "Read every code in this image and reply ONLY in JSON with keys red_box, green_box, footer_code, blue_shape.",
+    "expected_substrings": [
+      "ALPHA-74",
+      "BETA-29",
+      "GAMMA-83",
+      "circle"
+    ]
+  },
+  {
+    "id": "vis_1024",
+    "images": [
+      "images/img_1024.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "prompt": "Look at the bar chart. What are the exact values of Q1 and Q4, and what is Q4 minus Q1? Answer with exact numbers.",
+    "expected_substrings": [
+      "142",
+      "356",
+      "214"
+    ]
+  },
+  {
+    "id": "vis_1080p",
+    "images": [
+      "images/img_1920x1080.png"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "prompt": "Read this terminal screenshot. Give the exact filename, line number, exception type, and TRACE_ID.",
+    "expected_substrings": [
+      "allocator.py",
+      "42",
+      "ZeroDivisionError",
+      "ERR-9042"
+    ]
+  },
+  {
+    "id": "vis_multi4",
+    "images": [
+      "images/img_multi_1.png",
+      "images/img_multi_2.png",
+      "images/img_multi_3.png",
+      "images/img_multi_4.png"
+    ],
+    "width": 1024,
+    "height": 1024,
+    "prompt": "List the exact VERIFY CODE for Panel 1, Panel 2, Panel 3, and Panel 4.",
+    "expected_substrings": [
+      "K7-904",
+      "M3-218",
+      "P9-551",
+      "R2-670"
+    ]
+  }
+]
