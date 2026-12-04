@@ -11,3 +11,15 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - AGENTS.md
+
+# Social cards (og:image / twitter:image via jekyll-seo-tag). One entry per
+# benchmark that ships charts/social.png; the index uses the latest one.
+defaults:
+  - scope:
+      path: "lfm3-inkling2-xavier"
+    values:
+      image: /lfm3-inkling2-xavier/charts/social.png
+  - scope:
+      path: "README.md"
+    values:
+      image: /lfm3-inkling2-xavier/charts/social.png

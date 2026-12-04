@@ -7,6 +7,7 @@ from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.patches
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -753,6 +754,54 @@ def chart7_agentic_maxctx(data: dict) -> None:
     plt.close(fig)
 
 
+def chart_social(data: dict) -> None:
+    """Social card (X / Open Graph link preview): exactly 2400x1256 px (1.91:1).
+
+    Fixed canvas, so no constrained layout and no bbox_inches="tight" here:
+    link-card crawlers crop anything that is not 1.91:1. Fonts are sized for a
+    ~500 px wide feed thumbnail, not for the report column. Each number is the
+    best of the three CUDA stacks for that bucket.
+    """
+    perf, ink2 = data["perf"], data["ink2"]
+    stacks = ("stock", "vf", "nvdrv")
+    ink, muted, border, surface, accent = "#1f2328", "#57606a", "#d0d7de", "#f6f8fa", "#0969da"
+
+    chat_c1 = max(perf[f"lfm3-17b-{st}-dspark"]["chat_T0.0_c1"]["agg_decode_tps_med"] for st in stacks)
+    code_c8 = max(perf[f"lfm3-17b-{st}-nodraft"]["code_T0.7_c8"]["agg_decode_tps_med"] for st in stacks)
+    ink_1k = max(r["dec_tps"] for st in stacks for r in ink2["decode"][st] if r["i4"] == 0 and r["case"] == "pp1024" and r["mode"] == "dspark")
+    tiles = [
+        ("LFM3-1.7B", chat_c1, "chat, 1 stream", "with DSpark drafter"),
+        ("LFM3-1.7B", code_c8, "code, 8 streams total", "no drafter"),
+        ("Inkling-2-Mini HI2", ink_1k, "1K prompt, 1 stream", "3.5 bpw, with DSpark drafter"),
+    ]
+
+    fig = plt.figure(figsize=(12.0, 6.28))
+    bg = fig.add_axes([0, 0, 1, 1], facecolor="none")
+    bg.set_axis_off()
+    bg.set_xlim(0, 1)
+    bg.set_ylim(0, 1)
+    fig.text(0.04, 0.875, "Jetson AGX Xavier at 25 W", fontsize=34, fontweight="bold", color=ink, va="center")
+    fig.text(0.04, 0.765, "LFM3 and Inkling-2-Mini decode throughput", fontsize=19, color=muted, va="center")
+
+    x0, y0, tw, th, gap = 0.04, 0.15, 0.2933, 0.50, 0.02
+    for i, (model, val, what, note) in enumerate(tiles):
+        x = x0 + i * (tw + gap)
+        bg.add_patch(matplotlib.patches.FancyBboxPatch(
+            (x, y0), tw, th, boxstyle="round,pad=0,rounding_size=0.014",
+            facecolor=surface, edgecolor=border, linewidth=1.0, mutation_aspect=12.0 / 6.28))
+        pad = 0.022
+        fig.text(x + pad, y0 + th * 0.84, model, fontsize=18, fontweight="bold", color=accent, va="center")
+        t = fig.text(x + pad, y0 + th * 0.54, f"{val:.1f}", fontsize=50, fontweight="bold", color=ink, va="center")
+        ext = t.get_window_extent(fig.canvas.get_renderer())
+        fig.text(ext.x1 / fig.bbox.width + 0.008, y0 + th * 0.49, "tok/s", fontsize=19, color=muted, va="center")
+        fig.text(x + pad, y0 + th * 0.25, what, fontsize=15, fontweight="bold", color=ink, va="center")
+        fig.text(x + pad, y0 + th * 0.12, note, fontsize=12.5, color=muted, va="center")
+
+    fig.text(0.04, 0.07, "Best of three CUDA stacks  ·  TensorFold v1.3.7  ·  measured 2026-12-04", fontsize=13, color=muted, va="center")
+    fig.savefig(CHARTS / "social.png", dpi=200)
+    plt.close(fig)
+
+
 def main() -> None:
     data = build_summary_json()
     chart0_headline(data)
@@ -763,6 +812,7 @@ def main() -> None:
     chart5_quality(data)
     chart6_vision(data)
     chart7_agentic_maxctx(data)
+    chart_social(data)
     for p in sorted(CHARTS.glob("*.png")):
         print("GENERATED:", p.name, f"{p.stat().st_size // 1024} KiB")
 

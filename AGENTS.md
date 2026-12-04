@@ -47,6 +47,8 @@ All charts come from one script, `scripts/make_charts.py`, reading only `results
 
 **Required:** `charts/headline.png`. One figure with at most two panels that answers the benchmark's main question at a glance (for example, decode throughput at 1/4/8 streams beside the quality score). The TL;DR embeds it, and the index shows it.
 
+**Optional:** `charts/social.png`, the link-preview card for X and Open Graph. Exactly 2400×1256 px (`figsize=(12.0, 6.28)`, `dpi=200`, no `bbox_inches="tight"`), at most three big numbers, each labeled with its bucket, fonts ≥ 12 pt. Register it under `defaults:` in `_config.yml` (and point the `README.md` entry at the latest benchmark's card). It is not embedded in the report.
+
 Matplotlib rules (the reference implementation is `qwen38-flash-next-spark/scripts/make_charts.py`):
 
 | Rule | Value | Why |
