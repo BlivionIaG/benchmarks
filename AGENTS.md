@@ -34,6 +34,7 @@ When a benchmark is added, update **both** the `## Latest` block and the `## All
 
 - **Numbers are plain text**: `328 tok/s`, `45/60 (75%)`, `2.3×`, `c=8`. Use backticks **only** for identifiers you could paste into a terminal or config: flags (`--fast`), env vars (`HIBANA_SSD=1`), versions (`v1.3.8`), SHAs, model repo IDs, file names. Boxing every number makes tables unreadable.
 - **Always give units.** Say which direction is better whenever it isn't obvious ("lower is better").
+- **Scope every claim to the bucket it came from.** A speedup or throughput number belongs to one concurrency level, prompt length, or profile: write "2.3× at c=8", "3,745 tok/s at 64K", "2.05× at c=1". Never attach a single multiplier to a range, and never carry a peak value into a row labeled with a different bucket.
 - **Headings are plain words.** No backticks, `&`, `->`, `×`, or parentheses with symbols. Anchors are generated the same way on GitHub and kramdown-GFM only for plain words: `## 4. Decode throughput and latency` → `#4-decode-throughput-and-latency`.
 - **Every number traces to `results/`.** If a figure comes from a derived file, name the file next to the table.
 - **No duplicate tables.** The TL;DR table summarizes; the sections hold the full sweeps. Don't repeat a full table elsewhere.
