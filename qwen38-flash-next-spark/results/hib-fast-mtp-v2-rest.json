@@ -1,0 +1,996 @@
+{
+  "arm": "hib-fast-mtp-v2",
+  "url": "http://127.0.0.1:30004",
+  "server_info": {
+    "/health": {
+      "status": "ok",
+      "uptime_seconds": 1.2686970233917236
+    },
+    "/get_server_info": {
+      "engine": "hibana",
+      "target": "flashnext",
+      "model_path": "RadixArk/Qwen3.8-Flash-Next-NVFP4",
+      "revision": "7b719225242aacd3dbd3f9407468c2ee9a9d2594",
+      "w3_target_identity": "01bd50a3a264642aaa0baed5170b0c3bc9f19fdb7e613aa0d85e940b93db6225",
+      "w3_warning": null,
+      "context_length": 262144,
+      "tp_size": 1,
+      "max_running_requests": 8,
+      "max_queued_requests": 16,
+      "chunked_prefill_size": 4096,
+      "prefill_budget": 4096,
+      "solo_prefill_chunk": 8192,
+      "kv_pages": 1760653,
+      "state_slots": 112,
+      "ledger_gib": {
+        "weights": 53.88,
+        "kv_pool": 21.41,
+        "state_pool": 12.06,
+        "workspaces": 0.52,
+        "proposer_and_verify": 6.55,
+        "cuda_graphs": 2.82
+      },
+      "memory_gib": {
+        "allocated": 97.25,
+        "reserved": 98.1,
+        "max_allocated": 97.38,
+        "max_reserved": 98.1,
+        "rss": 3.47
+      },
+      "after_plan_gib": {
+        "workspaces": 0.5,
+        "graphs": 0.5,
+        "first_use": 2.25,
+        "activations": 1.0
+      },
+      "speculative": {
+        "algorithm": "mtp",
+        "num_draft_tokens": 8,
+        "depths_by_batch": {
+          "1": 8,
+          "2": 7,
+          "4": 6,
+          "8": 8
+        },
+        "adaptive_step_cost": 0.14,
+        "draft_precision": "bf16",
+        "draft": null,
+        "accept_default": {
+          "accept_top_k": 3,
+          "accept_margin": 2.0,
+          "accept_soft": 0.5,
+          "accept_soft_gate": null
+        }
+      },
+      "attention_backend": "flashinfer",
+      "gdn_backend": "cute",
+      "kv_cache_dtype": "float8_e4m3fn",
+      "mamba_ssm_dtype": "float32",
+      "traces": null,
+      "vision": true,
+      "config": {
+        "profile": "fast",
+        "target": "flashnext",
+        "model_alias": "",
+        "hf_cache": "/srv/bench/hf-cache",
+        "flashnext_cache": "/srv/bench/hf-cache",
+        "results": "/srv/bench/hibana-results",
+        "max_context": 262144,
+        "max_batch": 8,
+        "max_queued": 0,
+        "reasoning_effort": "",
+        "cuda_arch": "12.1a",
+        "tp_allreduce": "rdma",
+        "w3_decode": true,
+        "w3_checkpoint": "/srv/bench/hibana-results/w3-checkpoints/flashnext-5c4c62a62853",
+        "w3_warning": null,
+        "stable_numerics": false,
+        "gdn_prefill": "auto",
+        "ssm_state": "fp32",
+        "ssm_window": 16,
+        "ssm_compensators": null,
+        "flashnext_trunk": "fp8",
+        "trunk_keep_bf16": null,
+        "inkling_trunk": "bf16",
+        "flashnext_experts": "w3",
+        "bolt_experts": "b12x",
+        "vision": true,
+        "vision_max_pixels": 16777216,
+        "spec": "8",
+        "proposer": "mtp",
+        "spec_depths": "2:7,4:6",
+        "spec_step_cost": 0.14,
+        "spec_policy": "fixed",
+        "draft_dir": null,
+        "draft_pages": null,
+        "draft_budget": 0,
+        "draft_recent": 512,
+        "draft_queries": 8,
+        "draft_pick_layer": -1,
+        "draft_pool_gib": 0.0,
+        "draft_ssd_gib": 32.0,
+        "draft_pick_early": true,
+        "draft_pages_wait": false,
+        "host_floor_gib": 6.0,
+        "draft_vocab": 0,
+        "draft_head": "w2",
+        "draft_head_rescore": 16,
+        "device_accept": true,
+        "mtp_sample": true,
+        "accept_default": "3:2.0",
+        "accept_soft": 0.5,
+        "accept_soft_gate": "1:0.0",
+        "qsa_sparse_graphs": true,
+        "qsa_prefill_backend": "auto",
+        "ple_resident": "auto",
+        "ssd": true,
+        "ssd_gib": 200.0,
+        "ssd_dir": "/srv/bench/ssd-hib-fast-mtp-v2",
+        "ssd_block_tokens": 256,
+        "ssd_trace": false,
+        "ssd_writers": 4,
+        "ssd_staging_mib": 512,
+        "ssd_chunk_mib": 256,
+        "verify_attention": "auto",
+        "kv_format": "nvfp4",
+        "kv_pool_tokens": null,
+        "traces": null,
+        "traces_max_mib": 32768,
+        "trace_confidence": false,
+        "debug_sync": false,
+        "exit_on_failure": false,
+        "bench_verify_state": "snapshots",
+        "moe_keep": 4,
+        "moe_budget": 64,
+        "moe_budget_per_request": 12
+      },
+      "scheduler": {
+        "admitted": 0,
+        "finished": 0,
+        "cancelled": 0,
+        "retractions": 0,
+        "rejected": 0,
+        "prefill_chunks": 0,
+        "prefill_tokens": 0,
+        "decode_steps": 0,
+        "decode_tokens": 0,
+        "steps": 0,
+        "avg_step_ms": 0.0,
+        "queued": 0,
+        "prefilling": 0,
+        "running": 0,
+        "floor_holds": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 12,
+          "evictions": 19,
+          "snapshot_evictions": 0,
+          "cached_tokens": 0,
+          "flush_pending": false,
+          "locks": {
+            "total": 0
+          },
+          "snapshots": {
+            "spare": 0,
+            "not_spare": 0
+          },
+          "evicted": {
+            "flush": {
+              "not_spare": 7,
+              "spare": 12
+            }
+          },
+          "pruned": 0,
+          "full_reprefills": 0,
+          "branching_resumes": 0,
+          "evictable": {
+            "kv_tokens": 0,
+            "kv_tokens_protected": 0,
+            "snapshots": 0,
+            "snapshots_protected": 0
+          },
+          "ssd": {
+            "nodes": 0,
+            "demotions": 0,
+            "promotions": 0,
+            "evictions": 0,
+            "prefixes": 0,
+            "used_gib": 0.0,
+            "budget_gib": 200.0,
+            "block_tokens": 256,
+            "queued_blocks": 0,
+            "staged_mib": 0.0,
+            "backed_blocks": 0,
+            "tails": 0,
+            "tails_written_through": 0,
+            "tails_through_dropped": 0,
+            "queued_tails": 0,
+            "forced_gathers": 0,
+            "evict_dropped": 0,
+            "restores": 0,
+            "restore_fails": 0,
+            "restored_tokens": 0,
+            "restored_kv_tokens": 0,
+            "waited_for_writes": 0,
+            "deleted": 0,
+            "evict_ms_total": 0.0,
+            "evict_ms_max": 0.0,
+            "settle_ms_total": 0.0,
+            "settle_ms_max": 0.0,
+            "room_waits": 0,
+            "room_wait_writes": 0,
+            "room_wait_ms_total": 0.0,
+            "room_wait_ms_max": 0.0,
+            "step_ms_total": 625.4,
+            "step_ms_max": 624.1,
+            "restore_ms_avg": 0.0,
+            "async_restores": 0,
+            "restore_wait_steps": 0,
+            "restore_blocked_ms_total": 0.0,
+            "restore_gib": 0.0,
+            "restore_read_gbps": 0.0,
+            "restore_scatter_ms_avg": 0.0,
+            "restore_e2e_gbps": 0.0,
+            "store": {
+              "dir": "/srv/bench/ssd-hib-fast-mtp-v2/v2/e0",
+              "writes": 0,
+              "reads": 0,
+              "deletes": 0,
+              "write_gib": 0.0,
+              "read_gib": 0.0,
+              "write_errors": 0,
+              "read_errors": 0,
+              "last_error": null,
+              "pending": 0,
+              "writers": 4,
+              "direct_writes": true,
+              "write_ms_avg": 0.0,
+              "read_ms_avg": 0.0
+            }
+          },
+          "draft_resumes": {
+            "hits": 0,
+            "fallbacks": 0
+          }
+        },
+        "ttft_p50": null,
+        "ttft_p95": null,
+        "ttft_window_count": 0,
+        "ttft_window_capacity": 2048
+      },
+      "spec_stats": {
+        "rounds": 0,
+        "proposed": 0,
+        "accepted": 0,
+        "emitted": 0,
+        "accept_rate": 0.0,
+        "tokens_per_round": 0.0,
+        "state_strategy": "reconstruct",
+        "verify_buffer_bytes": 215986176,
+        "verify_depth": 8,
+        "verify_depths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "round_ms": 0.0,
+        "relaxed_accepts": 0
+      },
+      "messages_api": {
+        "server_tools_ignored": 0
+      },
+      "constrained": {
+        "json_schema": 0,
+        "json_object": 0,
+        "tool_call": 0
+      },
+      "refusal_guard": {
+        "refusal_reminders": 0,
+        "refusal_stops": 0
+      }
+    },
+    "/v1/models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "RadixArk/Qwen3.8-Flash-Next-NVFP4",
+          "object": "model",
+          "owned_by": "hibana",
+          "root": "RadixArk/Qwen3.8-Flash-Next-NVFP4",
+          "max_model_len": 262144
+        }
+      ]
+    }
+  },
+  "ram_initial": {
+    "total_mib": 122502,
+    "used_mib": 111690,
+    "avail_mib": 10811
+  },
+  "cold_prefill": {
+    "2048": {
+      "target_tokens": 2048,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 2059,
+          "cached_tokens": 0,
+          "ttft_ms": 708.16,
+          "prefill_tps": 2907.5,
+          "decode_tps": 97.41,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 112668,
+            "avail_mib": 9833
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 2059,
+          "cached_tokens": 0,
+          "ttft_ms": 604.32,
+          "prefill_tps": 3407.1,
+          "decode_tps": 104.99,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 112673,
+            "avail_mib": 9829
+          }
+        }
+      ],
+      "prompt_tokens_med": 2059,
+      "ttft_ms_med": 656.24,
+      "prefill_tps_med": 3157.3,
+      "decode_tps_med": 101.2
+    },
+    "8192": {
+      "target_tokens": 8192,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 8203,
+          "cached_tokens": 0,
+          "ttft_ms": 2715.51,
+          "prefill_tps": 3020.8,
+          "decode_tps": 98.23,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 114528,
+            "avail_mib": 7973
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 8203,
+          "cached_tokens": 0,
+          "ttft_ms": 2043.14,
+          "prefill_tps": 4014.9,
+          "decode_tps": 114.59,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 114476,
+            "avail_mib": 8025
+          }
+        }
+      ],
+      "prompt_tokens_med": 8203,
+      "ttft_ms_med": 2379.33,
+      "prefill_tps_med": 3517.9,
+      "decode_tps_med": 106.41
+    },
+    "32768": {
+      "target_tokens": 32768,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 32780,
+          "cached_tokens": 0,
+          "ttft_ms": 8303.55,
+          "prefill_tps": 3947.7,
+          "decode_tps": 104.46,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 115062,
+            "avail_mib": 7439
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 32780,
+          "cached_tokens": 0,
+          "ttft_ms": 9373.26,
+          "prefill_tps": 3497.2,
+          "decode_tps": 101.25,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 114458,
+            "avail_mib": 8043
+          }
+        }
+      ],
+      "prompt_tokens_med": 32780,
+      "ttft_ms_med": 8838.4,
+      "prefill_tps_med": 3722.4,
+      "decode_tps_med": 102.85
+    },
+    "65536": {
+      "target_tokens": 65536,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 65547,
+          "cached_tokens": 0,
+          "ttft_ms": 16963.86,
+          "prefill_tps": 3863.9,
+          "decode_tps": 111.21,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 114466,
+            "avail_mib": 8035
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 65548,
+          "cached_tokens": 0,
+          "ttft_ms": 18075.03,
+          "prefill_tps": 3626.4,
+          "decode_tps": 97.03,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 114505,
+            "avail_mib": 7996
+          }
+        }
+      ],
+      "prompt_tokens_med": 65547,
+      "ttft_ms_med": 17519.44,
+      "prefill_tps_med": 3745.2,
+      "decode_tps_med": 104.12
+    },
+    "131072": {
+      "target_tokens": 131072,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 131085,
+          "cached_tokens": 0,
+          "ttft_ms": 36236.34,
+          "prefill_tps": 3617.5,
+          "decode_tps": 75.81,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 114506,
+            "avail_mib": 7996
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 131085,
+          "cached_tokens": 0,
+          "ttft_ms": 36189.41,
+          "prefill_tps": 3622.2,
+          "decode_tps": 114.43,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 114553,
+            "avail_mib": 7948
+          }
+        }
+      ],
+      "prompt_tokens_med": 131085,
+      "ttft_ms_med": 36212.88,
+      "prefill_tps_med": 3619.8,
+      "decode_tps_med": 95.12
+    }
+  },
+  "tasks": {
+    "total": 60,
+    "passed": 42,
+    "accuracy_pct": 70.0,
+    "by_category": {
+      "math": {
+        "passed": 25,
+        "total": 25,
+        "pct": 100.0
+      },
+      "code": {
+        "passed": 3,
+        "total": 20,
+        "pct": 15.0
+      },
+      "logic": {
+        "passed": 14,
+        "total": 15,
+        "pct": 93.3
+      }
+    },
+    "items": [
+      {
+        "id": "math_00",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "2015",
+        "got_tail": "umn addition:\n  1988\n+   27\n-------\n  2015\n\n**Final Answer:**\nThe result of the calculation is 2015.\n\nFINAL_ANSWER: 2015"
+      },
+      {
+        "id": "math_01",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "1434",
+        "got_tail": " perform the subtraction:\n$$ 1482 - 48 = 1434 $$\n\n**Conclusion:**\nThere are 1,434 widgets remaining.\n\nFINAL_ANSWER: 1434"
+      },
+      {
+        "id": "math_02",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4880",
+        "got_tail": "e $122 \\times 4$:\n    $$122 \\times 4 = 488$$\n\n    Then, multiply by 10:\n    $$488 \\times 10 = 4880$$\n\nFINAL_ANSWER: 4880"
+      },
+      {
+        "id": "math_03",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4156",
+        "got_tail": "multiply by 10:\n    $$414 \\times 10 = 4140$$\n\n2.  **Add 16 to the result:**\n    $$4140 + 16 = 4156$$\n\nFINAL_ANSWER: 4156"
+      },
+      {
+        "id": "math_04",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "14932",
+        "got_tail": "rm the subtraction:\n$$ 15,010 - 78 = 14,932 $$\n\n**Conclusion:**\nThere are 14,932 widgets remaining.\n\nFINAL_ANSWER: 14932"
+      },
+      {
+        "id": "math_05",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3690",
+        "got_tail": "\\times 45 = 82 \\times 9 \\times 5 = 738 \\times 5$$\n$$738 \\times 5 = 3690$$\n\nThe result is consistent.\n\nFINAL_ANSWER: 3690"
+      },
+      {
+        "id": "math_06",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3196",
+        "got_tail": " 20 = 3188\n$$\n$$\n3188 + 8 = 3196\n$$\n\n**Conclusion:**\n\nThe result of $(36 \\times 88) + 28$ is $3196$.\n\nFINAL_ANSWER: 3196"
+      },
+      {
+        "id": "math_07",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3717",
+        "got_tail": "3 - 126 $$\n\nCalculation:\n$$ 3843 - 126 = 3717 $$\n\n**Conclusion:**\nThere are 3,717 widgets remaining.\n\nFINAL_ANSWER: 3717"
+      },
+      {
+        "id": "math_08",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3367",
+        "got_tail": " (91 \\times 30) \\\\\n\\hline\n3367\n\\end{array}\n$$\n\n**Conclusion**\nThe result of the calculation is 3367.\n\nFINAL_ANSWER: 3367"
+      },
+      {
+        "id": "math_09",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "10129",
+        "got_tail": "to the result**\n\n$$10112 + 17 = 10129$$\n\n**Verification:**\n$10112 + 10 = 10122$\n$10122 + 7 = 10129$\n\nFINAL_ANSWER: 10129"
+      },
+      {
+        "id": "math_10",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "1376",
+        "got_tail": "445 - 69 $$\n\nCalculation:\n$$ 1445 - 69 = 1376 $$\n\n**Conclusion:**\nThere are 1,376 widgets remaining.\n\nFINAL_ANSWER: 1376"
+      },
+      {
+        "id": "math_11",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4248",
+        "got_tail": "118 \\times 30) \\\\\n\\hline\n 4248\n\\end{array}\n$$\n\n**Conclusion**\nThe result of the calculation is 4248.\n\nFINAL_ANSWER: 4248"
+      },
+      {
+        "id": "math_12",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "2425",
+        "got_tail": " 17 to the result**\n\n$$ 2408 + 17 $$\n\n$$ 2408 + 10 = 2418 $$\n$$ 2418 + 7 = 2425 $$\n\n**Final Answer:**\nFINAL_ANSWER: 2425"
+      },
+      {
+        "id": "math_13",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "492",
+        "got_tail": "Remaining widgets} = 555 - 63 $$\n\nCalculation:\n$$ 555 - 63 = 492 $$\n\nThere are 492 widgets remaining.\n\nFINAL_ANSWER: 492"
+      },
+      {
+        "id": "math_14",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4284",
+        "got_tail": "ation:\n  252\nx  17\n-----\n 1764  (252 * 7)\n 2520  (252 * 10)\n-----\n 4284\n\nThe calculation is correct.\n\nFINAL_ANSWER: 4284"
+      },
+      {
+        "id": "math_15",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4451",
+        "got_tail": " 43 to the result**\n\n$$4408 + 43$$\n\n$$4408 + 40 = 4448$$\n$$4448 + 3 = 4451$$\n\n**Final Answer:**\n4451\n\nFINAL_ANSWER: 4451"
+      },
+      {
+        "id": "math_16",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "6316",
+        "got_tail": "Calculation:\n$$ 6355 - 30 = 6325 $$\n$$ 6325 - 9 = 6316 $$\n\nThe number of widgets remaining is 6,316.\n\nFINAL_ANSWER: 6316"
+      },
+      {
+        "id": "math_17",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "328",
+        "got_tail": "  $$40 \\times 8 = 320$$\n    $$1 \\times 8 = 8$$\n    $$320 + 8 = 328$$\n\nSo, $(20 + 21) \\times 8 = 328$.\n\nFINAL_ANSWER: 328"
+      },
+      {
+        "id": "math_18",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "5695",
+        "got_tail": "+ 20 = 5696 $$\n$$ 5696 - 1 = 5695 $$\n\n**Conclusion:**\n\nThe result of $(132 \\times 43) + 19$ is 5695.\n\nFINAL_ANSWER: 5695"
+      },
+      {
+        "id": "math_19",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "13234",
+        "got_tail": "gets Shipped} $$\n$$ \\text{Remaining Widgets} = 13300 - 66 $$\n\nCalculation:\n$$ 13300 - 66 = 13234 $$\n\nFINAL_ANSWER: 13234"
+      },
+      {
+        "id": "math_20",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3735",
+        "got_tail": "490 \\\\\n+ 1245 \\\\\n\\hline\n  3735\n\\end{array}\n$$\n\n**Conclusion**\nThe result of the calculation is 3735.\n\nFINAL_ANSWER: 3735"
+      },
+      {
+        "id": "math_21",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "741",
+        "got_tail": "27$$\n\nCalculation:\n$$714 + 20 = 734$$\n$$734 + 7 = 741$$\n\nSo, $714 + 27 = 741$.\n\n**Final Answer:**\n741\n\nFINAL_ANSWER: 741"
+      },
+      {
+        "id": "math_22",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4836",
+        "got_tail": "914 - 78 $$\n\nCalculation:\n$$ 4914 - 78 = 4836 $$\n\n**Conclusion:**\nThere are 4,836 widgets remaining.\n\nFINAL_ANSWER: 4836"
+      },
+      {
+        "id": "math_23",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "5136",
+        "got_tail": "ation:\n  107\nx  48\n-----\n  856  (107 * 8)\n 4280  (107 * 40)\n-----\n 5136\n\nThe calculation is correct.\n\nFINAL_ANSWER: 5136"
+      },
+      {
+        "id": "math_24",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "864",
+        "got_tail": "$$\n\n**Step 3: Verify with the first method.**\n$$816 + 48 = 864$$\n\nBoth methods yield the same result.\n\nFINAL_ANSWER: 864"
+      },
+      {
+        "id": "code_00",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "1033",
+        "got_tail": "          *   $33 \\oplus 7$:\n                *   $32 \\oplus 0 = 32$\n                *   $1 \\oplus 1 = 0$\n               "
+      },
+      {
+        "id": "code_01",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "109694",
+        "got_tail": " `12188 ^ 7` = `(12188 - 4) + 3 = 12184 + 3 = 12187`.\n- `val = 12187`\n\n**Step 7:** `step = 7`\n- `step % 4` = `7 % 4` = `"
+      },
+      {
+        "id": "code_02",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "81032",
+        "got_tail": "1 (rem 1)\n    *   751 / 2 = 375 (rem 1)\n    *   375 / 2 = 187 (rem 1)\n    *   187 / 2 = 93 (rem 1)\n    *   93 / 2 = 46 ("
+      },
+      {
+        "id": "code_03",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "3001",
+        "got_tail": "72 \\oplus 7 = 3072 + 1 = 3073$ (since 3072 has 0 in the last 3 bits).\n4.  Update `val`: `val = 3073`\n\nFINAL_ANSWER: 3073"
+      },
+      {
+        "id": "code_04",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "1002",
+        "got_tail": "(1024, 0, 0, 0, 0, 0, 0, 0)\n    *   Result binary: `10000000110`\n    *   Value: 1024 + 4 + 2 = 1030.\n    *   `val = 1030"
+      },
+      {
+        "id": "code_05",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "6960",
+        "got_tail": "p % 4)`: $2322 \\times 3 + 1 = 6966 + 1 = 6967$\n3.  Calculate `val ^ 7` (XOR): $6967 \\text{ XOR } 7$\n    *   Check last 3"
+      },
+      {
+        "id": "code_06",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "267158",
+        "got_tail": ": `10011000010101 ^ 00000000000111 = 10011000010010`\n- `10011000010010` = `8192 + 1024 + 128 + 16 + 2 = 9362`\n- **`val ="
+      },
+      {
+        "id": "code_07",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "89051",
+        "got_tail": "\n    *   $001 \\oplus 111 = 110$ (which is 6).\n    *   So, $9889 - 1 + 6 = 9894$.\n    *   **New `val` = 9894**\n\n**Step 7:"
+      },
+      {
+        "id": "code_08",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "81032",
+        "got_tail": "= 10001101011100_2$\n    *   $7 = 000000000000111_2$\n    *   Last 3 bits of 9004: `100` (4). $4 \\oplus 7 = 3$.\n    *   So"
+      },
+      {
+        "id": "code_09",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "83719",
+        "got_tail": "`\nXOR: `10100011111101100 ^ 00000000000000111 = 10100011111101011` (which is `83723`)\n`val = 83723`\n\nFINAL_ANSWER: 83723"
+      },
+      {
+        "id": "code_10",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "275",
+        "got_tail": " = 279$.\nWait, $276 = 272 + 4$.\n$276 \\oplus 7 = (272 + 4) \\oplus 7$.\nSince 272 is a multiple of 8, its lower 3 bits are "
+      },
+      {
+        "id": "code_11",
+        "category": "code",
+        "ok": true,
+        "pass": true,
+        "expected": "1883",
+        "got_tail": " - $1884 \\oplus 7 = (1880 + 4) \\oplus 7 = 1880 + (4 \\oplus 7) = 1880 + 3 = 1883$.\n- New `val = 1883`\n\nFINAL_ANSWER: 1883"
+      },
+      {
+        "id": "code_12",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "7473",
+        "got_tail": "111`\n  - XOR: `1110011101110 ^ 0000000000111 = 1110011101001` (which is 7401)\n- **New `val` = 7401**\n\nFINAL_ANSWER: 7401"
+      },
+      {
+        "id": "code_13",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "50898",
+        "got_tail": ": `step = 5`**\n1.  `step % 4` = `5 % 4` = `1`\n2.  `val * 3` = `1883 * 3` = `5649`\n3.  `val * 3 + (step % 4)` = `5649 + 1"
+      },
+      {
+        "id": "code_14",
+        "category": "code",
+        "ok": true,
+        "pass": true,
+        "expected": "3100",
+        "got_tail": " `val = 3100`\n\n**Final Result:**\nThe loop ends after 5 iterations. The final value of `val` is 3100.\n\nFINAL_ANSWER: 3100"
+      },
+      {
+        "id": "code_15",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "7271",
+        "got_tail": " binary:\n        *   $3066 = 101111111010_2$\n        *   $7 = 000000000111_2$\n        *   XOR:\n            *   Bit 0: $0"
+      },
+      {
+        "id": "code_16",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "830",
+        "got_tail": "lus 7 = (8 \\times 104) + (5 \\oplus 7) = 832 + 2 = 834$.\n4.  Update `val`: `val = 834`\n\nThe loop ends.\n\nFINAL_ANSWER: 834"
+      },
+      {
+        "id": "code_17",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "3827",
+        "got_tail": " binary of 1275.\n        *   $1275 = 1024 + 251$.\n        *   $251 = 128 + 123 = 128 + 64 + 59 = 128 + 64 + 32 + 27 = 12"
+      },
+      {
+        "id": "code_18",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "914",
+        "got_tail": "  - Let's re-verify:\n  - 917 in binary: `1110010101`\n  - 7 in binary: `0000000111`\n  - XOR:\n    - `1110010101`\n    - `00"
+      },
+      {
+        "id": "code_19",
+        "category": "code",
+        "ok": true,
+        "pass": true,
+        "expected": "31231",
+        "got_tail": "R: `111101000011000 ^ 000000000000111 = 111101000011111` (which is `31231`)\n- **New `val` = 31231**\n\nFINAL_ANSWER: 31231"
+      },
+      {
+        "id": "logic_00",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "[92, 53, 41, 18, 7]",
+        "got_tail": " (92, 53, 41, 18, 7).\n    -   Is it strictly descending? Yes (92 > 53 > 41 > 18 > 7).\n\nFINAL_ANSWER: [92, 53, 41, 18, 7]"
+      },
+      {
+        "id": "logic_01",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "144",
+        "got_tail": "(9) = 13 + 21 = 34$\n10. $F(10) = 21 + 34 = 55$\n11. $F(11) = 34 + 55 = 89$\n12. $F(12) = 55 + 89 = 144$\n\nFINAL_ANSWER: 144"
+      },
+      {
+        "id": "logic_02",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "F5",
+        "got_tail": "   *   The request asks for uppercase hexadecimal without the `0x` prefix.\n    *   The result is `F5`.\n\nFINAL_ANSWER: F5"
+      },
+      {
+        "id": "logic_03",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "16",
+        "got_tail": "he tree has a height of 4, the leaves are at level 4. The maximum number of nodes at this level is 16.\n\nFINAL_ANSWER: 16"
+      },
+      {
+        "id": "logic_04",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "True",
+        "got_tail": "ine the results:**\n    *   The expression is now `True or False`.\n    *   `True or False` is `True`.\n\nFINAL_ANSWER: True"
+      },
+      {
+        "id": "logic_05",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "7",
+        "got_tail": ".\n\nCounting these numbers:\n1.  23\n2.  29\n3.  31\n4.  37\n5.  41\n6.  43\n7.  47\n\nThere are 7 prime numbers.\n\nFINAL_ANSWER: 7"
+      },
+      {
+        "id": "logic_06",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "28000",
+        "got_tail": "} = 28 \\text{ KiB/token} \\times 1000 \\text{ tokens} $$\n$$ \\text{Total Size} = 28,000 \\text{ KiB} $$\n\nFINAL_ANSWER: 28000"
+      },
+      {
+        "id": "logic_07",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "64",
+        "got_tail": "ow that $a = 1024$ and $b = 17$.\n$$1024 = 17 \\times 60 + 4$$\n$$q = 60, r = 4$$\n$$q + r = 60 + 4 = 64$$\n\nFINAL_ANSWER: 64"
+      },
+      {
+        "id": "logic_08",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "18",
+        "got_tail": "7 and 11 are not common.\n\n4.  Calculate the GCD:\n    $$\\text{GCD} = 2^1 \\times 3^2 = 2 \\times 9 = 18$$\n\nFINAL_ANSWER: 18"
+      },
+      {
+        "id": "logic_09",
+        "category": "logic",
+        "ok": true,
+        "pass": false,
+        "expected": "EVITALUCEPS",
+        "got_tail": "FINAL_ANSWER: EVITALECUPS"
+      },
+      {
+        "id": "logic_10",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "16",
+        "got_tail": " $16 > 6$, which is consistent.\n- $8 \\times 6 = 48$\n- $3 \\times 16 = 48$\n- The total work is the same.\n\nFINAL_ANSWER: 16"
+      },
+      {
+        "id": "logic_11",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "2",
+        "got_tail": "   $$5 \\times 7 = 35$$\n    $$35 = 3 \\times 11 + 2 \\implies 35 \\equiv 2 \\pmod{11}$$\n\nThe remainder is 2.\n\nFINAL_ANSWER: 2"
+      },
+      {
+        "id": "logic_12",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "36",
+        "got_tail": "} $$\n$$ E = \\frac{72}{2} $$\n$$ E = 36 $$\n\nTherefore, the complete undirected graph $K_9$ has 36 edges.\n\nFINAL_ANSWER: 36"
+      },
+      {
+        "id": "logic_13",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "225",
+        "got_tail": "frac{15}{2}(1 + 29) $$\n$$ S_{15} = \\frac{15}{2}(30) $$\n$$ S_{15} = 15 \\times 15 $$\n$$ S_{15} = 225 $$\n\nFINAL_ANSWER: 225"
+      },
+      {
+        "id": "logic_14",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "23",
+        "got_tail": "The implicit leading 1 is not counted in this number.\n\nTherefore, there are 23 explicit fraction bits.\n\nFINAL_ANSWER: 23"
+      }
+    ]
+  }
+}

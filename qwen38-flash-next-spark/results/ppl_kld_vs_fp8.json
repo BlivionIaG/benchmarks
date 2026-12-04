@@ -1,0 +1,100 @@
+{
+  "baseline": "hib-exact-fp8",
+  "arms": {
+    "hib-exact-fp8": {
+      "overall_ppl": 1.4581,
+      "overall_nll": 0.3771,
+      "domains": {
+        "prose": {
+          "n": 1023,
+          "mean_nll": 0.65887,
+          "ppl": 1.9326
+        },
+        "code": {
+          "n": 1023,
+          "mean_nll": 0.15912,
+          "ppl": 1.1725
+        },
+        "math": {
+          "n": 1023,
+          "mean_nll": 0.39138,
+          "ppl": 1.479
+        },
+        "docs": {
+          "n": 1023,
+          "mean_nll": 0.29904,
+          "ppl": 1.3486
+        }
+      }
+    },
+    "hib-fast-decode": {
+      "overall_ppl": 1.299,
+      "overall_nll": 0.26159,
+      "domains": {
+        "prose": {
+          "n": 1023,
+          "mean_nll": 0.32093,
+          "ppl": 1.3784
+        },
+        "code": {
+          "n": 1023,
+          "mean_nll": 0.14633,
+          "ppl": 1.1576
+        },
+        "math": {
+          "n": 1023,
+          "mean_nll": 0.29574,
+          "ppl": 1.3441
+        },
+        "docs": {
+          "n": 1023,
+          "mean_nll": 0.28335,
+          "ppl": 1.3276
+        }
+      }
+    }
+  },
+  "pairwise_vs_baseline": {
+    "hib-fast-decode": {
+      "positions": 4092,
+      "ppl_delta": -0.1591,
+      "ppl_pct_change": -10.909,
+      "mean_nll_delta": -0.11552,
+      "top1_agree_pct": 95.33,
+      "top5_agree_pct": 97.43,
+      "mean_kld_fwd_nats": 0.319594,
+      "p95_kld_fwd_nats": 1.202351,
+      "mean_kld_rev_nats": 0.142661,
+      "domains": {
+        "prose": {
+          "positions": 1023,
+          "top1_agree_pct": 90.62,
+          "top5_agree_pct": 93.16,
+          "mean_kld_fwd": 0.788612,
+          "mean_kld_rev": 0.346951
+        },
+        "code": {
+          "positions": 1023,
+          "top1_agree_pct": 98.44,
+          "top5_agree_pct": 99.71,
+          "mean_kld_fwd": 0.072659,
+          "mean_kld_rev": 0.033323
+        },
+        "math": {
+          "positions": 1023,
+          "top1_agree_pct": 94.13,
+          "top5_agree_pct": 97.36,
+          "mean_kld_fwd": 0.341271,
+          "mean_kld_rev": 0.160388
+        },
+        "docs": {
+          "positions": 1023,
+          "top1_agree_pct": 98.14,
+          "top5_agree_pct": 99.51,
+          "mean_kld_fwd": 0.075835,
+          "mean_kld_rev": 0.029979
+        }
+      }
+    }
+  }
+}

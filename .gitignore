@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Large regenerable dataset inputs
+qwen38-flash-next-spark/datasets/tokenizer.json
+
+# Jekyll build output (GitHub Pages builds server-side)
+_site/
+.jekyll-cache/
+.jekyll-metadata
+
+# OS
+.DS_Store

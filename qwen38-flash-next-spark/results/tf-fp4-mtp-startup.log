@@ -1,0 +1,59 @@
+[tensorfold] warning: libturbojpeg.so.0 is required for JPEG inputs (--vision); install libjpeg-turbo 3.1.4.1 and set TENSORFOLD_LIBTURBOJPEG to its file, or put it on the documented loader path
+[tensorfold] warning: libwebpdecoder.so.3 is required for WebP inputs (--vision); install libwebp 1.6.0 and set TENSORFOLD_LIBWEBP to its decoder file, or put it on the documented loader path
+info: flashnext: rank 1/1 loaded layer 1/48
+info: flashnext: rank 1/1 loaded layer 2/48
+info: flashnext: rank 1/1 loaded layer 3/48
+info: flashnext: rank 1/1 loaded layer 4/48
+info: flashnext: rank 1/1 loaded layer 5/48
+info: flashnext: rank 1/1 loaded layer 6/48
+info: flashnext: rank 1/1 loaded layer 7/48
+info: flashnext: rank 1/1 loaded layer 8/48
+info: flashnext: rank 1/1 loaded layer 9/48
+info: flashnext: rank 1/1 loaded layer 10/48
+info: flashnext: rank 1/1 loaded layer 11/48
+info: flashnext: rank 1/1 loaded layer 12/48
+info: flashnext: rank 1/1 loaded layer 13/48
+info: flashnext: rank 1/1 loaded layer 14/48
+info: flashnext: rank 1/1 loaded layer 15/48
+info: flashnext: rank 1/1 loaded layer 16/48
+info: flashnext: rank 1/1 loaded layer 17/48
+info: flashnext: rank 1/1 loaded layer 18/48
+info: flashnext: rank 1/1 loaded layer 19/48
+info: flashnext: rank 1/1 loaded layer 20/48
+info: flashnext: rank 1/1 loaded layer 21/48
+info: flashnext: rank 1/1 loaded layer 22/48
+info: flashnext: rank 1/1 loaded layer 23/48
+info: flashnext: rank 1/1 loaded layer 24/48
+info: flashnext: rank 1/1 loaded layer 25/48
+info: flashnext: rank 1/1 loaded layer 26/48
+info: flashnext: rank 1/1 loaded layer 27/48
+info: flashnext: rank 1/1 loaded layer 28/48
+info: flashnext: rank 1/1 loaded layer 29/48
+info: flashnext: rank 1/1 loaded layer 30/48
+info: flashnext: rank 1/1 loaded layer 31/48
+info: flashnext: rank 1/1 loaded layer 32/48
+info: flashnext: rank 1/1 loaded layer 33/48
+info: flashnext: rank 1/1 loaded layer 34/48
+info: flashnext: rank 1/1 loaded layer 35/48
+info: flashnext: rank 1/1 loaded layer 36/48
+info: flashnext: rank 1/1 loaded layer 37/48
+info: flashnext: rank 1/1 loaded layer 38/48
+info: flashnext: rank 1/1 loaded layer 39/48
+info: flashnext: rank 1/1 loaded layer 40/48
+info: flashnext: rank 1/1 loaded layer 41/48
+info: flashnext: rank 1/1 loaded layer 42/48
+info: flashnext: rank 1/1 loaded layer 43/48
+info: flashnext: rank 1/1 loaded layer 44/48
+info: flashnext: rank 1/1 loaded layer 45/48
+info: flashnext: rank 1/1 loaded layer 46/48
+info: flashnext: rank 1/1 loaded layer 47/48
+info: flashnext: rank 1/1 loaded layer 48/48
+info: flashnext: prompt passes of 8192 rows, 3072 while another stream decodes
+info: flashnext: window self-check: 1176 of 1176 rows byte-equal to their one-token steps (widths 1-48)
+info: flashnext: serving 48-row copy windows after the self-check
+info: KV page groups: one page 7.52 MiB, 256 rows of the full group; full: layers not named, 30.06 KiB a token, 256 rows a page, 0 B padding (0.0 %); state run, in the pool: 513.39 MiB on 69 pages, 5.19 MiB padding (1.0 %)
+[tensorfold] chat template: the checkpoint's
+[tensorfold] CUDA sm_121 device 0 (NVIDIA GB10, memory shared with the host): model 77.45 GiB; 8 streams at once, the engine's own at a 262144-token window (8.04 GiB, in the model's), 7 more taking 1919 pages of 256 rows (14.08 GiB) as they need them, 24 MiB fixed each, of 22.3 GiB left after a 12.2 GiB reserve; prompts in passes of up to 8192 rows, no prompt cache; own glue kernels
+[tensorfold] profile: stable; registered overrides: TF_FLASHNEXT_KV_PAGES=256 (experimental, env); TF_FLASHNEXT_KV_PAGES_ALL=1 (debug, env)
+[tensorfold] serving fp4-local at http://127.0.0.1:30010/v1 (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: MTP + copies, draft KV 536870912 bytes, bf16, per stream at maximum context; context: 262144; loaded in 75.8s)
+[tensorfold] 127.0.0.1 "GET /v1/models HTTP/1.1" 200 -

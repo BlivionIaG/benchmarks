@@ -1,0 +1,17 @@
+---
+---
+
+@import "jekyll-theme-primer";
+
+/* Benchmark tables are wide; scroll them instead of overflowing the page. */
+.markdown-body table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.markdown-body img {
+  max-width: 100%;
+  height: auto;
+}

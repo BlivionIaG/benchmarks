@@ -1,0 +1,167 @@
+{
+  "baseline": "hib-exact-bf16",
+  "arms": {
+    "hib-exact-bf16": {
+      "overall_ppl": 1.3908,
+      "overall_nll": 0.32989,
+      "domains": {
+        "prose": {
+          "n": 1023,
+          "mean_nll": 0.43969,
+          "ppl": 1.5522
+        },
+        "code": {
+          "n": 1023,
+          "mean_nll": 0.15545,
+          "ppl": 1.1682
+        },
+        "math": {
+          "n": 1023,
+          "mean_nll": 0.42344,
+          "ppl": 1.5272
+        },
+        "docs": {
+          "n": 1023,
+          "mean_nll": 0.30098,
+          "ppl": 1.3512
+        }
+      }
+    },
+    "hib-exact-fp8": {
+      "overall_ppl": 1.4581,
+      "overall_nll": 0.3771,
+      "domains": {
+        "prose": {
+          "n": 1023,
+          "mean_nll": 0.65887,
+          "ppl": 1.9326
+        },
+        "code": {
+          "n": 1023,
+          "mean_nll": 0.15912,
+          "ppl": 1.1725
+        },
+        "math": {
+          "n": 1023,
+          "mean_nll": 0.39138,
+          "ppl": 1.479
+        },
+        "docs": {
+          "n": 1023,
+          "mean_nll": 0.29904,
+          "ppl": 1.3486
+        }
+      }
+    },
+    "hib-fast-decode": {
+      "overall_ppl": 1.299,
+      "overall_nll": 0.26159,
+      "domains": {
+        "prose": {
+          "n": 1023,
+          "mean_nll": 0.32093,
+          "ppl": 1.3784
+        },
+        "code": {
+          "n": 1023,
+          "mean_nll": 0.14633,
+          "ppl": 1.1576
+        },
+        "math": {
+          "n": 1023,
+          "mean_nll": 0.29574,
+          "ppl": 1.3441
+        },
+        "docs": {
+          "n": 1023,
+          "mean_nll": 0.28335,
+          "ppl": 1.3276
+        }
+      }
+    }
+  },
+  "pairwise_vs_baseline": {
+    "hib-exact-fp8": {
+      "positions": 4092,
+      "ppl_delta": 0.0672,
+      "ppl_pct_change": 4.835,
+      "mean_nll_delta": 0.04722,
+      "top1_agree_pct": 95.5,
+      "top5_agree_pct": 97.7,
+      "mean_kld_fwd_nats": 0.168955,
+      "p95_kld_fwd_nats": 0.67202,
+      "mean_kld_rev_nats": 0.201015,
+      "domains": {
+        "prose": {
+          "positions": 1023,
+          "top1_agree_pct": 90.81,
+          "top5_agree_pct": 94.33,
+          "mean_kld_fwd": 0.353843,
+          "mean_kld_rev": 0.507792
+        },
+        "code": {
+          "positions": 1023,
+          "top1_agree_pct": 98.83,
+          "top5_agree_pct": 100.0,
+          "mean_kld_fwd": 0.02598,
+          "mean_kld_rev": 0.036432
+        },
+        "math": {
+          "positions": 1023,
+          "top1_agree_pct": 94.04,
+          "top5_agree_pct": 96.87,
+          "mean_kld_fwd": 0.263543,
+          "mean_kld_rev": 0.209692
+        },
+        "docs": {
+          "positions": 1023,
+          "top1_agree_pct": 98.34,
+          "top5_agree_pct": 99.61,
+          "mean_kld_fwd": 0.032455,
+          "mean_kld_rev": 0.050146
+        }
+      }
+    },
+    "hib-fast-decode": {
+      "positions": 4092,
+      "ppl_delta": -0.0918,
+      "ppl_pct_change": -6.602,
+      "mean_nll_delta": -0.0683,
+      "top1_agree_pct": 96.41,
+      "top5_agree_pct": 98.36,
+      "mean_kld_fwd_nats": 0.217879,
+      "p95_kld_fwd_nats": 0.557407,
+      "mean_kld_rev_nats": 0.102531,
+      "domains": {
+        "prose": {
+          "positions": 1023,
+          "top1_agree_pct": 94.92,
+          "top5_agree_pct": 97.07,
+          "mean_kld_fwd": 0.345181,
+          "mean_kld_rev": 0.177445
+        },
+        "code": {
+          "positions": 1023,
+          "top1_agree_pct": 98.63,
+          "top5_agree_pct": 99.41,
+          "mean_kld_fwd": 0.050142,
+          "mean_kld_rev": 0.026304
+        },
+        "math": {
+          "positions": 1023,
+          "top1_agree_pct": 93.74,
+          "top5_agree_pct": 97.56,
+          "mean_kld_fwd": 0.436484,
+          "mean_kld_rev": 0.182
+        },
+        "docs": {
+          "positions": 1023,
+          "top1_agree_pct": 98.34,
+          "top5_agree_pct": 99.41,
+          "mean_kld_fwd": 0.039708,
+          "mean_kld_rev": 0.024376
+        }
+      }
+    }
+  }
+}

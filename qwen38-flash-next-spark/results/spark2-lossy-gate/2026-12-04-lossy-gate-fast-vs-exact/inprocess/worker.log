@@ -1,0 +1,85 @@
+  loaded 8/48 layers (8s, 9.8 GiB)
+  loaded 16/48 layers (13s, 18.0 GiB)
+  loaded 24/48 layers (18s, 26.3 GiB)
+  loaded 32/48 layers (24s, 34.6 GiB)
+  loaded 40/48 layers (29s, 42.8 GiB)
+  loaded 48/48 layers (34s, 51.1 GiB)
+  experts: 3-bit from /srv/bench/hibana-results/w3-checkpoints/flashnext-5c4c62a62853 (46.1 GiB)
+  w3: 231 calibrated trunk matrices from /srv/bench/hibana-results/w3-checkpoints/flashnext-5c4c62a62853
+  weights loaded in 36s, 53.0 GiB allocated (fp8 trunk, 5.38 GB per decode token)
+  counted after the pools: workspaces 0.50, graphs 0.50, first use 2.25, activations 1.00 GiB; floor 6 GiB
+  pools: 1871102 KV pages (22.75 GiB), 128 state slots (13.76 GiB, fp32 recurrent state)
+  proposer: mtp, persistent 6.17 GiB, verify buffers 0.10 GiB, k=8
+  captured decode graph for batch 1
+  captured selecting decode graph for batch 1
+  captured decode graph for batch 2
+  captured selecting decode graph for batch 2
+  captured decode graph for batch 4
+  captured selecting decode graph for batch 4
+  captured dense and selecting verify graph for batch 1
+  captured dense and selecting verify graph for batch 2
+  captured dense and selecting verify graph for batch 4
+  captured dense and selecting verify graph for batch 1
+  captured dense and selecting verify graph for batch 2
+  captured dense and selecting verify graph for batch 4
+  captured dense and selecting verify graph for batch 1
+  captured dense and selecting verify graph for batch 2
+  captured dense and selecting verify graph for batch 4
+  captured dense and selecting verify graph for batch 1
+  captured dense and selecting verify graph for batch 2
+  captured dense and selecting verify graph for batch 4
+  captured dense and selecting verify graph for batch 1
+  captured dense and selecting verify graph for batch 2
+  captured dense and selecting verify graph for batch 4
+  captured dense and selecting verify graph for batch 1
+  captured dense and selecting verify graph for batch 2
+  captured dense and selecting verify graph for batch 4
+  captured dense and selecting verify graph for batch 1
+  captured dense and selecting verify graph for batch 2
+  captured dense and selecting verify graph for batch 4
+  captured dense and selecting verify graph for batch 1
+  captured dense and selecting verify graph for batch 2
+  captured dense and selecting verify graph for batch 4
+  captured draft graph for batch 1
+  captured draft graph for batch 2
+  captured draft graph for batch 4
+  captured device accept graphs: 3 (+3 sampled)
+  captured device accept graphs: 3 (+3 sampled)
+  captured device accept graphs: 3 (+3 sampled)
+  captured device accept graphs: 3 (+3 sampled)
+  captured device accept graphs: 3 (+3 sampled)
+  captured device accept graphs: 3 (+3 sampled)
+  captured device accept graphs: 3 (+3 sampled)
+  captured device accept graphs: 3 (+3 sampled)
+  warmup done
+{"id": "code-lru", "domain": "code", "prompt_tokens": 45, "output_tokens": 512, "rounds": 71, "relaxed": 19, "prefill_s": 0.083, "decode_s": 2.871, "tok_per_round": 7.197, "round_ms": 40.438, "decode_tps": 177.98}
+{"id": "code-btree", "domain": "code", "prompt_tokens": 38, "output_tokens": 512, "rounds": 70, "relaxed": 20, "prefill_s": 0.084, "decode_s": 2.786, "tok_per_round": 7.3, "round_ms": 39.802, "decode_tps": 183.408}
+{"id": "code-http", "domain": "code", "prompt_tokens": 40, "output_tokens": 512, "rounds": 79, "relaxed": 29, "prefill_s": 0.081, "decode_s": 3.135, "tok_per_round": 6.468, "round_ms": 39.68, "decode_tps": 163.012}
+{"id": "code-sql", "domain": "code", "prompt_tokens": 44, "output_tokens": 512, "rounds": 103, "relaxed": 23, "prefill_s": 0.09, "decode_s": 3.742, "tok_per_round": 4.961, "round_ms": 36.334, "decode_tps": 136.542}
+{"id": "code-refactor", "domain": "code", "prompt_tokens": 103, "output_tokens": 512, "rounds": 94, "relaxed": 38, "prefill_s": 0.151, "decode_s": 3.625, "tok_per_round": 5.436, "round_ms": 38.565, "decode_tps": 140.96}
+{"id": "code-go", "domain": "code", "prompt_tokens": 49, "output_tokens": 512, "rounds": 93, "relaxed": 23, "prefill_s": 0.09, "decode_s": 3.58, "tok_per_round": 5.495, "round_ms": 38.492, "decode_tps": 142.747}
+{"id": "math-trains", "domain": "math", "prompt_tokens": 89, "output_tokens": 512, "rounds": 68, "relaxed": 24, "prefill_s": 0.141, "decode_s": 2.767, "tok_per_round": 7.515, "round_ms": 40.693, "decode_tps": 184.67}
+{"id": "math-prob", "domain": "math", "prompt_tokens": 64, "output_tokens": 512, "rounds": 76, "relaxed": 15, "prefill_s": 0.105, "decode_s": 3.064, "tok_per_round": 6.724, "round_ms": 40.317, "decode_tps": 166.77}
+{"id": "math-proof", "domain": "math", "prompt_tokens": 54, "output_tokens": 512, "rounds": 86, "relaxed": 30, "prefill_s": 0.096, "decode_s": 3.387, "tok_per_round": 5.942, "round_ms": 39.387, "decode_tps": 150.86}
+{"id": "math-finance", "domain": "math", "prompt_tokens": 69, "output_tokens": 512, "rounds": 92, "relaxed": 27, "prefill_s": 0.122, "decode_s": 3.516, "tok_per_round": 5.554, "round_ms": 38.219, "decode_tps": 145.331}
+{"id": "prose-history", "domain": "prose", "prompt_tokens": 52, "output_tokens": 512, "rounds": 187, "relaxed": 42, "prefill_s": 0.099, "decode_s": 5.98, "tok_per_round": 2.733, "round_ms": 31.979, "decode_tps": 85.451}
+{"id": "prose-story", "domain": "prose", "prompt_tokens": 45, "output_tokens": 512, "rounds": 175, "relaxed": 70, "prefill_s": 0.092, "decode_s": 5.654, "tok_per_round": 2.92, "round_ms": 32.31, "decode_tps": 90.373}
+{"id": "prose-explain", "domain": "prose", "prompt_tokens": 43, "output_tokens": 512, "rounds": 150, "relaxed": 53, "prefill_s": 0.1, "decode_s": 5.06, "tok_per_round": 3.407, "round_ms": 33.736, "decode_tps": 100.981}
+{"id": "prose-email", "domain": "prose", "prompt_tokens": 46, "output_tokens": 512, "rounds": 154, "relaxed": 54, "prefill_s": 0.091, "decode_s": 5.204, "tok_per_round": 3.318, "round_ms": 33.795, "decode_tps": 98.186}
+{"id": "de-essay", "domain": "multilingual", "prompt_tokens": 47, "output_tokens": 512, "rounds": 188, "relaxed": 43, "prefill_s": 0.091, "decode_s": 5.981, "tok_per_round": 2.718, "round_ms": 31.815, "decode_tps": 85.433}
+{"id": "fr-explain", "domain": "multilingual", "prompt_tokens": 43, "output_tokens": 512, "rounds": 130, "relaxed": 25, "prefill_s": 0.083, "decode_s": 4.548, "tok_per_round": 3.931, "round_ms": 34.983, "decode_tps": 112.362}
+{"id": "zh-guide", "domain": "multilingual", "prompt_tokens": 34, "output_tokens": 512, "rounds": 143, "relaxed": 53, "prefill_s": 0.083, "decode_s": 4.842, "tok_per_round": 3.573, "round_ms": 33.858, "decode_tps": 105.542}
+{"id": "es-story", "domain": "multilingual", "prompt_tokens": 41, "output_tokens": 512, "rounds": 208, "relaxed": 65, "prefill_s": 0.09, "decode_s": 6.476, "tok_per_round": 2.457, "round_ms": 31.135, "decode_tps": 78.905}
+{"id": "json-extract", "domain": "structured", "prompt_tokens": 50, "output_tokens": 512, "rounds": 66, "relaxed": 11, "prefill_s": 0.094, "decode_s": 2.663, "tok_per_round": 7.742, "round_ms": 40.351, "decode_tps": 191.877}
+{"id": "yaml-config", "domain": "structured", "prompt_tokens": 47, "output_tokens": 512, "rounds": 101, "relaxed": 28, "prefill_s": 0.085, "decode_s": 3.818, "tok_per_round": 5.059, "round_ms": 37.803, "decode_tps": 133.837}
+{"id": "chat-short", "domain": "chat", "prompt_tokens": 32, "output_tokens": 255, "rounds": 66, "relaxed": 16, "prefill_s": 0.083, "decode_s": 2.312, "tok_per_round": 3.848, "round_ms": 35.025, "decode_tps": 109.879}
+{"id": "chat-advice", "domain": "chat", "prompt_tokens": 44, "output_tokens": 512, "rounds": 149, "relaxed": 57, "prefill_s": 0.092, "decode_s": 5.039, "tok_per_round": 3.43, "round_ms": 33.821, "decode_tps": 101.403}
+{"id": "ja-explain", "domain": "multilingual", "prompt_tokens": 39, "output_tokens": 512, "rounds": 199, "relaxed": 66, "prefill_s": 0.08, "decode_s": 6.25, "tok_per_round": 2.568, "round_ms": 31.407, "decode_tps": 81.76}
+{"id": "ru-explain", "domain": "multilingual", "prompt_tokens": 40, "output_tokens": 512, "rounds": 138, "relaxed": 32, "prefill_s": 0.079, "decode_s": 4.777, "tok_per_round": 3.703, "round_ms": 34.612, "decode_tps": 106.983}
+{"id": "ar-essay", "domain": "multilingual", "prompt_tokens": 37, "output_tokens": 512, "rounds": 195, "relaxed": 44, "prefill_s": 0.076, "decode_s": 6.163, "tok_per_round": 2.621, "round_ms": 31.608, "decode_tps": 82.907}
+{"id": "hi-explain", "domain": "multilingual", "prompt_tokens": 54, "output_tokens": 512, "rounds": 161, "relaxed": 43, "prefill_s": 0.091, "decode_s": 5.299, "tok_per_round": 3.174, "round_ms": 32.911, "decode_tps": 96.44}
+{"id": "chat-seasons", "domain": "chat", "prompt_tokens": 23, "output_tokens": 55, "rounds": 13, "relaxed": 6, "prefill_s": 0.075, "decode_s": 0.459, "tok_per_round": 4.154, "round_ms": 35.294, "decode_tps": 117.694}
+{"id": "chat-define", "domain": "chat", "prompt_tokens": 22, "output_tokens": 80, "rounds": 20, "relaxed": 12, "prefill_s": 0.071, "decode_s": 0.684, "tok_per_round": 3.95, "round_ms": 34.198, "decode_tps": 115.505}
+{"layer2_pass": 0, "seconds": 116.3}
+{"layer1": "candidate", "chunk": 64, "n": 13222, "argmax": 0.92081, "confident_argmax": 0.99528, "kl": 0.06729, "nll": 0.26096, "seconds": 24.0}
+lossy_gate arm done

@@ -1,0 +1,10 @@
+title: Inference Benchmarks
+description: Reproducible single-node LLM inference benchmarks — throughput, prefill, quality, long context, vision, agentic.
+theme: jekyll-theme-primer
+markdown: kramdown
+kramdown:
+  input: GFM
+exclude:
+  - .venv
+  - Gemfile
+  - Gemfile.lock

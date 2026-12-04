@@ -1,0 +1,1440 @@
+{
+  "arm": "hib-exact-mtp",
+  "url": "http://127.0.0.1:30004",
+  "server_info": {
+    "/health": {
+      "status": "ok",
+      "uptime_seconds": 330.19289779663086
+    },
+    "/get_server_info": {
+      "engine": "hibana",
+      "target": "flashnext",
+      "model_path": "RadixArk/Qwen3.8-Flash-Next-NVFP4",
+      "revision": "7b719225242aacd3dbd3f9407468c2ee9a9d2594",
+      "w3_target_identity": null,
+      "w3_warning": null,
+      "context_length": 262144,
+      "tp_size": 1,
+      "max_running_requests": 8,
+      "max_queued_requests": 16,
+      "chunked_prefill_size": 4096,
+      "prefill_budget": 4096,
+      "solo_prefill_chunk": 8192,
+      "kv_pages": 499052,
+      "state_slots": 79,
+      "ledger_gib": {
+        "weights": 69.75,
+        "kv_pool": 8.57,
+        "state_pool": 8.51,
+        "workspaces": 0.52,
+        "proposer_and_verify": 4.05,
+        "cuda_graphs": 0.78
+      },
+      "memory_gib": {
+        "allocated": 92.18,
+        "reserved": 92.49,
+        "max_allocated": 92.25,
+        "max_reserved": 92.49,
+        "rss": 3.57
+      },
+      "after_plan_gib": {
+        "workspaces": 0.5,
+        "graphs": 0.5,
+        "first_use": 2.25,
+        "activations": 1.0
+      },
+      "speculative": {
+        "algorithm": "mtp",
+        "num_draft_tokens": 4,
+        "depths_by_batch": null,
+        "adaptive_step_cost": null,
+        "draft_precision": "bf16",
+        "draft": null,
+        "accept_default": {
+          "accept_top_k": 1,
+          "accept_margin": 0.0,
+          "accept_soft": 0.0,
+          "accept_soft_gate": null
+        }
+      },
+      "attention_backend": "flashinfer",
+      "gdn_backend": "cute",
+      "kv_cache_dtype": "float8_e4m3fn",
+      "mamba_ssm_dtype": "float32",
+      "traces": null,
+      "vision": true,
+      "config": {
+        "profile": "exact",
+        "target": "flashnext",
+        "model_alias": "",
+        "hf_cache": "/srv/bench/hf-cache",
+        "flashnext_cache": "/srv/bench/hf-cache",
+        "results": "/srv/bench/hibana-results",
+        "max_context": 262144,
+        "max_batch": 8,
+        "max_queued": 0,
+        "reasoning_effort": "",
+        "cuda_arch": "12.1a",
+        "tp_allreduce": "rdma",
+        "w3_decode": false,
+        "w3_checkpoint": null,
+        "w3_warning": null,
+        "stable_numerics": false,
+        "gdn_prefill": "auto",
+        "ssm_state": "fp32",
+        "ssm_window": 16,
+        "ssm_compensators": null,
+        "flashnext_trunk": "fp8",
+        "trunk_keep_bf16": null,
+        "inkling_trunk": "bf16",
+        "flashnext_experts": "w3",
+        "bolt_experts": "b12x",
+        "vision": true,
+        "vision_max_pixels": 16777216,
+        "spec": "4",
+        "proposer": "mtp",
+        "spec_depths": null,
+        "spec_step_cost": 0.0,
+        "spec_policy": "fixed",
+        "draft_dir": null,
+        "draft_pages": null,
+        "draft_budget": 0,
+        "draft_recent": 512,
+        "draft_queries": 8,
+        "draft_pick_layer": -1,
+        "draft_pool_gib": 0.0,
+        "draft_ssd_gib": 32.0,
+        "draft_pick_early": true,
+        "draft_pages_wait": false,
+        "host_floor_gib": 6.0,
+        "draft_vocab": 0,
+        "draft_head": "w2",
+        "draft_head_rescore": 16,
+        "device_accept": false,
+        "mtp_sample": false,
+        "accept_default": "1:0.0",
+        "accept_soft": 0.0,
+        "accept_soft_gate": "1:0.0",
+        "qsa_sparse_graphs": true,
+        "qsa_prefill_backend": "original",
+        "ple_resident": "auto",
+        "ssd": true,
+        "ssd_gib": 200.0,
+        "ssd_dir": "/srv/bench/ssd-hib-exact-mtp",
+        "ssd_block_tokens": 256,
+        "ssd_trace": false,
+        "ssd_writers": 4,
+        "ssd_staging_mib": 512,
+        "ssd_chunk_mib": 256,
+        "verify_attention": "auto",
+        "kv_format": "fp8",
+        "kv_pool_tokens": null,
+        "traces": null,
+        "traces_max_mib": 32768,
+        "trace_confidence": false,
+        "debug_sync": false,
+        "exit_on_failure": false,
+        "bench_verify_state": "snapshots",
+        "moe_keep": 0,
+        "moe_budget": 0,
+        "moe_budget_per_request": 0
+      },
+      "scheduler": {
+        "admitted": 157,
+        "finished": 157,
+        "cancelled": 0,
+        "retractions": 0,
+        "rejected": 0,
+        "prefill_chunks": 46,
+        "prefill_tokens": 7227,
+        "decode_steps": 3320,
+        "decode_tokens": 39141,
+        "steps": 3320,
+        "avg_step_ms": 98.40782231466105,
+        "queued": 0,
+        "prefilling": 0,
+        "running": 0,
+        "floor_holds": 0,
+        "cache": {
+          "hits": 0,
+          "misses": 169,
+          "evictions": 98,
+          "snapshot_evictions": 0,
+          "cached_tokens": 19811,
+          "flush_pending": false,
+          "locks": {
+            "total": 0
+          },
+          "snapshots": {
+            "spare": 78,
+            "not_spare": 0
+          },
+          "evicted": {
+            "flush": {
+              "not_spare": 7,
+              "spare": 12
+            },
+            "slots": {
+              "spare": 79
+            }
+          },
+          "pruned": 49,
+          "full_reprefills": 0,
+          "branching_resumes": 0,
+          "evictable": {
+            "kv_tokens": 19811,
+            "kv_tokens_protected": 0,
+            "snapshots": 78,
+            "snapshots_protected": 0
+          },
+          "ssd": {
+            "nodes": 0,
+            "demotions": 0,
+            "promotions": 0,
+            "evictions": 0,
+            "prefixes": 0,
+            "used_gib": 0.0,
+            "budget_gib": 200.0,
+            "block_tokens": 256,
+            "queued_blocks": 0,
+            "staged_mib": 0.0,
+            "backed_blocks": 0,
+            "tails": 0,
+            "tails_written_through": 0,
+            "tails_through_dropped": 0,
+            "queued_tails": 0,
+            "forced_gathers": 0,
+            "evict_dropped": 0,
+            "restores": 0,
+            "restore_fails": 0,
+            "restored_tokens": 0,
+            "restored_kv_tokens": 0,
+            "waited_for_writes": 0,
+            "deleted": 0,
+            "evict_ms_total": 0.7,
+            "evict_ms_max": 0.0,
+            "settle_ms_total": 0.0,
+            "settle_ms_max": 0.0,
+            "room_waits": 0,
+            "room_wait_writes": 0,
+            "room_wait_ms_total": 0.0,
+            "room_wait_ms_max": 0.0,
+            "step_ms_total": 745.2,
+            "step_ms_max": 662.7,
+            "restore_ms_avg": 0.0,
+            "async_restores": 0,
+            "restore_wait_steps": 0,
+            "restore_blocked_ms_total": 0.0,
+            "restore_gib": 0.0,
+            "restore_read_gbps": 0.0,
+            "restore_scatter_ms_avg": 0.0,
+            "restore_e2e_gbps": 0.0,
+            "store": {
+              "dir": "/srv/bench/ssd-hib-exact-mtp/v2/e0",
+              "writes": 0,
+              "reads": 0,
+              "deletes": 0,
+              "write_gib": 0.0,
+              "read_gib": 0.0,
+              "write_errors": 0,
+              "read_errors": 0,
+              "last_error": null,
+              "pending": 0,
+              "writers": 4,
+              "direct_writes": true,
+              "write_ms_avg": 0.0,
+              "read_ms_avg": 0.0
+            }
+          },
+          "draft_resumes": {
+            "hits": 0,
+            "fallbacks": 0
+          }
+        },
+        "ttft_p50": 0.23086173878982663,
+        "ttft_p95": 0.28533344017341733,
+        "ttft_window_count": 157,
+        "ttft_window_capacity": 2048
+      },
+      "spec_stats": {
+        "rounds": 3320,
+        "proposed": 50892,
+        "accepted": 26641,
+        "emitted": 39141,
+        "accept_rate": 0.5234810972254972,
+        "tokens_per_round": 11.7894578313253,
+        "state_strategy": "reconstruct",
+        "verify_buffer_bytes": 119992320,
+        "verify_depth": 4,
+        "verify_depths": [
+          4
+        ],
+        "round_ms": 95.38228172733146,
+        "relaxed_accepts": 0
+      },
+      "messages_api": {
+        "server_tools_ignored": 0
+      },
+      "constrained": {
+        "json_schema": 0,
+        "json_object": 0,
+        "tool_call": 0
+      },
+      "refusal_guard": {
+        "refusal_reminders": 0,
+        "refusal_stops": 0
+      }
+    },
+    "/v1/models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "RadixArk/Qwen3.8-Flash-Next-NVFP4",
+          "object": "model",
+          "owned_by": "hibana",
+          "root": "RadixArk/Qwen3.8-Flash-Next-NVFP4",
+          "max_model_len": 262144
+        }
+      ]
+    }
+  },
+  "ram_initial": {
+    "total_mib": 122502,
+    "used_mib": 105391,
+    "avail_mib": 17111
+  },
+  "cold_prefill": {
+    "2048": {
+      "target_tokens": 2048,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 2058,
+          "cached_tokens": 0,
+          "ttft_ms": 1291.6,
+          "prefill_tps": 1593.4,
+          "decode_tps": 57.37,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 106467,
+            "avail_mib": 16035
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 2059,
+          "cached_tokens": 0,
+          "ttft_ms": 714.67,
+          "prefill_tps": 2881.0,
+          "decode_tps": 58.0,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 106466,
+            "avail_mib": 16036
+          }
+        }
+      ],
+      "prompt_tokens_med": 2058,
+      "ttft_ms_med": 1003.13,
+      "prefill_tps_med": 2237.2,
+      "decode_tps_med": 57.69
+    },
+    "8192": {
+      "target_tokens": 8192,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 8203,
+          "cached_tokens": 0,
+          "ttft_ms": 2553.19,
+          "prefill_tps": 3212.8,
+          "decode_tps": 42.17,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 108105,
+            "avail_mib": 14396
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 8203,
+          "cached_tokens": 0,
+          "ttft_ms": 2275.94,
+          "prefill_tps": 3604.2,
+          "decode_tps": 52.93,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 108187,
+            "avail_mib": 14314
+          }
+        }
+      ],
+      "prompt_tokens_med": 8203,
+      "ttft_ms_med": 2414.57,
+      "prefill_tps_med": 3408.5,
+      "decode_tps_med": 47.55
+    },
+    "32768": {
+      "target_tokens": 32768,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 32780,
+          "cached_tokens": 0,
+          "ttft_ms": 9188.36,
+          "prefill_tps": 3567.6,
+          "decode_tps": 48.32,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 108748,
+            "avail_mib": 13753
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 32780,
+          "cached_tokens": 0,
+          "ttft_ms": 9057.21,
+          "prefill_tps": 3619.2,
+          "decode_tps": 48.15,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 108330,
+            "avail_mib": 14171
+          }
+        }
+      ],
+      "prompt_tokens_med": 32780,
+      "ttft_ms_med": 9122.78,
+      "prefill_tps_med": 3593.4,
+      "decode_tps_med": 48.23
+    },
+    "65536": {
+      "target_tokens": 65536,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 65548,
+          "cached_tokens": 0,
+          "ttft_ms": 18962.5,
+          "prefill_tps": 3456.7,
+          "decode_tps": 41.64,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 108332,
+            "avail_mib": 14170
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 65548,
+          "cached_tokens": 0,
+          "ttft_ms": 18730.22,
+          "prefill_tps": 3499.6,
+          "decode_tps": 52.28,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 108353,
+            "avail_mib": 14148
+          }
+        }
+      ],
+      "prompt_tokens_med": 65548,
+      "ttft_ms_med": 18846.36,
+      "prefill_tps_med": 3478.1,
+      "decode_tps_med": 46.96
+    },
+    "131072": {
+      "target_tokens": 131072,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 131085,
+          "cached_tokens": 0,
+          "ttft_ms": 39063.84,
+          "prefill_tps": 3355.7,
+          "decode_tps": 49.44,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 108435,
+            "avail_mib": 14066
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 131085,
+          "cached_tokens": 0,
+          "ttft_ms": 38712.52,
+          "prefill_tps": 3386.1,
+          "decode_tps": 43.92,
+          "ram": {
+            "total_mib": 122502,
+            "used_mib": 108412,
+            "avail_mib": 14090
+          }
+        }
+      ],
+      "prompt_tokens_med": 131085,
+      "ttft_ms_med": 38888.18,
+      "prefill_tps_med": 3370.9,
+      "decode_tps_med": 46.68
+    }
+  },
+  "agentic": {
+    "c1": {
+      "concurrency": 1,
+      "total_wall_s": 21.0,
+      "turns": [
+        {
+          "turn": 1,
+          "ok": true,
+          "wall_s": 3.981,
+          "avg_prompt_tokens": 7836.0,
+          "avg_cached_tokens": 0.0,
+          "cache_hit_pct": 0.0,
+          "ttft_ms_med": 2134.5,
+          "agg_decode_tps": 68.77,
+          "itl_p95_ms": 67.12,
+          "total_completion_tokens": 128
+        },
+        {
+          "turn": 2,
+          "ok": true,
+          "wall_s": 3.513,
+          "avg_prompt_tokens": 11415.0,
+          "avg_cached_tokens": 7963.0,
+          "cache_hit_pct": 69.8,
+          "ttft_ms_med": 1112.3,
+          "agg_decode_tps": 35.4,
+          "itl_p95_ms": 65.48,
+          "total_completion_tokens": 86
+        },
+        {
+          "turn": 3,
+          "ok": true,
+          "wall_s": 3.501,
+          "avg_prompt_tokens": 14952.0,
+          "avg_cached_tokens": 11500.0,
+          "cache_hit_pct": 76.9,
+          "ttft_ms_med": 1134.9,
+          "agg_decode_tps": 39.3,
+          "itl_p95_ms": 66.34,
+          "total_completion_tokens": 94
+        },
+        {
+          "turn": 4,
+          "ok": true,
+          "wall_s": 3.435,
+          "avg_prompt_tokens": 18497.0,
+          "avg_cached_tokens": 15045.0,
+          "cache_hit_pct": 81.3,
+          "ttft_ms_med": 1118.7,
+          "agg_decode_tps": 41.45,
+          "itl_p95_ms": 65.94,
+          "total_completion_tokens": 97
+        },
+        {
+          "turn": 5,
+          "ok": true,
+          "wall_s": 3.07,
+          "avg_prompt_tokens": 22045.0,
+          "avg_cached_tokens": 18593.0,
+          "cache_hit_pct": 84.3,
+          "ttft_ms_med": 1131.4,
+          "agg_decode_tps": 43.33,
+          "itl_p95_ms": 69.09,
+          "total_completion_tokens": 85
+        },
+        {
+          "turn": 6,
+          "ok": true,
+          "wall_s": 3.475,
+          "avg_prompt_tokens": 25581.0,
+          "avg_cached_tokens": 22129.0,
+          "cache_hit_pct": 86.5,
+          "ttft_ms_med": 1143.1,
+          "agg_decode_tps": 38.18,
+          "itl_p95_ms": 88.83,
+          "total_completion_tokens": 90
+        }
+      ],
+      "turn1_cold_ttft_ms": 2134.5,
+      "turns2_6_ttft_ms_med": 1131.4,
+      "turns2_6_cache_hit_pct": 79.8,
+      "final_ctx_per_stream": 25671.0,
+      "peak_used_mib": 108423
+    },
+    "c4": {
+      "concurrency": 4,
+      "total_wall_s": 54.19,
+      "turns": [
+        {
+          "turn": 1,
+          "ok": true,
+          "wall_s": 13.642,
+          "avg_prompt_tokens": 7836.0,
+          "avg_cached_tokens": 0.0,
+          "cache_hit_pct": 0.0,
+          "ttft_ms_med": 5964.0,
+          "agg_decode_tps": 44.43,
+          "itl_p95_ms": 118.26,
+          "total_completion_tokens": 512
+        },
+        {
+          "turn": 2,
+          "ok": true,
+          "wall_s": 7.868,
+          "avg_prompt_tokens": 11415.2,
+          "avg_cached_tokens": 7963.0,
+          "cache_hit_pct": 69.8,
+          "ttft_ms_med": 3112.5,
+          "agg_decode_tps": 44.29,
+          "itl_p95_ms": 108.28,
+          "total_completion_tokens": 299
+        },
+        {
+          "turn": 3,
+          "ok": true,
+          "wall_s": 7.652,
+          "avg_prompt_tokens": 14940.8,
+          "avg_cached_tokens": 11489.0,
+          "cache_hit_pct": 76.9,
+          "ttft_ms_med": 3261.2,
+          "agg_decode_tps": 49.0,
+          "itl_p95_ms": 113.23,
+          "total_completion_tokens": 312
+        },
+        {
+          "turn": 4,
+          "ok": true,
+          "wall_s": 7.912,
+          "avg_prompt_tokens": 18469.8,
+          "avg_cached_tokens": 15017.8,
+          "cache_hit_pct": 81.3,
+          "ttft_ms_med": 3122.4,
+          "agg_decode_tps": 48.33,
+          "itl_p95_ms": 115.25,
+          "total_completion_tokens": 328
+        },
+        {
+          "turn": 5,
+          "ok": true,
+          "wall_s": 9.104,
+          "avg_prompt_tokens": 22002.8,
+          "avg_cached_tokens": 18550.8,
+          "cache_hit_pct": 84.3,
+          "ttft_ms_med": 3334.1,
+          "agg_decode_tps": 40.56,
+          "itl_p95_ms": 170.93,
+          "total_completion_tokens": 316
+        },
+        {
+          "turn": 6,
+          "ok": true,
+          "wall_s": 7.985,
+          "avg_prompt_tokens": 25532.8,
+          "avg_cached_tokens": 22080.8,
+          "cache_hit_pct": 86.5,
+          "ttft_ms_med": 3367.5,
+          "agg_decode_tps": 43.71,
+          "itl_p95_ms": 115.53,
+          "total_completion_tokens": 289
+        }
+      ],
+      "turn1_cold_ttft_ms": 5964.0,
+      "turns2_6_ttft_ms_med": 3261.2,
+      "turns2_6_cache_hit_pct": 79.8,
+      "final_ctx_per_stream": 25605.05,
+      "peak_used_mib": 109061
+    },
+    "c8": {
+      "concurrency": 8,
+      "total_wall_s": 92.81,
+      "turns": [
+        {
+          "turn": 1,
+          "ok": true,
+          "wall_s": 24.604,
+          "avg_prompt_tokens": 7835.8,
+          "avg_cached_tokens": 0.0,
+          "cache_hit_pct": 0.0,
+          "ttft_ms_med": 15315.3,
+          "agg_decode_tps": 45.42,
+          "itl_p95_ms": 2464.38,
+          "total_completion_tokens": 1024
+        },
+        {
+          "turn": 2,
+          "ok": true,
+          "wall_s": 13.589,
+          "avg_prompt_tokens": 11415.2,
+          "avg_cached_tokens": 7962.8,
+          "cache_hit_pct": 69.8,
+          "ttft_ms_med": 5777.5,
+          "agg_decode_tps": 50.61,
+          "itl_p95_ms": 155.42,
+          "total_completion_tokens": 632
+        },
+        {
+          "turn": 3,
+          "ok": true,
+          "wall_s": 13.551,
+          "avg_prompt_tokens": 14945.0,
+          "avg_cached_tokens": 11493.2,
+          "cache_hit_pct": 76.9,
+          "ttft_ms_med": 5868.9,
+          "agg_decode_tps": 52.3,
+          "itl_p95_ms": 1279.25,
+          "total_completion_tokens": 645
+        },
+        {
+          "turn": 4,
+          "ok": true,
+          "wall_s": 13.287,
+          "avg_prompt_tokens": 18476.6,
+          "avg_cached_tokens": 15024.6,
+          "cache_hit_pct": 81.3,
+          "ttft_ms_med": 5991.0,
+          "agg_decode_tps": 48.16,
+          "itl_p95_ms": 1345.62,
+          "total_completion_tokens": 576
+        },
+        {
+          "turn": 5,
+          "ok": true,
+          "wall_s": 13.658,
+          "avg_prompt_tokens": 21999.5,
+          "avg_cached_tokens": 18547.6,
+          "cache_hit_pct": 84.3,
+          "ttft_ms_med": 6105.8,
+          "agg_decode_tps": 52.11,
+          "itl_p95_ms": 1215.15,
+          "total_completion_tokens": 637
+        },
+        {
+          "turn": 6,
+          "ok": true,
+          "wall_s": 14.098,
+          "avg_prompt_tokens": 25529.9,
+          "avg_cached_tokens": 21996.9,
+          "cache_hit_pct": 86.2,
+          "ttft_ms_med": 6044.2,
+          "agg_decode_tps": 48.45,
+          "itl_p95_ms": 1391.16,
+          "total_completion_tokens": 619
+        }
+      ],
+      "turn1_cold_ttft_ms": 15315.3,
+      "turns2_6_ttft_ms_med": 5991.0,
+      "turns2_6_cache_hit_pct": 79.7,
+      "final_ctx_per_stream": 25607.275,
+      "peak_used_mib": 109096
+    }
+  },
+  "vision": {
+    "c1": [
+      {
+        "id": "vis_512",
+        "n_images": 1,
+        "resolution": "512x512",
+        "ok": true,
+        "runs": [
+          {
+            "ok": true,
+            "prompt_tokens": 295,
+            "completion_tokens": 63,
+            "ttft_ms": 400.2,
+            "decode_tps": 60.03,
+            "itl_p95_ms": 89.79,
+            "score": 3,
+            "total": 4,
+            "sample_text": "```json\n{\n  \"red_box\": \"ALPHA-74\",\n  \"green_box\": \"BETA-29\",\n  \"footer_code\": \"GAMMA-83\",\n  \"blue_shape\": \"GAMMA-83\"\n}\n```"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 295,
+            "completion_tokens": 63,
+            "ttft_ms": 496.0,
+            "decode_tps": 69.35,
+            "itl_p95_ms": 89.54,
+            "score": 3,
+            "total": 4,
+            "sample_text": "```json\n{\n  \"red_box\": \"ALPHA-74\",\n  \"green_box\": \"BETA-29\",\n  \"footer_code\": \"GAMMA-83\",\n  \"blue_shape\": \"GAMMA-83\"\n}\n```"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 295,
+            "completion_tokens": 63,
+            "ttft_ms": 573.8,
+            "decode_tps": 68.43,
+            "itl_p95_ms": 89.29,
+            "score": 3,
+            "total": 4,
+            "sample_text": "```json\n{\n  \"red_box\": \"ALPHA-74\",\n  \"green_box\": \"BETA-29\",\n  \"footer_code\": \"GAMMA-83\",\n  \"blue_shape\": \"GAMMA-83\"\n}\n```"
+          }
+        ],
+        "prompt_tokens": 295,
+        "ttft_ms_med": 496.0,
+        "decode_tps_med": 68.43,
+        "accuracy_str": "3/4",
+        "passed": false
+      },
+      {
+        "id": "vis_1024",
+        "n_images": 1,
+        "resolution": "1024x1024",
+        "ok": true,
+        "runs": [
+          {
+            "ok": true,
+            "prompt_tokens": 1070,
+            "completion_tokens": 68,
+            "ttft_ms": 837.5,
+            "decode_tps": 48.53,
+            "itl_p95_ms": 96.67,
+            "score": 3,
+            "total": 3,
+            "sample_text": "Q1 = 142  \nQ4 = 356  \nQ4 minus Q1 = 356 - 142 = **214**\n\n\u2705 Final Answer:  \n**Q1 = 142, Q4 = 356, Difference = 214**"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 1070,
+            "completion_tokens": 68,
+            "ttft_ms": 592.3,
+            "decode_tps": 54.89,
+            "itl_p95_ms": 94.22,
+            "score": 3,
+            "total": 3,
+            "sample_text": "Q1 = 142  \nQ4 = 356  \nQ4 minus Q1 = 356 - 142 = **214**\n\n\u2705 Final Answer:  \n**Q1 = 142, Q4 = 356, Difference = 214**"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 1070,
+            "completion_tokens": 68,
+            "ttft_ms": 837.7,
+            "decode_tps": 64.18,
+            "itl_p95_ms": 89.99,
+            "score": 3,
+            "total": 3,
+            "sample_text": "Q1 = 142  \nQ4 = 356  \nQ4 minus Q1 = 356 - 142 = **214**\n\n\u2705 Final Answer:  \n**Q1 = 142, Q4 = 356, Difference = 214**"
+          }
+        ],
+        "prompt_tokens": 1070,
+        "ttft_ms_med": 837.5,
+        "decode_tps_med": 54.89,
+        "accuracy_str": "3/3",
+        "passed": true
+      },
+      {
+        "id": "vis_1080p",
+        "n_images": 1,
+        "resolution": "1920x1080",
+        "ok": true,
+        "runs": [
+          {
+            "ok": true,
+            "prompt_tokens": 2074,
+            "completion_tokens": 78,
+            "ttft_ms": 1483.3,
+            "decode_tps": 62.68,
+            "itl_p95_ms": 63.96,
+            "score": 4,
+            "total": 4,
+            "sample_text": "Based on the terminal screenshot provided, here are the extracted details:\n\n*   **Filename:** `allocator.py` (specifically `/srv/engine/allocator.py` as shown in the traceback)\n*   **Line Number:** `4"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 2074,
+            "completion_tokens": 78,
+            "ttft_ms": 1817.5,
+            "decode_tps": 47.47,
+            "itl_p95_ms": 94.88,
+            "score": 4,
+            "total": 4,
+            "sample_text": "Based on the terminal screenshot provided, here are the extracted details:\n\n*   **Filename:** `allocator.py` (specifically `/srv/engine/allocator.py` as shown in the traceback)\n*   **Line Number:** `4"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 2074,
+            "completion_tokens": 78,
+            "ttft_ms": 1688.3,
+            "decode_tps": 48.87,
+            "itl_p95_ms": 94.48,
+            "score": 4,
+            "total": 4,
+            "sample_text": "Based on the terminal screenshot provided, here are the extracted details:\n\n*   **Filename:** `allocator.py` (specifically `/srv/engine/allocator.py` as shown in the traceback)\n*   **Line Number:** `4"
+          }
+        ],
+        "prompt_tokens": 2074,
+        "ttft_ms_med": 1688.3,
+        "decode_tps_med": 48.87,
+        "accuracy_str": "4/4",
+        "passed": true
+      },
+      {
+        "id": "vis_multi4",
+        "n_images": 4,
+        "resolution": "1024x1024",
+        "ok": true,
+        "runs": [
+          {
+            "ok": true,
+            "prompt_tokens": 4139,
+            "completion_tokens": 74,
+            "ttft_ms": 1723.9,
+            "decode_tps": 70.08,
+            "itl_p95_ms": 71.71,
+            "score": 4,
+            "total": 4,
+            "sample_text": "Based on the information provided in the four panels, here are the exact VERIFY CODEs for each panel:\n\n- **Panel 1:** K7-904\n- **Panel 2:** M3-218\n- **Panel 3:** P9-551\n- **Panel 4:** R2-670"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 4139,
+            "completion_tokens": 74,
+            "ttft_ms": 1983.6,
+            "decode_tps": 72.77,
+            "itl_p95_ms": 65.32,
+            "score": 4,
+            "total": 4,
+            "sample_text": "Based on the information provided in the four panels, here are the exact VERIFY CODEs for each panel:\n\n- **Panel 1:** K7-904\n- **Panel 2:** M3-218\n- **Panel 3:** P9-551\n- **Panel 4:** R2-670"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 4139,
+            "completion_tokens": 74,
+            "ttft_ms": 1608.3,
+            "decode_tps": 72.8,
+            "itl_p95_ms": 66.16,
+            "score": 4,
+            "total": 4,
+            "sample_text": "Based on the information provided in the four panels, here are the exact VERIFY CODEs for each panel:\n\n- **Panel 1:** K7-904\n- **Panel 2:** M3-218\n- **Panel 3:** P9-551\n- **Panel 4:** R2-670"
+          }
+        ],
+        "prompt_tokens": 4139,
+        "ttft_ms_med": 1723.9,
+        "decode_tps_med": 72.77,
+        "accuracy_str": "4/4",
+        "passed": true
+      }
+    ],
+    "c4": {
+      "id": "vis_1080p",
+      "concurrency": 4,
+      "ok_count": 4,
+      "wall_s": 3.5,
+      "ttft_ms_med": 1645.7,
+      "agg_decode_tps": 119.86,
+      "errors": []
+    },
+    "ram_after_vision": {
+      "total_mib": 122502,
+      "used_mib": 109360,
+      "avail_mib": 13141
+    }
+  },
+  "tasks": {
+    "total": 60,
+    "passed": 44,
+    "accuracy_pct": 73.33,
+    "by_category": {
+      "math": {
+        "passed": 25,
+        "total": 25,
+        "pct": 100.0
+      },
+      "code": {
+        "passed": 5,
+        "total": 20,
+        "pct": 25.0
+      },
+      "logic": {
+        "passed": 14,
+        "total": 15,
+        "pct": 93.3
+      }
+    },
+    "items": [
+      {
+        "id": "math_00",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "2015",
+        "got_tail": "88 + 27$$\n\nCalculation:\n$$1988 + 20 = 2008$$\n$$2008 + 7 = 2015$$\n\nSo, $(142 \\times 14) + 27 = 2015$.\n\nFINAL_ANSWER: 2015"
+      },
+      {
+        "id": "math_01",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "1434",
+        "got_tail": "m the initial total.\n$$ \\text{Remaining Widgets} = 1482 - 48 $$\n\nCalculation:\n$$ 1482 - 48 = 1434 $$\n\nFINAL_ANSWER: 1434"
+      },
+      {
+        "id": "math_02",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4880",
+        "got_tail": "d a zero:\n    $$122 \\times 4 = 488$$\n    $$488 \\times 10 = 4880$$\n\nSo, $(42 + 80) \\times 40 = 4880$.\n\nFINAL_ANSWER: 4880"
+      },
+      {
+        "id": "math_03",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4156",
+        "got_tail": "form the addition**\n$$4140 + 16$$\n\n$$4140 + 10 = 4150$$\n$$4150 + 6 = 4156$$\n\nSo, $4140 + 16 = 4156$.\n\nFINAL_ANSWER: 4156"
+      },
+      {
+        "id": "math_04",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "14932",
+        "got_tail": "nitial total.\n$$ \\text{Remaining Widgets} = 15,010 - 78 $$\n\nCalculation:\n$$ 15,010 - 78 = 14,932 $$\n\nFINAL_ANSWER: 14932"
+      },
+      {
+        "id": "math_05",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3690",
+        "got_tail": "lternatively, using standard multiplication:\n  82\nx 45\n----\n 410  (82 * 5)\n3280  (82 * 40)\n----\n3690\n\nFINAL_ANSWER: 3690"
+      },
+      {
+        "id": "math_06",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3196",
+        "got_tail": "ult**\n\n$$3168 + 28$$\n\nCalculation:\n$$3168 + 20 = 3188$$\n$$3188 + 8 = 3196$$\n\nSo, $3168 + 28 = 3196$.\n\nFINAL_ANSWER: 3196"
+      },
+      {
+        "id": "math_07",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3717",
+        "got_tail": "843 - 100 = 3743 $$\n$$ 3743 - 20 = 3723 $$\n$$ 3723 - 6 = 3717 $$\n\nThere are 3,717 widgets remaining.\n\nFINAL_ANSWER: 3717"
+      },
+      {
+        "id": "math_08",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3367",
+        "got_tail": "\\begin{array}{r}\n  2730 \\\\\n+  637 \\\\\n\\hline\n  3367\n\\end{array}\n$$\n\nSo, $(19 + 72) \\times 37 = 3367$.\n\nFINAL_ANSWER: 3367"
+      },
+      {
+        "id": "math_09",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "10129",
+        "got_tail": ":\n   $632 + 9480 = 10112$\n\nSo, $158 \\times 64 = 10112$.\n\n**Step 2: Add 17**\n\n$$10112 + 17 = 10129$$\n\nFINAL_ANSWER: 10129"
+      },
+      {
+        "id": "math_10",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "1376",
+        "got_tail": "dgets from the initial total.\n$$1,445 \\text{ widgets} - 69 \\text{ widgets} = 1,376 \\text{ widgets}$$\n\nFINAL_ANSWER: 1376"
+      },
+      {
+        "id": "math_11",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4248",
+        "got_tail": "ical multiplication:\n```\n   118\n x  36\n -----\n   708  (118 * 6)\n  3540  (118 * 30)\n -----\n  4248\n```\n\nFINAL_ANSWER: 4248"
+      },
+      {
+        "id": "math_12",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "2425",
+        "got_tail": " to the result**\n\n$$2408 + 17$$\n\n$$2408 + 10 = 2418$$\n$$2418 + 7 = 2425$$\n\nThe final result is 2425.\n\nFINAL_ANSWER: 2425"
+      },
+      {
+        "id": "math_13",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "492",
+        "got_tail": "ed widgets from the initial total.\n$$555 \\text{ widgets} - 63 \\text{ widgets} = 492 \\text{ widgets}$$\n\nFINAL_ANSWER: 492"
+      },
+      {
+        "id": "math_14",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4284",
+        "got_tail": "\n```\n  252\nx  17\n-----\n 1764  (252 * 7)\n 2520  (252 * 10)\n-----\n 4284\n```\n\nThe final result is 4284.\n\nFINAL_ANSWER: 4284"
+      },
+      {
+        "id": "math_15",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4451",
+        "got_tail": " (116 * 8)\n 3480  (116 * 30)\n-----\n 4408\n```\n\n**Step 2: Add 43 to the result**\n\n$$4408 + 43 = 4451$$\n\nFINAL_ANSWER: 4451"
+      },
+      {
+        "id": "math_16",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "6316",
+        "got_tail": "m the initial total.\n$$ \\text{Remaining Widgets} = 6355 - 39 $$\n\nCalculation:\n$$ 6355 - 39 = 6316 $$\n\nFINAL_ANSWER: 6316"
+      },
+      {
+        "id": "math_17",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "328",
+        "got_tail": "  $$40 \\times 8 = 320$$\n    $$1 \\times 8 = 8$$\n    $$320 + 8 = 328$$\n\nSo, $(20 + 21) \\times 8 = 328$.\n\nFINAL_ANSWER: 328"
+      },
+      {
+        "id": "math_18",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "5695",
+        "got_tail": " to the result**\n\n$$5676 + 19$$\n\n$$5676 + 10 = 5686$$\n$$5686 + 9 = 5695$$\n\nThe final result is 5695.\n\nFINAL_ANSWER: 5695"
+      },
+      {
+        "id": "math_19",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "13234",
+        "got_tail": "nitial total.\n$$ \\text{Remaining Widgets} = 13,300 - 66 $$\n\nCalculation:\n$$ 13,300 - 66 = 13,234 $$\n\nFINAL_ANSWER: 13234"
+      },
+      {
+        "id": "math_20",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3735",
+        "got_tail": " multiplication:\n```text\n   249\n x  15\n -----\n  1245  (5 * 249)\n  2490  (10 * 249)\n -----\n  3735\n```\n\nFINAL_ANSWER: 3735"
+      },
+      {
+        "id": "math_21",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "741",
+        "got_tail": " to the result from Step 1:\n$$714 + 27$$\n\n$$714 + 20 = 734$$\n$$734 + 7 = 741$$\n\nSo, $714 + 27 = 741$.\n\nFINAL_ANSWER: 741"
+      },
+      {
+        "id": "math_22",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4836",
+        "got_tail": "m the initial total.\n$$ \\text{Remaining Widgets} = 4914 - 78 $$\n\nCalculation:\n$$ 4914 - 78 = 4836 $$\n\nFINAL_ANSWER: 4836"
+      },
+      {
+        "id": "math_23",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "5136",
+        "got_tail": "107 \\times 8) \\\\\n  4280 & (107 \\times 40) \\\\\n\\hline\n  5136\n\\end{array}\n$$\n\nThe final result is 5136.\n\nFINAL_ANSWER: 5136"
+      },
+      {
+        "id": "math_24",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "864",
+        "got_tail": "$\n$$48 \\times 20 = 960$$\n$$48 \\times 2 = 96$$\n$$960 - 96 = 864$$\n\nBoth methods yield the same result.\n\nFINAL_ANSWER: 864"
+      },
+      {
+        "id": "code_00",
+        "category": "code",
+        "ok": true,
+        "pass": true,
+        "expected": "1033",
+        "got_tail": "32 + 1 = 1033$.\n4. Update `val`: `val = 1033`.\n\nThe loop finishes. The final value of `val` is 1033.\n\nFINAL_ANSWER: 1033"
+      },
+      {
+        "id": "code_01",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "109694",
+        "got_tail": "+ 13 \\times 16 + 14 = 3840 + 208 + 14 = 4062$? Wait.\n     Let's re-calculate $4057$ in hex.\n     $4057 / 16 = 253$ rem $"
+      },
+      {
+        "id": "code_02",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "81032",
+        "got_tail": "imes 256 + 11 \\times 16 + 9 = 2816 + 176 + 9 = 2993 + 9 = 3001$? Wait.\n     - $11 \\times 256 = 2816$.\n     - $11 \\times "
+      },
+      {
+        "id": "code_03",
+        "category": "code",
+        "ok": true,
+        "pass": true,
+        "expected": "3001",
+        "got_tail": "00 + 1 = 3001$.\n4. Update `val`: `val = 3001`.\n\nThe loop finishes. The final value of `val` is 3001.\n\nFINAL_ANSWER: 3001"
+      },
+      {
+        "id": "code_04",
+        "category": "code",
+        "ok": true,
+        "pass": true,
+        "expected": "1002",
+        "got_tail": "        1111101010\n       ```\n     - Convert `1111101010` to decimal:\n       - $512 + 256 + 128 + 64 + 32 + 8 + 2 = 1002"
+      },
+      {
+        "id": "code_05",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "6960",
+        "got_tail": " 0\n     $435 / 2 = 217$ rem 1\n     $217 / 2 = 108$ rem 1\n     $108 / 2 = 54$ rem 0\n     $54 / 2 = 27$ rem 0\n     $27 / 2"
+      },
+      {
+        "id": "code_06",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "267158",
+        "got_tail": " = 413$. $413 = 256 + 128 + 16 + 8 + 4 + 1$.\n     - So $3304 = 256 \\times 8 + ...$\n     - Let's just do $3303 \\oplus 7$."
+      },
+      {
+        "id": "code_07",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "89051",
+        "got_tail": "`step = 5`**\n1. Calculate `step % 4`: $5 \\pmod 4 = 1$\n2. Calculate `val * 3 + (step % 4)`: $3296 \\times 3 + 1 = 9888 + 1"
+      },
+      {
+        "id": "code_08",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "81032",
+        "got_tail": "ep = 5`**\n1. Calculate `step % 4`: $5 \\% 4 = 1$\n2. Calculate inner term: `val * 3 + 1` = $3001 \\times 3 + 1 = 9003 + 1 ="
+      },
+      {
+        "id": "code_09",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "83719",
+        "got_tail": "ation 7: `step = 6`**\n1. Calculate `step % 4`: $6 \\pmod 4 = 2$\n2. Calculate `val * 3 + 2`: $9294 \\times 3 + 2 = 27882 + "
+      },
+      {
+        "id": "code_10",
+        "category": "code",
+        "ok": true,
+        "pass": true,
+        "expected": "275",
+        "got_tail": "276 - 4 + 3 = 275$.\n4. Update `val`: `val = 275`\n\nThe loop finishes. The final value of `val` is 275.\n\nFINAL_ANSWER: 275"
+      },
+      {
+        "id": "code_11",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "1883",
+        "got_tail": "     $4 \\oplus 7 = 3$ (`011`)\n     So, the result is $1884 - 4 + 3 = 1883$.\n     Alternatively: $1884 \\oplus 7$. Since $"
+      },
+      {
+        "id": "code_12",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "7473",
+        "got_tail": "  $103 / 2 = 51$ rem $1$\n     $51 / 2 = 25$ rem $1$\n     $25 / 2 = 12$ rem $1$\n     $12 / 2 = 6$ rem $0$\n     $6 / 2 = 3"
+      },
+      {
+        "id": "code_13",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "50898",
+        "got_tail": " So $1884 \\oplus 7 = 1884 - 4 + 3 = 1883$.\n   - Let's double check: $1884 \\oplus 7$.\n     - $1884 = 1024 + 512 + 256 + 6"
+      },
+      {
+        "id": "code_14",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "3100",
+        "got_tail": "10000001001`\n     Value: $1024 + 8 + 1 = 1033$.\n   - `val` becomes **1033**.\n\n**Iteration 5: `step = 4`**\n1. Calculate `"
+      },
+      {
+        "id": "code_15",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "7271",
+        "got_tail": "he higher bits remain unchanged.\n     $6616 = 6608 + 8$.\n     $6608$ is divisible by 16? $6608 / 16 = 413$. Yes. So last"
+      },
+      {
+        "id": "code_16",
+        "category": "code",
+        "ok": true,
+        "pass": true,
+        "expected": "830",
+        "got_tail": ".\n     $512+256=768$. $768+32=800$. $800+16=816$. $816+8=824$. $824+4=828$. $828+2=830$.\n4. Update `val`: `val = 830`.\n\n"
+      },
+      {
+        "id": "code_17",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "3827",
+        "got_tail": "`100` (value 4) with `011` (value 3).\n   - The change is $-1$.\n   - $3828 - 4 + 3 = 3827$.\n   - Let's verify: $3828 \\opl"
+      },
+      {
+        "id": "code_18",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "914",
+        "got_tail": " bits of 917.\n   - $917 / 2 = 458$ rem 1\n   - $458 / 2 = 229$ rem 0\n   - $229 / 2 = 114$ rem 1\n   - $114 / 2 = 57$ rem 0"
+      },
+      {
+        "id": "code_19",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "31231",
+        "got_tail": "`1010` (10).\n     - Wait, 3469 in binary:\n       $3469 / 2 = 1734$ r 1\n       $1734 / 2 = 867$ r 0\n       $867 / 2 = 433"
+      },
+      {
+        "id": "logic_00",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "[92, 53, 41, 18, 7]",
+        "got_tail": "is the next.\n    - 7 is the smallest.\n\n    The sorted sequence is: 92, 53, 41, 18, 7.\n\nFINAL_ANSWER: [92, 53, 41, 18, 7]"
+      },
+      {
+        "id": "logic_01",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "144",
+        "got_tail": "+ F(9) = 55 + 34 = 89$\n12. $F(12) = F(11) + F(10) = 89 + 55 = 144$\n\nThe 12th Fibonacci number is 144.\n\nFINAL_ANSWER: 144"
+      },
+      {
+        "id": "logic_02",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "F5",
+        "got_tail": "$245_{10} = \\text{F5}_{16}$.\n\nThe requirement is to use uppercase hexadecimal without the '0x' prefix.\n\nFINAL_ANSWER: F5"
+      },
+      {
+        "id": "logic_03",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "16",
+        "got_tail": "es 2 \\times 2 = 16 $$\n\nTherefore, the maximum number of leaf nodes in a binary tree of height 4 is 16.\n\nFINAL_ANSWER: 16"
+      },
+      {
+        "id": "logic_04",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "True",
+        "got_tail": " `True or False`.\n\n3.  **Evaluate the `or` operation**:\n    *   `True or False` evaluates to `True`.\n\nFINAL_ANSWER: True"
+      },
+      {
+        "id": "logic_05",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "7",
+        "got_tail": ", 37, 41, 43, 47.\n\nCounting them:\n1. 23\n2. 29\n3. 31\n4. 37\n5. 41\n6. 43\n7. 47\n\nThere are 7 prime numbers.\n\nFINAL_ANSWER: 7"
+      },
+      {
+        "id": "logic_06",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "28000",
+        "got_tail": "= 28 \\text{ KiB/token} \\times 1000 \\text{ tokens} $$\n$$ \\text{Total Memory} = 28,000 \\text{ KiB} $$\n\nFINAL_ANSWER: 28000"
+      },
+      {
+        "id": "logic_07",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "64",
+        "got_tail": "e the values back into the original expression:\n$$1024 // 17 + (1024 \\% 17) = 60 + 4$$\n$$60 + 4 = 64$$\n\nFINAL_ANSWER: 64"
+      },
+      {
+        "id": "logic_08",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "18",
+        "got_tail": " $2$ and $3^2$.\n$$\\text{GCD} = 2^1 \\times 3^2 = 2 \\times 9 = 18$$\n\nBoth methods yield the same result.\n\nFINAL_ANSWER: 18"
+      },
+      {
+        "id": "logic_09",
+        "category": "logic",
+        "ok": true,
+        "pass": false,
+        "expected": "EVITALUCEPS",
+        "got_tail": "FINAL_ANSWER: EVITALECUPS"
+      },
+      {
+        "id": "logic_10",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "16",
+        "got_tail": "g for $t$:\n$$ t = \\frac{48}{3} $$\n$$ t = 16 $$\n\nSo, 3 workers will take 16 hours to complete the work.\n\nFINAL_ANSWER: 16"
+      },
+      {
+        "id": "logic_11",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "2",
+        "got_tail": "64 = -66 + 2 = 11(-6) + 2$$\n    $$-64 \\equiv 2 \\pmod{11}$$\n\n3.  **Conclusion**:\n    The remainder is 2.\n\nFINAL_ANSWER: 2"
+      },
+      {
+        "id": "logic_12",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "36",
+        "got_tail": "formula $\\binom{n}{2}$:\n\n$$ \\binom{9}{2} = \\frac{9!}{2!(9-2)!} = \\frac{9 \\times 8}{2 \\times 1} = 36 $$\n\nFINAL_ANSWER: 36"
+      },
+      {
+        "id": "logic_13",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "225",
+        "got_tail": "+ 29) $$\n$$ \\text{Sum} = 7.5 \\times 30 $$\n$$ \\text{Sum} = 225 $$\n\nBoth methods yield the same result.\n\nFINAL_ANSWER: 225"
+      },
+      {
+        "id": "logic_14",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "23",
+        "got_tail": "explicitly stored fraction bits is the total bits minus the sign and exponent bits: $32 - 1 - 8 = 23$.\n\nFINAL_ANSWER: 23"
+      }
+    ]
+  }
+}

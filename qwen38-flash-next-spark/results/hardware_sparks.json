@@ -1,0 +1,42 @@
+{
+  "spark1": {
+    "host": "spark-1",
+    "hostname": "spark-1",
+    "role": "TensorFold v1.3.8",
+    "gpu": "NVIDIA GB10",
+    "driver": "580.173.02",
+    "max_sm_clock_mhz": 3003,
+    "cpu": "20 ARM cores (10x Cortex-X925 + 10x Cortex-A725)",
+    "ram_bytes": 130596184064,
+    "avail_ram_baseline_bytes": 121849356288,
+    "kernel": "6.17.0-1031-nvidia",
+    "disk": "916G NVMe ext4",
+    "nvme_direct_read_gbs": 4.2,
+    "lan_rtt_ms": {
+      "min": 131.622,
+      "avg": 175.622,
+      "max": 270.705,
+      "stddev": 50.038
+    }
+  },
+  "spark2": {
+    "host": "spark-2",
+    "hostname": "spark-2",
+    "role": "Hibana main (1e8234f7)",
+    "gpu": "NVIDIA GB10",
+    "driver": "580.173.02",
+    "max_sm_clock_mhz": 3003,
+    "cpu": "20 ARM cores (10x Cortex-X925 + 10x Cortex-A725)",
+    "ram_bytes": 128453017600,
+    "avail_ram_baseline_bytes": 122668486656,
+    "kernel": "6.17.0-1032-nvidia",
+    "disk": "3.6T NVMe ext4",
+    "nvme_direct_read_gbs": 4.2,
+    "lan_rtt_ms": {
+      "min": 100.617,
+      "avg": 125.304,
+      "max": 183.124,
+      "stddev": 30.005
+    }
+  }
+}
