@@ -1,30 +1,43 @@
-# Qwen3.8-Flash-Next (TP=1 DGX Spark / NVIDIA GB10) Benchmark & Quality Report: TensorFold `v1.3.8` vs Hibana `main` (`1e8234f7`)
+# Qwen3.8-Flash-Next on DGX Spark (TP = 1): TensorFold v1.3.8 vs Hibana `1e8234f7`
 
-**Date:** December 4, 2026  
-**Target Model:** `Qwen3.8-Flash-Next` (`Qwen4ExpForConditionalGeneration`, 48 layers: 36 Gated DeltaNet + 12 sparse attention, 512 routed experts / top-10, 262,144 max context, BF16 vision tower)  
-**Test Methodology:** Single-Spark (`TP=1`) dedicated runs on two identically equipped NVIDIA GB10 (`sm_121`) systems with the co-located production inference service stopped during benchmarking (restored and verified `200 OK` afterwards). All HTTP suites executed directly over host loopback (`127.0.0.1`) to avoid remote client LAN/tunnel latency (`125–176 ms` measured ping RTT).
+|  |  |
+|---|---|
+| **Model** | `Qwen3.8-Flash-Next` (`Qwen4ExpForConditionalGeneration`) — 48 layers (36 Gated DeltaNet + 12 sparse attention), 512 routed experts / top-10, 262,144 max context, BF16 vision tower |
+| **Hardware** | 1× NVIDIA GB10 (`sm_121`), 121.6 GiB unified memory — `TP=1` |
+| **Engines** | TensorFold `v1.3.8` (`tensorfold-native`) vs Hibana `main` (`1e8234f7`) |
+| **Measured** | 2026-12-04 · two identically equipped Sparks · host loopback |
+
+## TL;DR
+
+![Decode throughput and 60-task accuracy for the four main configurations](charts/headline.png)
+
+**Hibana `--fast` (MTP) wins on speed** — `112 / 264 / 328 tok/s` at 1 / 4 / 8 concurrent streams: `2.1×` Hibana Exact and `2.3×` TensorFold at `c=8`, with `3.7K tok/s` prefill, `5.7×` faster agentic sessions, and the largest KV pool (`1.70M` tokens).
+**Hibana `--exact` (MTP) or TensorFold `FP4-Local` win on fidelity** — `44–45/60` tasks versus `42/60`, at `179 tok/s` (Exact, `c=8`) or `143 tok/s` (TensorFold).
+
+| Dimension | Best | Measured | Runner-up |
+|---|---|---|---|
+| Decode, 1 stream | Hibana `--fast` MTP | `112 tok/s` | TensorFold MLX-4bit — `70` |
+| Decode, 8 concurrent | Hibana `--fast` MTP | `328 tok/s` | Hibana Fast DFlash2 — `305` |
+| Cold prefill, 2K | Hibana `--fast` MTP | `3,745 tok/s` | Hibana Exact — `3,593` |
+| Deterministic tasks | TensorFold `FP4-Local` | `45/60` (`75%`) | Hibana Exact — `44/60` (`73%`) |
+| Fast-vs-Exact divergence | Hibana `--fast` MTP | `0.067` KLD · `92.1%` argmax | Exact self-floor — `0.013` KLD |
+| Agentic, 6 turns @ `c=8` | Hibana `--fast` + SSD | `71.7 s` | Hibana Exact — `92.8 s` |
+| Vision, 1080p @ `c=1` | Hibana Fast DFlash2 | `211 tok/s` | TensorFold `FP4` — `119` |
+| KV pool, `TP=1` | Hibana `--fast` NVFP4 | `1.70M tok` | TensorFold — `0.73M` |
 
 ---
 
-## 1. Executive Verdict & Recommendations
+## 1. Bottom Line
 
-| Winner by Dimension | Winning Configuration | Measured Result | Runner-Up / Comparison |
-|---|---|---|---|
-| **Overall Speed (`c=1,4,8` decode & prefill)** | **Hibana `--fast` (`MTP`)** | `112.4–122.1 tok/s` (`c=1`), `248.3–263.9` (`c=4`), `309.0–328.0` (`c=8`); `3,745 tok/s` prefill | Hibana `--fast` (`DFlash2`): `305.1` (`c=8`); TensorFold `MLX-4bit`: `141.3` (`c=8`) |
-| **Lossless / Exact Quality + Speed** | **Hibana `--exact` (`MTP` / `DFlash2`)** vs **TensorFold `FP4-Local`** | Hibana Exact (`MTP`): `54.9 / 130.8 / 179.4 tok/s` (`c=1,4,8`), `44/60` (`73.3%`) tasks, `3,593 tok/s` prefill | TensorFold `FP4-Local`: `52.5 / 122.9 / 143.2 tok/s`, **`45/60` (`75.0%`) tasks**, `2,154 tok/s` prefill |
-| **TensorFold `v1.3.8` Best Weight Choice** | **`FP4-Local` (quality & `c=8`) / `MLX-4bit-MTP` (`c=1` speed)** | `MLX-4bit-MTP`: `69.6 tok/s` (`c=1`), `39/60` (`65.0%`) tasks; `FP4-Local`: `52.5` (`c=1`), `143.2` (`c=8`), **`45/60` (`75.0%`) tasks** | `MLX-4bit-MTP` loads in `222–235s` vs `FP4-Local` `75.8s`; `MLX-4bit` lost 5 code tracing tasks |
-| **Best Drafter Config** | **Hibana: `MTP` (`SPEC=8`, `w2` head)** (or **`DFlash2`** on sampled/vision); **TensorFold: `MTP + copies`** | Hibana `MTP` adds **2.52×–2.78×** (`c=1`), **2.38×–2.53×** (`c=4`), **2.05×–2.21×** (`c=8`) vs `SPEC=0`; TensorFold `MTP` adds **2.17×–2.26×** (`c=1`), **1.76×–1.93×** (`c=4`) | Hibana `DFlash2` excels on vision (`182–211 tok/s` `c=1`) & preserves `44/60` tasks (`2:1.0` accept) |
-| **Long-Context Agentic Coding** | **Hibana (`HIBANA_SSD=1` + prefix cache)** | **`79.8%` prefix cache hit** -> `c=8` 6-turn (~25.6K tok) session in **`71.7s`** (`fast`) / **`92.8s`** (`exact`) | TensorFold `v1.3.8` (`prompt_cache: false` on `qwen4_exp` CUDA): `0.0%` hit -> **`410.0s`–`415.0s`** (`5.7×` slower) |
-| **Multimodal Vision (`c=1` & `c=4`)** | **Hibana `--fast` (`DFlash2` `c=1` / `MTP` `c=4`)** | `c=1`: `182–211 tok/s` (`DFlash2`), `256 ms` TTFT (`512²`); `c=4 1080p`: `170.1 tok/s` (`2.23s` wall, `MTP`) | TensorFold `v1.3.8 --vision`: `70–119 tok/s` `c=1`; `22.7–23.1 tok/s` (`17.0s` wall) at `c=4 1080p` |
-| **Concurrent Context Capacity (`TP=1`)** | **Hibana `--fast` (NVFP4 KV + W3 + SSD)** | **`1,695,983` KV pages (~`1.70M` tok RAM)** + `108` state slots + `200 GiB` SSD; verified `260K` `c=1`, `524K` agg `c=4`/`c=8` | TensorFold `v1.3.8` requires `TF_FLASHNEXT_KV_PAGES=256` (`~731K–753K` tok capacity) to run `--parallel 8` at `262K` |
-
-**Bottom Line:**
 - **Use Hibana `--fast` (`MTP`, `HIBANA_MAX_BATCH=8`, `HIBANA_VISION=1`, `HIBANA_SSD=1`)** for maximum TP=1 DGX Spark throughput (`2.1×` over Hibana Exact, `2.3×` over TensorFold `v1.3.8` at `c=8`), fastest prefill (`3,745 tok/s`), vision concurrency, and `5.7×` faster multi-turn agentic coding. Expect a measured **quality trade-off**: `0.0673 nats` truncated KLD vs Exact (`+0.0541` excess over `0.0132` floor), `92.08%` argmax agreement (`96.5–97.2%` on code/math/structured, `86.4–89.0%` on multilingual/prose), and `42/60` (`70.0%`) vs `44/60` (`73.3%`) on deterministic reasoning tasks (`hib-fast-dflash2` recovers `44/60` via stricter `2:1.0` accept rule).
 - **Use Hibana `--exact` (`MTP`, `HIBANA_MAX_BATCH=8`)** when you want **zero quality loss** (`NVFP4` experts + `FP8` trunk/KV, exact verification), `3.6K tok/s` prefill, prefix caching + `200 GiB` SSD spillover, and `179 tok/s` (`c=8`) decode — or **TensorFold `v1.3.8` with `nvidia/Qwen3.8-Flash-Next-FP4-Local` + `TF_FLASHNEXT_KV_PAGES=256`** when exact TensorFold `stable` semantics and peak deterministic task accuracy (`45/60 = 75.0%`, `59/60` agreement with Hibana Exact) matter over prefill/prefix-cache speed (`2.1K tok/s` prefill, no prefix cache on `qwen4_exp` CUDA in `v1.3.8`).
+- **Within each engine:** TensorFold — take `FP4-Local` for quality and `c=8` (`45/60`, `143 tok/s`, `76 s` load) and `MLX-4bit` only for single-stream latency (`70 tok/s`, `39/60`, `222–235 s` load). Drafter — `MTP` (`SPEC=8`, `w2` head) everywhere it fits; prefer `DFlash2` only for vision and sampled chat (`182–211 tok/s` vision `c=1`, `252 tok/s` sampled chat `c=8`).
 
 ---
 
 ## 2. Environment, Hardware & Pinned Artifact Receipts
+
+**Test Methodology:** Single-Spark (`TP=1`) dedicated runs on two identically equipped NVIDIA GB10 (`sm_121`) systems, with the co-located production inference service stopped during benchmarking (restored and verified `200 OK` afterwards). All HTTP suites executed directly over host loopback (`127.0.0.1`) to avoid remote client LAN/tunnel latency (`125–176 ms` measured ping RTT).
 
 ### Hardware Comparison (Spark 1 vs Spark 2)
 

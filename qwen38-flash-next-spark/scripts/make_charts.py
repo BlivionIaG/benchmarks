@@ -178,6 +178,62 @@ def build_summary_json() -> dict:
     return summary, perf, rest, spec_delta
 
 
+def chart0_headline(perf: dict, rest: dict) -> None:
+    """Single hero figure: throughput you gain vs accuracy you give up."""
+    fig, (ax1, ax2) = plt.subplots(
+        1, 2, figsize=(15, 5.1), gridspec_kw={"width_ratios": [1.5, 1]}
+    )
+
+    arms = [
+        ("hib-fast-mtp", "Hibana Fast (MTP)", "#1f77b4"),
+        ("hib-exact-mtp", "Hibana Exact (MTP)", "#2ca02c"),
+        ("tf-fp4-mtp", "TensorFold v1.3.8 (FP4-Local)", "#ff7f0e"),
+        ("tf-mlx4-mtp", "TensorFold v1.3.8 (MLX-4bit)", "#d62728"),
+    ]
+    conns = [1, 4, 8]
+    x = np.arange(len(conns))
+    w = 0.2
+    for idx, (arm, label, col) in enumerate(arms):
+        vals = [perf[arm][f"code_T0.0_c{c}"]["agg_decode_tps_med"] for c in conns]
+        rects = ax1.bar(
+            x + (idx - 1.5) * w, vals, width=w, label=label, color=col,
+            alpha=0.92, edgecolor="white", linewidth=0.5,
+        )
+        annotate_bars(ax1, rects, "{:.0f}", fontsize=7.6)
+    ax1.set_title("Decode throughput — code workload, greedy (T = 0)")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(["1 stream", "4 concurrent", "8 concurrent"])
+    ax1.set_ylabel("Aggregate Decode Throughput (tok/s)")
+    ax1.set_ylim(0, 390)
+    ax1.legend(loc="upper left", frameon=True)
+
+    task_arms = [
+        ("hib-fast-mtp-v2", "Hibana Fast (MTP)", "#1f77b4"),
+        ("hib-exact-mtp", "Hibana Exact (MTP)", "#2ca02c"),
+        ("tf-fp4-mtp", "TensorFold (FP4-Local)", "#ff7f0e"),
+        ("tf-mlx4-mtp", "TensorFold (MLX-4bit)", "#d62728"),
+    ]
+    y = np.arange(len(task_arms))[::-1]
+    acc = [rest[a]["tasks"]["accuracy_pct"] for a, _, _ in task_arms]
+    ax2.barh(y, acc, color=[c for _, _, c in task_arms], alpha=0.92, height=0.62)
+    for yi, p in zip(y, acc):
+        ax2.annotate(
+            f"{round(p * 60 / 100)}/60  ({p:.0f}%)", (p, yi), xytext=(5, 0),
+            textcoords="offset points", va="center", fontsize=8.4,
+        )
+    ax2.set_yticks(y)
+    ax2.set_yticklabels([label for _, label, _ in task_arms], fontsize=8.6)
+    ax2.set_xlim(0, 100)
+    ax2.set_xlabel("Deterministic 60-task battery — exact match (%)")
+    ax2.set_title("Quality cost of the speed")
+    ax2.grid(axis="y", visible=False)
+
+    fig.suptitle("Qwen3.8-Flash-Next on 1× NVIDIA GB10 (TP = 1): speed vs quality at a glance")
+    fig.tight_layout()
+    fig.savefig(CHARTS / "headline.png", dpi=180, bbox_inches="tight")
+    plt.close(fig)
+
+
 def chart1_decode_throughput(perf: dict) -> None:
     fig, axes = plt.subplots(2, 2, figsize=(15, 10), sharey=False)
     panels = [
@@ -630,6 +686,7 @@ def chart7_agentic_maxctx(rest: dict, summary: dict) -> None:
 
 def main() -> None:
     summary, perf, rest, spec_delta = build_summary_json()
+    chart0_headline(perf, rest)
     chart1_decode_throughput(perf)
     chart2_latency(perf)
     chart3_cold_prefill(rest)
