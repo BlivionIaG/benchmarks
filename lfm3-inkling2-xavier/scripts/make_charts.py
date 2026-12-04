@@ -7,6 +7,7 @@ from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.colors
 import matplotlib.patches
 import matplotlib.pyplot as plt
 import numpy as np
@@ -14,6 +15,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 CHARTS = ROOT / "charts"
+OMARCHY_LOGO = ROOT.parent / "assets" / "img" / "omarchy-logo.svg"
 CHARTS.mkdir(parents=True, exist_ok=True)
 
 
@@ -754,51 +756,181 @@ def chart7_agentic_maxctx(data: dict) -> None:
     plt.close(fig)
 
 
+def _draw_xavier(ax) -> None:
+    """Generated three-quarter view of a Jetson AGX Xavier developer kit:
+    slotted lid, finned front grille, carrier board edge, 40-pin header, USB-C.
+    Pure vector drawing, no photo and no logo."""
+    ca, sa = np.cos(np.radians(14)), np.sin(np.radians(14))
+    cb, sb = np.cos(np.radians(38)), np.sin(np.radians(38))
+
+    def pt(a, b, z):  # a: along the front face, b: along the left face, z: up
+        return (a * ca - b * cb, a * sa + b * sb + z)
+
+    def quad(pts, color, **kw):
+        ax.add_patch(matplotlib.patches.Polygon([pt(*q) for q in pts], closed=True, facecolor=color, edgecolor=kw.pop("edgecolor", color), linewidth=kw.pop("linewidth", 0.6), joinstyle="round", **kw))
+
+    front = lambda a0, a1, z0, z1, c, **kw: quad([(a0, 0, z0), (a1, 0, z0), (a1, 0, z1), (a0, 0, z1)], c, **kw)
+    left = lambda b0, b1, z0, z1, c, **kw: quad([(0, b0, z0), (0, b1, z0), (0, b1, z1), (0, b0, z1)], c, **kw)
+    top = lambda a0, a1, b0, b1, z, c, **kw: quad([(a0, b0, z), (a1, b0, z), (a1, b1, z), (a0, b1, z)], c, **kw)
+
+    z_base, z_pcb, z_top = 0.17, 0.19, 0.66
+    # Carrier base, board edge, heatsink block
+    left(0, 1, 0, z_base, "#15171a")
+    front(0, 1, 0, z_base, "#22252a")
+    left(0, 1, z_base, z_pcb, "#6f7d2c")
+    front(0, 1, z_base, z_pcb, "#93a43e")
+    left(0, 1, z_pcb, z_top, "#1c1e22")
+    front(0, 1, z_pcb, z_top, "#2b2e34")
+    top(0, 1, 0, 1, z_top, "#3d4149")
+    # Lid slots
+    for k in range(5):
+        b0 = 0.13 + k * 0.125
+        top(0.14, 0.90, b0, b0 + 0.055, z_top, "#16181b")
+    # Front grille with fins
+    front(0.07, 0.96, 0.33, 0.60, "#121416")
+    n = 22
+    for i in range(n):
+        a0 = 0.085 + i * (0.86 / n)
+        front(a0, a0 + 0.86 / n * 0.42, 0.345, 0.585, "#3a3e46")
+    # 40-pin header and USB-C on the front
+    front(0.20, 0.74, 0.045, 0.125, "#0b0c0e")
+    for i in range(20):
+        for z in (0.068, 0.102):
+            x, y = pt(0.222 + i * 0.026, 0, z)
+            ax.plot(x, y, marker="o", markersize=1.5, color="#c9a227", linestyle="none")
+    front(0.83, 0.94, 0.215, 0.26, "#0b0c0e", edgecolor="#8b929c", linewidth=1.2)
+    lx, ly = pt(0.775, 0, 0.237)
+    ax.plot(lx, ly, marker="o", markersize=4.5, color="#76d900", linestyle="none")
+    # Edge highlights
+    for seg in ([(0, 0, z_pcb), (0, 0, z_top)], [(0, 0, z_top), (1, 0, z_top)], [(0, 0, z_top), (0, 1, z_top)]):
+        (x0, y0), (x1, y1) = pt(*seg[0]), pt(*seg[1])
+        ax.plot([x0, x1], [y0, y1], color="#5a606b", linewidth=1.0, solid_capstyle="round")
+    ax.set_aspect("equal")
+    ax.autoscale_view()
+    ax.margins(0.03)
+    ax.set_axis_off()
+
+
+def _svg_wordmark(svg_file: Path):
+    """Parse a simple SVG wordmark (relative m/h/v/l/z path commands only) into
+    one matplotlib Path in SVG coordinates (y down). Holes are wound opposite to
+    their outline so the default fill rule leaves them open."""
+    import re
+    from matplotlib.path import Path as MPath
+
+    verts, codes = [], []
+    for d in re.findall(r'\bd="([^"]+)"', svg_file.read_text()):
+        subs, cur, start, pts = [], np.zeros(2), np.zeros(2), None
+        for cmd, args in re.findall(r"([mhvlz])([^mhvlz]*)", d):
+            nums = [float(n) for n in re.findall(r"-?\d*\.?\d+", args)]
+            if cmd == "z":
+                subs.append(pts)
+                cur, pts = start.copy(), None
+            elif cmd == "h":
+                for n in nums:
+                    cur = cur + (n, 0)
+                    pts.append(cur)
+            elif cmd == "v":
+                for n in nums:
+                    cur = cur + (0, n)
+                    pts.append(cur)
+            else:  # m or l: coordinate pairs; pairs after the first m are lines
+                for k in range(0, len(nums), 2):
+                    cur = cur + nums[k:k + 2]
+                    if cmd == "m" and k == 0:
+                        start, pts = cur.copy(), [cur]
+                    else:
+                        pts.append(cur)
+        area = lambda q: 0.5 * sum(q[i][0] * q[(i + 1) % len(q)][1] - q[(i + 1) % len(q)][0] * q[i][1] for i in range(len(q)))
+        for k, q in enumerate(subs):
+            if k > 0 and (area(q) > 0) == (area(subs[0]) > 0):
+                q = q[::-1]
+            verts += [tuple(v) for v in q] + [tuple(q[0])]
+            codes += [MPath.MOVETO] + [MPath.LINETO] * (len(q) - 1) + [MPath.CLOSEPOLY]
+    return MPath(verts, codes)
+
+
 def chart_social(data: dict) -> None:
     """Social card (X / Open Graph link preview): exactly 2400x1256 px (1.91:1).
 
     Fixed canvas, so no constrained layout and no bbox_inches="tight" here:
     link-card crawlers crop anything that is not 1.91:1. Fonts are sized for a
-    ~500 px wide feed thumbnail, not for the report column. Each number is the
-    best of the three CUDA stacks for that bucket.
+    ~500 px wide feed thumbnail, not for the report column. Numbers are the
+    volta-forever 13.0 (CUDA 13) stack. The device is drawn by _draw_xavier and
+    the palette follows it: graphite panels, board-green accents.
     """
-    perf, ink2 = data["perf"], data["ink2"]
-    stacks = ("stock", "vf", "nvdrv")
-    ink, muted, border, surface, accent = "#1f2328", "#57606a", "#d0d7de", "#f6f8fa", "#0969da"
+    perf, ink2, cold, hw = data["perf"], data["ink2"], data["cold_lfm3"], lj("hardware_xavier.json")
+    st = "vf"
+    ink, muted, page = "#1f2328", "#57606a", "#f4f5f7"
+    panel, panel_edge, board, lime, soft, dim = "#2b2e34", "#3d4149", "#93a43e", "#b9cc5c", "#d5d9df", "#9aa2ad"
+    P = matplotlib.patches
 
-    chat_c1 = max(perf[f"lfm3-17b-{st}-dspark"]["chat_T0.0_c1"]["agg_decode_tps_med"] for st in stacks)
-    code_c8 = max(perf[f"lfm3-17b-{st}-nodraft"]["code_T0.7_c8"]["agg_decode_tps_med"] for st in stacks)
-    ink_1k = max(r["dec_tps"] for st in stacks for r in ink2["decode"][st] if r["i4"] == 0 and r["case"] == "pp1024" and r["mode"] == "dspark")
-    tiles = [
-        ("LFM3-1.7B", chat_c1, "chat, 1 stream", "with DSpark drafter"),
-        ("LFM3-1.7B", code_c8, "code, 8 streams total", "no drafter"),
-        ("Inkling-2-Mini HI2", ink_1k, "1K prompt, 1 stream", "3.5 bpw, with DSpark drafter"),
+    rows = [
+        ("LFM3-1.7B", "W8A8", [
+            ("Prefill at 2K", cold[st]["2048"]["prefill_tps_med"], "{:,.0f}", "tok/s", "cold prompt"),
+            ("Prefill at 32K", cold[st]["32768"]["prefill_tps_med"], "{:,.0f}", "tok/s", "cold prompt"),
+            ("Decode, 1 stream", perf[f"lfm3-17b-{st}-dspark"]["chat_T0.0_c1"]["agg_decode_tps_med"], "{:.1f}", "tok/s", "chat, with drafter"),
+        ]),
+        ("Inkling-2-Mini", "HI2 3.5bpw", [
+            ("Prefill at 2K", ink2["cold_prefill"][st]["2048"]["pp_tps_med"], "{:,.0f}", "tok/s", "cold prompt"),
+            ("Prefill at 16K", ink2["cold_prefill"][st]["16384"]["pp_tps_med"], "{:,.0f}", "tok/s", "cold prompt"),
+            ("Decode, 1 stream", next(r["dec_tps"] for r in ink2["decode"][st] if r["i4"] == 0 and r["case"] == "pp1024" and r["mode"] == "dspark"), "{:.1f}", "tok/s", "1K prompt, with drafter"),
+        ]),
     ]
+    kernel = hw["kernel"].split("-")[0]
 
-    fig = plt.figure(figsize=(12.0, 6.28))
+    fig = plt.figure(figsize=(12.0, 6.28), facecolor=page)
+    rend = fig.canvas.get_renderer()
+    x_after = lambda t, pad: t.get_window_extent(rend).x1 / fig.bbox.width + pad
     bg = fig.add_axes([0, 0, 1, 1], facecolor="none")
     bg.set_axis_off()
     bg.set_xlim(0, 1)
     bg.set_ylim(0, 1)
-    fig.text(0.04, 0.875, "Jetson AGX Xavier at 25 W", fontsize=34, fontweight="bold", color=ink, va="center")
-    fig.text(0.04, 0.765, "LFM3 and Inkling-2-Mini decode throughput", fontsize=19, color=muted, va="center")
+    rounded = lambda x, y, w, h, **kw: P.FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.013", mutation_aspect=12.0 / 6.28, **kw)
 
-    x0, y0, tw, th, gap = 0.04, 0.15, 0.2933, 0.50, 0.02
-    for i, (model, val, what, note) in enumerate(tiles):
-        x = x0 + i * (tw + gap)
-        bg.add_patch(matplotlib.patches.FancyBboxPatch(
-            (x, y0), tw, th, boxstyle="round,pad=0,rounding_size=0.014",
-            facecolor=surface, edgecolor=border, linewidth=1.0, mutation_aspect=12.0 / 6.28))
-        pad = 0.022
-        fig.text(x + pad, y0 + th * 0.84, model, fontsize=18, fontweight="bold", color=accent, va="center")
-        t = fig.text(x + pad, y0 + th * 0.54, f"{val:.1f}", fontsize=50, fontweight="bold", color=ink, va="center")
-        ext = t.get_window_extent(fig.canvas.get_renderer())
-        fig.text(ext.x1 / fig.bbox.width + 0.008, y0 + th * 0.49, "tok/s", fontsize=19, color=muted, va="center")
-        fig.text(x + pad, y0 + th * 0.25, what, fontsize=15, fontweight="bold", color=ink, va="center")
-        fig.text(x + pad, y0 + th * 0.12, note, fontsize=12.5, color=muted, va="center")
+    fig.text(0.04, 0.87, "Jetson AGX Xavier at 25 W", fontsize=33, fontweight="bold", color=ink, va="center")
 
-    fig.text(0.04, 0.07, "Best of three CUDA stacks  ·  TensorFold v1.3.7  ·  measured 2026-12-04", fontsize=13, color=muted, va="center")
-    fig.savefig(CHARTS / "social.png", dpi=200)
+    _draw_xavier(fig.add_axes([0.035, 0.20, 0.28, 0.55], facecolor="none"))
+
+    x0, tw, th, gap, y_top = 0.335, 0.625, 0.255, 0.03, 0.495
+    for i, (model, variant, cells) in enumerate(rows):
+        y = y_top - i * (th + gap)
+        card = rounded(x0, y, tw, th, facecolor=panel, edgecolor=panel_edge, linewidth=1.0)
+        bg.add_patch(card)
+        edge = P.Rectangle((x0, y), 0.007, th, facecolor=board, edgecolor="none")
+        bg.add_patch(edge)
+        edge.set_clip_path(card)
+        t = fig.text(x0 + 0.027, y + th * 0.85, model, fontsize=16, fontweight="bold", color=lime, va="center")
+        fig.text(x_after(t, 0.011), y + th * 0.85, variant, fontsize=13.5, fontweight="bold", color=dim, va="center")
+        for j, (label, val, fmt, unit, note) in enumerate(cells):
+            cx = x0 + 0.027 + j * ((tw - 0.035) / 3)
+            fig.text(cx, y + th * 0.615, label, fontsize=12, fontweight="bold", color=soft, va="center")
+            t = fig.text(cx, y + th * 0.355, fmt.format(val), fontsize=31, fontweight="bold", color="white", va="center")
+            fig.text(x_after(t, 0.006), y + th * 0.32, unit, fontsize=13, color=dim, va="center")
+            fig.text(cx, y + th * 0.105, note, fontsize=11.5, color=dim, va="center")
+
+    # "Runs on" strip
+    by, bh = 0.05, 0.095
+    bg.add_patch(rounded(0.04, by, 0.92, bh, facecolor="#1c1e22", edgecolor=panel_edge, linewidth=1.0))
+    cy = by + bh / 2
+    t = fig.text(0.062, cy, "Runs on", fontsize=16, color=dim, va="center")
+    mark = _svg_wordmark(OMARCHY_LOGO)
+    (lx0, ly0), (lx1, ly1) = mark.vertices.min(axis=0), mark.vertices.max(axis=0)
+    lh = 0.052
+    lw = lh * 6.28 / 12.0 * (lx1 - lx0) / (ly1 - ly0)
+    lx = x_after(t, 0.016)
+    logo = fig.add_axes([lx, cy - lh / 2, lw, lh], facecolor="none")
+    logo.add_patch(P.PathPatch(mark, facecolor="white", edgecolor="none"))
+    logo.set_xlim(lx0, lx1)
+    logo.set_ylim(ly1, ly0)
+    logo.set_axis_off()
+    px = lx + lw
+    for item in (f"Kernel {kernel}", "nvdriver", "CUDA 13"):
+        bg.add_patch(P.Ellipse((px + 0.03, cy), 0.0055, 0.0055 * 12.0 / 6.28, facecolor=board, edgecolor="none"))
+        t = fig.text(px + 0.06, cy, item, fontsize=16.5, fontweight="bold", color="white", va="center")
+        px = x_after(t, 0.0)
+
+    fig.savefig(CHARTS / "social.png", dpi=200, facecolor=page)
     plt.close(fig)
 
 
