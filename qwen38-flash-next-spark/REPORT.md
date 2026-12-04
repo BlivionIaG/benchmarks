@@ -18,7 +18,7 @@
 | Deterministic tasks | TensorFold `FP4-Local` | 45/60 (75%) | Hibana Exact — 44/60 (73%) |
 | Fast-vs-Exact divergence | Hibana `--fast` MTP | 0.067 KLD · 92.1% argmax | Exact self-floor — 0.013 KLD |
 | Agentic, 6 turns @ c=8 | Hibana `--fast` + SSD | 71.7 s | Hibana Exact — 92.8 s |
-| Vision, 1080p @ c=1 | Hibana Fast DFlash2 | 211 tok/s | TensorFold `FP4` — 119 |
+| Vision, 512² @ c=1 | Hibana Fast DFlash2 | 211 tok/s | TensorFold MLX-4bit — 119 |
 | KV pool, `TP=1` | Hibana `--fast` NVFP4 | 1.70M tok | TensorFold — 0.73M |
 
 ---
@@ -40,7 +40,7 @@
 
 ## 1. Bottom line
 
-- **Use Hibana `--fast` (`MTP`, `HIBANA_MAX_BATCH=8`, `HIBANA_VISION=1`, `HIBANA_SSD=1`)** for maximum TP=1 DGX Spark throughput (1.8× over Hibana Exact and 2.3× over TensorFold `v1.3.8` at c=8; 2.05× over Exact at c=1), peak prefill (3,745 tok/s at 64K), vision concurrency, and 5.7× faster multi-turn agentic coding. Expect a measured **quality trade-off**: 0.0673 nats truncated KLD vs Exact (+0.0541 excess over 0.0132 floor), 92.08% argmax agreement (96.5–97.2% on code/math/structured, 86.4–89.0% on multilingual/prose), and 42/60 (70.0%) vs 44/60 (73.3%) on deterministic reasoning tasks (`hib-fast-dflash2` recovers 44/60 via stricter `2:1.0` accept rule).
+- **Use Hibana `--fast` (`MTP`, `HIBANA_MAX_BATCH=8`, `HIBANA_VISION=1`, `HIBANA_SSD=1`)** for maximum TP=1 DGX Spark throughput (1.8× over Hibana Exact and 2.3× over TensorFold `v1.3.8` at c=8; 2.05× over Exact at c=1), peak prefill (3,745 tok/s at 64K), vision concurrency, and 5.7× faster multi-turn agentic coding. Expect a measured **quality trade-off** (the lossy gate labels it `undecided`, not equivalent): 0.0673 nats truncated KLD vs Exact (+0.0541 excess over 0.0132 floor), 92.08% argmax agreement (96.5–97.2% on code/math/structured, 86.4–89.0% on multilingual/prose), and 42/60 (70.0%) vs 44/60 (73.3%) on deterministic reasoning tasks (`hib-fast-dflash2` recovers 44/60 via stricter `2:1.0` accept rule).
 - **Use Hibana `--exact` (`MTP`, `HIBANA_MAX_BATCH=8`)** when you want **zero quality loss** (`NVFP4` experts + `FP8` trunk/KV, exact verification), 3.6K tok/s prefill, prefix caching + 200 GiB SSD spillover, and 179 tok/s (c=8) decode — or **TensorFold `v1.3.8` with `nvidia/Qwen3.8-Flash-Next-FP4-Local` + `TF_FLASHNEXT_KV_PAGES=256`** when exact TensorFold `stable` semantics and peak deterministic task accuracy (`45/60 = 75.0%`, 59/60 agreement with Hibana Exact) matter over prefill/prefix-cache speed (2.1K tok/s prefill, no prefix cache on `qwen4_exp` CUDA in `v1.3.8`).
 - **Within each engine:** TensorFold — take `FP4-Local` for quality and c=8 (45/60, 143 tok/s, 76 s load) and `MLX-4bit` only for single-stream latency (70 tok/s, 39/60, 222–235 s load). Drafter — `MTP` (`SPEC=8`, `w2` head) everywhere it fits; prefer `DFlash2` only for vision and sampled chat (182–211 tok/s vision c=1, 252 tok/s sampled chat c=8).
 
@@ -198,6 +198,8 @@ Run via `tools/lossy_gate.py --target flashnext --name fast-vs-exact --profile f
 | **`prose`** | 2,048 | 0.0801 | 0.0193 | `+0.0608 [+0.0540, +0.0683]` | 88.96% | 94.53% | `prose`: **+18.9%** |
 | **`multilingual`** | 4,096 | 0.1331 | 0.0211 | `+0.1120 [+0.1018, +0.1222]` | 86.35% | 93.82% | `multilingual`: **+19.5%** |
 | **ALL** | **13,222** | **0.0673** | **0.0132** | **`+0.0541 [+0.0472, +0.0609]`** | **92.08%** | **96.14%** | **`×2.111` (`3.127 -> 4.019` tok/rnd)** |
+
+**The gate's own verdict line is `undecided`:** single-stream speed clears its bar (`×2.111 [2.034, 2.193]`), but Layer-1 KL sits above the exact self-floor (`0.0673` vs `0.0132`, excess `+0.0541 [+0.0472, +0.0609]`) and argmax trails it (`92.08%` vs `96.14%`). Read that as a measured trade-off, not a pass — the gate will not call `fast` equivalent to `exact`.
 
 **Interpretation of Hibana `fast` Quality Loss:**
 1. **`fast` (`W3` QAD trunk + 3-bit experts + `MoE keep=4, 12:64` + `NVFP4 KV` + relaxed acceptance `3:2.0` / `s=0.5`)** achieves **2.111× single-stream speed** (`[2.034×, 2.193×]`), emitting 7.0–7.3% relaxed accepts in greedy decode.
