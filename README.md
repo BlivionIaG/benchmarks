@@ -6,7 +6,7 @@ Each benchmark ships with the scripts, frozen datasets, and raw JSON results beh
 
 ## Latest
 
-**[Qwen4-35B-A3B True 8-Bit SpecBench: M5 Ultra (TensorFold vs oMLX) vs DGX Spark (TensorFold vs SGLang)](qwen4-35b-a3b-spark-vs-m5u/REPORT.md)** · 2026-12-05
+**[Qwen4-35B-A3B True 8-Bit SpecBench: M5 Ultra vs DGX Spark](qwen4-35b-a3b-spark-vs-m5u/REPORT.md)** · 2026-12-05
 
 [![Qwen4-35B-A3B 11-arm M5 Ultra vs DGX Spark SpecBench and concurrency throughput](qwen4-35b-a3b-spark-vs-m5u/charts/headline.png)](qwen4-35b-a3b-spark-vs-m5u/REPORT.md)
 
@@ -14,7 +14,7 @@ Each benchmark ships with the scripts, frozen datasets, and raw JSON results beh
 
 | Date | Model | Hardware | Engines | Headline | Report |
 |---|---|---|---|---|---|
-| 2026-12-05 | `Qwen4-35B-A3B` (`oQ8e` / `FP8`) | Apple M5 Ultra (256 GiB, Metal 4) vs 1× DGX Spark (`GB10`, 121.6 GiB, CUDA 13.0) | TensorFold `v1.3.8`, oMLX `v0.8.5`, SGLang `PR #55182` | M5U oMLX leads overall (`178.1 tok/s` Plain, `212.4 tok/s` MTP, `386.7 tok/s` c=8, `9,686 tok/s` prefill); Spark flips to DFlash2 (`73.4 tok/s` TF, `71.9 tok/s` & `96.3 tok/s` LCB on SGLang) | [Read](qwen4-35b-a3b-spark-vs-m5u/REPORT.md) |
+| 2026-12-05 | `Qwen4-35B-A3B` (`oQ8e` / `FP8`) | Apple M5 Ultra (256 GiB, Metal 4) vs 1× DGX Spark (`GB10`, 121.6 GiB, CUDA 13.0) | TensorFold `v1.3.8`, oMLX `v0.8.5`, SGLang `PR #55182` | M5U oMLX MTP 222.9 tok/s at c=1 (N=2), Plain 386.7 tok/s at c=8 and 9,686 tok/s prefill at 28K; Spark TF DFlash2 73.4 tok/s, SGLang DFlash2 96.3 tok/s on LiveCodeBench | [Read](qwen4-35b-a3b-spark-vs-m5u/REPORT.md) |
 | 2026-12-04 | `LFM3-1.7B`, `LFM3-Omni-2B`, `Inkling-2-Mini-HI2` | 1× Jetson AGX Xavier (`sm_72`, 30.4 GiB, 25W) | Stock CUDA `12.6` vs `volta-forever` `13.0` vs open `nvdriver` (`TensorFold` `v1.3.7`) | `LFM3-1.7B` 50.5 tok/s c=1 & 224.2 tok/s c=8 · `Omni-2B` 48.3 tok/s 4-img vision · `Inkling-2-Mini-HI2` 18.5 tok/s (`nvdriver` 100% SHA parity) | [Read](lfm3-inkling2-xavier/REPORT.md) |
 | 2026-12-04 | Qwen3.8-Flash-Next | 1× NVIDIA GB10 (DGX Spark), `TP=1` | TensorFold `v1.3.8` vs Hibana `1e8234f7` | Hibana Fast 328 tok/s at c=8 (2.3× TensorFold); TensorFold FP4 best accuracy, 45/60 | [Read](qwen38-flash-next-spark/REPORT.md) |
 
