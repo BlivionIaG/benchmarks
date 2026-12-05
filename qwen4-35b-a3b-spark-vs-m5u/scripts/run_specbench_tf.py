@@ -41,6 +41,7 @@ def chat_stream(
     base_url: str,
     messages: list[dict[str, Any]],
     *,
+    model: str | None = None,
     max_tokens: int,
     temperature: float,
     top_p: float | None = None,
@@ -56,6 +57,8 @@ def chat_stream(
         "stream_options": {"include_usage": True},
         "temperature": temperature,
     }
+    if model is not None:
+        body["model"] = model
     if temperature > 0:
         if top_p is not None:
             body["top_p"] = top_p
@@ -95,7 +98,7 @@ def chat_stream(
                     finish_reason = c0["finish_reason"]
                 delta = c0.get("delta") or {}
                 c_txt = delta.get("content") or ""
-                r_txt = delta.get("reasoning_content") or ""
+                r_txt = delta.get("reasoning_content") or delta.get("reasoning") or ""
                 if c_txt or r_txt:
                     now = time.perf_counter()
                     if first_tok_t is None:
@@ -128,6 +131,11 @@ def chat_stream(
         else None
     )
     prefill_tps = (prompt_tokens / prefill_s) if prefill_s > 0 and prompt_tokens > 0 else None
+    client_prefill_tps = (
+        (prompt_tokens / ttft_s) if ttft_s > 0 and prompt_tokens > 0 else None
+    )
+    prompt_details = usage.get("prompt_tokens_details") or {}
+    cached_tokens = prompt_details.get("cached_tokens")
 
     full_content = "".join(content_parts)
     full_reasoning = "".join(reasoning_parts)
@@ -135,12 +143,14 @@ def chat_stream(
 
     res: dict[str, Any] = {
         "prompt_tokens": prompt_tokens,
+        "cached_tokens": cached_tokens,
         "completion_tokens": completion_tokens,
         "ttft_s": ttft_s,
         "decode_wall_s": decode_wall_s,
         "total_wall_s": total_wall_s,
         "prefill_seconds": prefill_s if prefill_s > 0 else None,
         "prefill_tok_s": prefill_tps,
+        "client_prefill_tok_s": client_prefill_tps,
         "server_decode_tok_s": float(server_tps) if server_tps is not None else None,
         "client_decode_tok_s": client_tps,
         "itl_p50_ms": percentile(chunk_itls_ms, 50),
@@ -160,16 +170,18 @@ def chat_stream(
     return res
 
 
-def warmup(base_url: str) -> None:
+def warmup(base_url: str, *, model: str | None = None) -> None:
     res = chat_stream(
         base_url,
         [{"role": "user", "content": "Reply with OK."}],
+        model=model,
         max_tokens=16,
         temperature=0.0,
     )
+    tps_show = res["server_decode_tok_s"] if res["server_decode_tok_s"] is not None else res["client_decode_tok_s"]
     print(
         f"[warmup] completion={res['completion_tokens']} ttft={res['ttft_s']:.3f}s "
-        f"server_tps={res['server_decode_tok_s']}",
+        f"tps={tps_show}",
         flush=True,
     )
 
@@ -179,6 +191,7 @@ def run_samples(
     samples: list[dict[str, Any]],
     *,
     label: str,
+    model: str | None = None,
     max_tokens: int,
     temperature: float,
     top_p: float | None = None,
@@ -200,6 +213,7 @@ def run_samples(
         r = chat_stream(
             base_url,
             msgs,
+            model=model,
             max_tokens=max_tokens,
             temperature=temperature,
             top_p=top_p,
@@ -213,10 +227,11 @@ def run_samples(
         if "target_tokens_hint" in s:
             r["target_tokens_hint"] = s["target_tokens_hint"]
         rows.append(r)
+        tps_show = r["server_decode_tok_s"] if r["server_decode_tok_s"] is not None else r["client_decode_tok_s"]
         print(
             f"[{label}] {idx+1}/{len(samples)} id={s['sample_id']} "
             f"pt={r['prompt_tokens']} ct={r['completion_tokens']} "
-            f"ttft={r['ttft_s']:.3f}s tps={r['server_decode_tok_s']} "
+            f"ttft={r['ttft_s']:.3f}s tps={tps_show} "
             f"tpr={r['tokens_per_round']}",
             flush=True,
         )
@@ -227,6 +242,8 @@ def run_concurrency(
     base_url: str,
     prompts: list[dict[str, Any]],
     levels: list[int],
+    *,
+    model: str | None = None,
     max_tokens: int = 512,
 ) -> list[dict[str, Any]]:
     results = []
@@ -238,6 +255,7 @@ def run_concurrency(
             r = chat_stream(
                 base_url,
                 sample["messages"],
+                model=model,
                 max_tokens=max_tokens,
                 temperature=0.0,
             )
@@ -251,7 +269,11 @@ def run_concurrency(
         wall_s = time.perf_counter() - t0
         total_comp = sum(r["completion_tokens"] for r in item_rows)
         total_prompt = sum(r["prompt_tokens"] for r in item_rows)
-        tps_vals = [r["server_decode_tok_s"] for r in item_rows if r["server_decode_tok_s"] is not None]
+        tps_vals = [
+            r["server_decode_tok_s"] if r["server_decode_tok_s"] is not None else r["client_decode_tok_s"]
+            for r in item_rows
+            if (r["server_decode_tok_s"] is not None or r["client_decode_tok_s"] is not None)
+        ]
         ttft_vals = [r["ttft_s"] for r in item_rows]
         tpr_vals = [r["tokens_per_round"] for r in item_rows if r["tokens_per_round"] is not None]
         agg = {
@@ -268,9 +290,10 @@ def run_concurrency(
             "items": item_rows,
         }
         results.append(agg)
+        per_show = f"{agg['mean_per_stream_tok_s']:.2f}" if agg["mean_per_stream_tok_s"] is not None else "None"
         print(
             f"[concurrency c={c}] wall={wall_s:.2f}s agg_tok_s={agg['aggregate_decode_tok_s']:.2f} "
-            f"per_stream={agg['mean_per_stream_tok_s']:.2f} ttft_mean={agg['mean_ttft_s']:.3f}s",
+            f"per_stream={per_show} ttft_mean={agg['mean_ttft_s']:.3f}s",
             flush=True,
         )
     return results
@@ -280,6 +303,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://127.0.0.1:8055")
     ap.add_argument("--arm", required=True)
+    ap.add_argument("--model", default=None)
     ap.add_argument("--dataset", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument(
@@ -292,13 +316,14 @@ def main() -> None:
     data = json.loads(Path(args.dataset).read_text(encoding="utf-8"))
     out: dict[str, Any] = {
         "arm": args.arm,
+        "model": args.model,
         "url": args.url,
         "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "dataset_meta": data.get("meta", {}),
         "metrics_before": fetch_metrics(args.url),
     }
 
-    warmup(args.url)
+    warmup(args.url, model=args.model)
     modes = (
         ["parity", "specbench-greedy", "specbench-card", "concurrency", "prefill"]
         if args.mode == "all"
@@ -307,7 +332,13 @@ def main() -> None:
 
     if "parity" in modes:
         out["parity"] = run_samples(
-            args.url, data["parity"], label="parity", max_tokens=256, temperature=0.0, include_full=True
+            args.url,
+            data["parity"],
+            label="parity",
+            model=args.model,
+            max_tokens=256,
+            temperature=0.0,
+            include_full=True,
         )
 
     if "specbench-greedy" in modes:
@@ -318,6 +349,7 @@ def main() -> None:
                     args.url,
                     data["suites"][suite_name],
                     label=f"specbench-greedy:{suite_name}",
+                    model=args.model,
                     max_tokens=1024,
                     temperature=0.0,
                 )
@@ -333,6 +365,7 @@ def main() -> None:
                     args.url,
                     data["suites"][suite_name][:lim],
                     label=f"specbench-card:{suite_name}",
+                    model=args.model,
                     max_tokens=1024,
                     temperature=1.0,
                     top_p=0.95,
@@ -344,7 +377,9 @@ def main() -> None:
 
     if "concurrency" in modes:
         conc_prompts = data["suites"]["coding"][:4] + data["suites"]["livecodebench"][:4]
-        out["concurrency"] = run_concurrency(args.url, conc_prompts, levels=[1, 4, 8], max_tokens=512)
+        out["concurrency"] = run_concurrency(
+            args.url, conc_prompts, levels=[1, 4, 8], model=args.model, max_tokens=512
+        )
 
     if "prefill" in modes:
         prefill_rows = []
@@ -353,6 +388,7 @@ def main() -> None:
                 args.url,
                 data["prefill"],
                 label=f"prefill-p{pass_idx}",
+                model=args.model,
                 max_tokens=128,
                 temperature=0.0,
                 salt_prefill=True,

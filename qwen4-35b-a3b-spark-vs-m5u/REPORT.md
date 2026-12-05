@@ -1,151 +1,191 @@
-# Qwen4-35B-A3B True 8-Bit SpecBench: Apple M5 Ultra (oQ8e) vs NVIDIA DGX Spark (FP8)
+# Qwen4-35B-A3B True 8-Bit SpecBench: M5 Ultra (TensorFold vs oMLX) vs DGX Spark (TensorFold vs SGLang)
 
-> **Benchmark scope & provenance.** Controlled 6-arm comparison of **Qwen4-35B-A3B** (`qwen4_moe`, 40 layers, 256 experts, top-8 routing) at true 8-bit precision across **Apple M5 Ultra** (30-core CPU, 64-core GPU, Metal 4, 256 GiB unified memory, macOS 27.0 build 26A428) running `mlx-community/Qwen4-35B-A3B-oQ8e-mtp` (`29cb24835d3c523ee1a1ebc70e29a33d450f61c0`, `8-bit, group 64`, 57.79 GiB weights) and **NVIDIA DGX Spark** (GB10, 121.63 GiB unified memory, driver 580.173.02, CUDA 13.0, Ubuntu 24.04.4 LTS) running `Qwen/Qwen4-35B-A3B-FP8` (`4d35041fcd017a5608bd83bb65388757919d029c`, BF16 trunk + FP8 block-128 experts + FP8 PLE, 56.05 GiB weights). Both hosts ran **TensorFold `tensorfold-native 1.3.8`** with `--context 65536 --prompt-cache-gib 0`, tokenizer files from `mlx-community/Qwen4-35B-A3B-6bit` (`019909c5435af1b764de1d342cfd710d1e90fbcb`), and `RadixArk/Qwen4-35B-A3B-Dflash2` (`cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7`) for DFlash2 arms. DGX Spark used ReleaseFast SM121 with Patch `0008` (`scripts/0008-flashnext-cuda-fp8-block128.patch`) plus `TF_FLASHNEXT_CHUNK_SOLO=16384` (and `TF_FLASHNEXT_PREFILL_MTP_LEAN=1` on MTP). Workload: frozen subset of `merveenoyan/specbench` (32 greedy prompts across `coding`, `livecodebench`, and `knowledge_work`, 16 matched `T=1.0` sampling prompts, 4 parity prompts, concurrency `c=1/4/8`, and cold prefill at `1,969 / 7,334 / 27,859` tokens). Raw artifacts live in [`results/`](./results/).
+> **Benchmark scope & credit:** Controlled 11-arm comparison of **Qwen4-35B-A3B** (`qwen4_moe`, 40 layers, `hidden_size=2048`, 256 routed experts `top_k=8` + 1 shared expert, native 1M context) at true 8-bit precision across **Apple M5 Ultra** (30-core CPU, 64-core GPU, Metal 4, 256 GiB unified memory, macOS 27.0 build 26A428) running `mlx-community/Qwen4-35B-A3B-oQ8e-mtp` (`29cb24835d3c523ee1a1ebc70e29a33d450f61c0`, `8-bit, group 64`, 57.79 GiB weights) and **NVIDIA DGX Spark** (GB10, 121.63 GiB unified memory, driver 580.173.02, CUDA 13.0, Ubuntu 24.04.4 LTS) running `Qwen/Qwen4-35B-A3B-FP8` (`4d35041fcd017a5608bd83bb65388757919d029c`, BF16 trunk + FP8 block-128 experts + FP8 PLE). Engines compared: **TensorFold `v1.3.8`** (Metal 4 on M5 Ultra; ReleaseFast SM121 + Patch `0008` on DGX Spark), **oMLX `v0.8.5`** (compiled custom Metal kernels on M5 Ultra), and **SGLang `PR #55182`** (`lmsysorg/sglang:qwen4`, `0.5.24.dev1+gcd1dc28` on DGX Spark). Prompt suites and [`charts/specbench_dashboard.png`](charts/specbench_dashboard.png) are powered by **[`merveenoyan/specbench`](https://github.com/merveenoyan/specbench)** (32 greedy prompts across `coding`, `livecodebench`, and `knowledge_work`, 16 matched `T=1.0` sampling prompts, 4 parity prompts, concurrency `c=1/4/8`, and two-pass cold prefill at `1,969 / 7,334 / 27,859` tokens). Raw artifacts live in [`results/`](./results/).
 
 ## TL;DR
 
-- **Apple M5 Ultra leads decode across every concurrency level, peaking with MTP at 141.9 tok/s single-stream (1.55x over Plain) and 218.9 tok/s aggregate at `c=8`.** Baseline `oQ8e` Plain already runs at 91.7 tok/s mean greedy decode (3x DGX Spark Plain's 31.2 tok/s).
-- **NVIDIA DGX Spark leads prompt prefill throughput at 4,084–4,530 tok/s (pass 2) vs 2,712–3,058 tok/s on M5 Ultra (1.33x–1.55x faster)**, cutting `27,859`-token time-to-first-token from 9.73–9.89 s down to 6.35–6.79 s.
-- **Speculative drafter winner inverts across architectures:** on M5 Ultra Metal, **MTP wins** single-stream (141.9 vs DFlash2's 119.8 tok/s) because DFlash2's `+9.17 ms` median round overhead outweighs its higher acceptance yield (`2.49` vs `2.25` tokens/round). On DGX Spark CUDA, **DFlash2 wins** single-stream (73.4 tok/s, **2.35x** vs Plain, peaking at 114.1 tok/s on LiveCodeBench) and `c=4` concurrency (`125.0` vs `117.0` agg tok/s), before **MTP retakes the lead at `c=8`** (`159.1` vs `139.9` agg tok/s).
-- **Exact intra-host parity across all three arms:** `Plain`, `MTP`, and `DFlash2` produced bit-for-bit identical `output_sha256` and server `token_sha256` across all 4 greedy parity prompts on M5 Ultra (4/4) and all 4 greedy parity prompts on DGX Spark (4/4).
+- **Apple M5 Ultra `oMLX v0.8.5` with compiled custom Metal kernels is the fastest overall stack by a wide margin:** **178.1 tok/s Plain** (1.94x TensorFold `oQ8e` Plain's 91.7 tok/s) and **212.4 tok/s Lightning MTP** (1.19x oMLX Plain, peaking at **221.6 tok/s** on LiveCodeBench), scaling to **386.7 tok/s aggregate at `c=8`** and **9,686 tok/s** (`2.88 s` TTFT) on a cold `27,859`-token prefill (`3.38x` TensorFold's `2,867 tok/s`). *Note: `oMLX v0.8.5` does not support DFlash2 on `qwen4_exp`, so only Plain and Lightning MTP arms exist.*
+- **Within TensorFold `v1.3.8`, M5 Ultra leads decode across all concurrency levels (`141.9 tok/s` MTP at `c=1`, `218.9 tok/s` at `c=8`), while DGX Spark leads TF prefill (`4,530 tok/s` vs `3,058 tok/s`).**
+- **On NVIDIA DGX Spark (`FP8`), TensorFold + Patch `0008` and SGLang `PR #55182` tie closely on Plain (`31.2` vs `32.2 tok/s`) and DFlash2 single-stream (`73.4` vs `71.9 tok/s`), while diverging by drafter and suite:** SGLang DFlash2 (`bs=8`) hits **96.3 tok/s** mean (**146.5 tok/s** prompt peak) on LiveCodeBench vs TensorFold DFlash2's **87.4 tok/s** (`114.1` peak), whereas TensorFold MTP beats SGLang MTP cleanly (**61.4** vs **45.6 tok/s** at `c=1`, **159.1** vs **147.7 tok/s** at `c=8`). SGLang `PR #55182` defaults to FP4 KV cache (`torch.float4_e2m1fn_x2`) and leads Spark prefill at **4,707 tok/s** (`5.92 s` on `27,859` tokens).
+- **Greedy parity (`4/4` prompts):** TensorFold (`3/3` on M5 Ultra, `3/3` on Spark) and oMLX (`2/2` on M5 Ultra) produce bit-for-bit identical `output_sha256` hashes between Plain and speculative decoding. SGLang `PR #55182` shows `0/4` exact SHA-256 matches across Plain, MTP, and DFlash2 (`10–231` shared leading characters before floating-point tie-breaks diverge across single-token decode vs batched target verify).
 
-![Headline Qwen4-35B-A3B M5 Ultra vs DGX Spark throughput](charts/headline.png)
+![Headline 11-arm Qwen4-35B-A3B throughput comparison](charts/headline.png)
 
 ## Contents
 
-1. [Benchmark Matrix & Quantization Architecture](#1-benchmark-matrix--quantization-architecture)
-2. [Greedy Parity & Cross-Quant Verification](#2-greedy-parity--cross-quant-verification)
-3. [Single-Stream SpecBench Throughput](#3-single-stream-specbench-throughput)
-4. [Speculation Economics: Acceptance Yield vs Round Latency](#4-speculation-economics-acceptance-yield-vs-round-latency)
-5. [Multi-Stream Concurrency Scaling (`c = 1, 4, 8`)](#5-multi-stream-concurrency-scaling-c--1-4-8)
-6. [Cold Prefill Scaling & Long-Context Decode](#6-cold-prefill-scaling--long-context-decode)
-7. [Greedy vs Model-Card Sampling (`T=1.0`, `top_p=0.95`)](#7-greedy-vs-model-card-sampling-t10-top_p095)
-8. [Reproducibility & Artifacts](#8-reproducibility--artifacts)
+1. [Benchmark Matrix & Engine Constraints](#1-benchmark-matrix--engine-constraints)
+2. [Official `merveenoyan/specbench` Dashboard](#2-official-merveenoyanspecbench-dashboard)
+3. [Greedy Parity & Cross-Engine Verification](#3-greedy-parity--cross-engine-verification)
+4. [Single-Stream SpecBench Throughput](#4-single-stream-specbench-throughput)
+5. [Speculation Economics: Acceptance Yield vs Round Latency](#5-speculation-economics-acceptance-yield-vs-round-latency)
+6. [Multi-Stream Concurrency Scaling (`c = 1, 4, 8`)](#6-multi-stream-concurrency-scaling-c--1-4-8)
+7. [Cold Prefill Scaling & Long-Context Decode](#7-cold-prefill-scaling--long-context-decode)
+8. [Greedy vs Model-Card Sampling (`T=1.0`, `top_p=0.95`)](#8-greedy-vs-model-card-sampling-t10-top_p095)
+9. [Reproducibility, Credit & Artifacts](#9-reproducibility-credit--artifacts)
 
 ---
 
-## 1. Benchmark Matrix & Quantization Architecture
+## 1. Benchmark Matrix & Engine Constraints
 
-| Arm ID | Host / Backend | Checkpoint & Weight Format | Draft Head / Model | Measured Weights | Startup Load Time |
+| Arm ID | Host / Engine | Weight Checkpoint & KV Format | Speculative Mode | Weight Footprint | Cold Load / Startup |
 | --- | --- | --- | --- | --- | --- |
-| `m5u-oq8-plain` | Apple M5 Ultra · Metal 4 | `Qwen4-35B-A3B-oQ8e-mtp` (`8-bit, group 64`) | Off (`--no-drafts`) | 57.79 GiB | 25.0 s |
-| `m5u-oq8-mtp` | Apple M5 Ultra · Metal 4 | `Qwen4-35B-A3B-oQ8e-mtp` (`8-bit, group 64`) | Built-in MTP (`bf16`) | 57.79 GiB | 8.5 s |
-| `m5u-oq8-dflash2` | Apple M5 Ultra · Metal 4 | `Qwen4-35B-A3B-oQ8e-mtp` (`8-bit, group 64`) | `RadixArk/Qwen4-35B-A3B-Dflash2` | 57.79 GiB + draft KV | 11.4 s |
-| `spark-fp8-plain` | NVIDIA DGX Spark · CUDA 13.0 | `Qwen/Qwen4-35B-A3B-FP8` (BF16 trunk + FP8 block128 experts/PLE) | Off (`--no-drafts`) | 56.05 GiB | 70.7 s |
-| `spark-fp8-mtp` | NVIDIA DGX Spark · CUDA 13.0 | `Qwen/Qwen4-35B-A3B-FP8` (BF16 trunk + FP8 block128 experts/PLE) | Built-in MTP (`bf16`) | 56.05 GiB + draft KV | 77.7 s |
-| `spark-fp8-dflash2` | NVIDIA DGX Spark · CUDA 13.0 | `Qwen/Qwen4-35B-A3B-FP8` (BF16 trunk + FP8 block128 experts/PLE) | `RadixArk/Qwen4-35B-A3B-Dflash2` | 56.05 GiB + draft KV | 78.2 s |
+| `m5u-oq8-plain` | M5 Ultra · TensorFold `v1.3.8` | `Qwen4-35B-A3B-oQ8e-mtp` (`8-bit, g64`) | Off (`--no-drafts`) | 57.79 GiB | 25.0 s |
+| `m5u-oq8-mtp` | M5 Ultra · TensorFold `v1.3.8` | `Qwen4-35B-A3B-oQ8e-mtp` (`8-bit, g64`) | Built-in MTP (`N<=3`) | 57.79 GiB | 8.5 s |
+| `m5u-oq8-dflash2` | M5 Ultra · TensorFold `v1.3.8` | `Qwen4-35B-A3B-oQ8e-mtp` (`8-bit, g64`) | `Qwen4-35B-A3B-Dflash2` (`N<=7`) | 57.79 GiB + draft KV | 11.4 s |
+| `m5u-omlx-oq8-plain` | M5 Ultra · oMLX `v0.8.5` | `Qwen4-35B-A3B-oQ8e-mtp` (`8-bit, g64`) | Off (`no_spec`) | 58.14 GiB (RSS) | 8.1 s |
+| `m5u-omlx-oq8-mtp` | M5 Ultra · oMLX `v0.8.5` | `Qwen4-35B-A3B-oQ8e-mtp` (`8-bit, g64`) | Lightning MTP (`N<=3`) | 58.14 GiB (RSS) | 6.4 s |
+| `spark-fp8-plain` | DGX Spark · TensorFold `v1.3.8` + P0008 | `Qwen4-35B-A3B-FP8` (BF16 trunk + FP8 b128) | Off (`--no-drafts`) | 56.05 GiB | 70.7 s |
+| `spark-fp8-mtp` | DGX Spark · TensorFold `v1.3.8` + P0008 | `Qwen4-35B-A3B-FP8` (BF16 trunk + FP8 b128) | Built-in MTP (`N<=3`) | 56.05 GiB + draft KV | 77.7 s |
+| `spark-fp8-dflash2` | DGX Spark · TensorFold `v1.3.8` + P0008 | `Qwen4-35B-A3B-FP8` (BF16 trunk + FP8 b128) | `Qwen4-35B-A3B-Dflash2` (`N<=7`) | 56.05 GiB + draft KV | 78.2 s |
+| `spark-sglang-fp8-plain` | DGX Spark · SGLang `PR #55182` | `Qwen4-35B-A3B-FP8`, FP4 KV default (`fp4_e4m3_block16`) | Off | 53.92 GiB weights | 215.2 s weights (+CUDA graphs) |
+| `spark-sglang-fp8-mtp` | DGX Spark · SGLang `PR #55182` | `Qwen4-35B-A3B-FP8`, FP4 KV default | `NEXTN` (`steps=3, topk=1, draft=4`) | 56.06 + 4.23 GiB weights | 212.5 s weights (+CUDA graphs) |
+| `spark-sglang-fp8-dflash2` | DGX Spark · SGLang `PR #55182` | `Qwen4-35B-A3B-FP8`, FP4 KV default | `DFLASH` (`Qwen4-35B-A3B-Dflash2`, `bs=8`) | 55.84 + 1.37 GiB weights | 201.6 s weights (+CUDA graphs) |
 
-Two engineering constraints shaped this matrix:
+Key configuration and methodology notes:
 
-1. **8-bit routed weight representation differences:** Apple M5 Ultra runs `oQ8e` (8-bit affine quantization, group size 64 with oMLX overrides), whereas DGX Spark runs `Qwen/Qwen4-35B-A3B-FP8` natively in `F8_E4M3` with `128x128` block `F32` `weight_scale_inv` scales for routed experts and FP8 per-layer embeddings (PLE), enabled on FlashNext CUDA via Patch `0008` (`scripts/0008-flashnext-cuda-fp8-block128.patch`). Both keep weights at ~56–58 GiB inside 121.63 GiB (Spark) and 256 GiB (M5 Ultra) unified memory without host offloading.
-2. **Shared external tokenizer:** Neither `oQ8e-mtp` nor `Qwen4-35B-A3B-FP8` ships `tokenizer.json` / `chat_template.jinja` in the hub snapshot; both hosts symlinked the exact tokenizer files from `mlx-community/Qwen4-35B-A3B-6bit` (`019909c`). Note also that `serve_m5u-oq8-dflash2.log` logs the string `MTP + copies, draft KV 10567680 bytes` when loading the external DFlash2 drafter on the Metal v1.1 binary, while DGX Spark explicitly prints `DFlash2 (<models>/Qwen4-35B-A3B-Dflash2) + copies, draft KV 10567680 bytes`.
+1. **Quantization formats & shared tokenizer:** M5 Ultra runs `oQ8e` (`8-bit`, group 64 with oMLX overrides), while DGX Spark runs `Qwen/Qwen4-35B-A3B-FP8` (`F8_E4M3` with `128x128` block `F32` `weight_scale_inv` for routed experts and FP8 PLE, added to TensorFold via [`scripts/0008-flashnext-cuda-fp8-block128.patch`](scripts/0008-flashnext-cuda-fp8-block128.patch)). Both checkpoints omit `tokenizer.json` / `chat_template.jinja`, so every engine uses the tokenizer files from `mlx-community/Qwen4-35B-A3B-6bit` (`019909c`).
+2. **oMLX `v0.8.5` custom Metal kernels & DFlash2 exclusion:** `m5u-omlx` ran with all five custom Metal kernels compiled (`attention`, `lowbit`, `oqh`, `quant_matmul`, `sparse_index` verified `available: true` in [`results/m5u_omlx_env.json`](results/m5u_omlx_env.json)), prompt caching disabled (`--no-cache --hot-cache-max-size 0`), `xgrammar 0.2.9`, `mlx 0.32.5`, and `mlx-lm 0.32.3.dev8`. Because `oMLX v0.8.5` runs `qwen4_exp` through `VLMBatchedEngine` without DFlash2 support, no `m5u-omlx-oq8-dflash2` arm exists.
+3. **SGLang `PR #55182` KV default & memory budget:** SGLang ran inside `lmsysorg/sglang:qwen4` checked out at `b69214f3` (`qwen4_exp_has_capture: true`, `torch 2.14.1+cu130`, `flashinfer 0.7.4`, `sgl_kernel 0.4.11`) with `--disable-radix-cache --context-length 65536 --qsa-indexer-dtype fp8_e4m3 --linear-attn-prefill-backend flashinfer --linear-attn-decode-backend flashinfer --mamba-ssm-dtype bfloat16`. SGLang `PR #55182` enables `kv_cache_dtype="fp4_e4m3_block16"` (`torch.float4_e2m1fn_x2`) and `ple_offload_embedding=True` by default, and speculative runs require `--mem-fraction-static 0.68` (initial `--mem-fraction-static 0.60` failed with `ValueError: Loaded weights leave no GPU memory for the KV cache` when loading target + 4.23 GiB MTP head inside 112.2 GiB available memory).
+4. **Timing definition:** TensorFold reports server-side decode timing in SSE metadata (`server_decode_tok_s`), matching client streaming within `<= 0.03 tok/s`. `oMLX` and `SGLang` do not emit per-request TensorFold decode-timing trailers, so their single-stream speeds use SSE client decode timing (`completion_tokens - 1` tokens / post-TTFT streaming window), matching TensorFold's client measurement path (`prefill_tok_s = prompt_tokens / ttft_s`, confirmed `cached_tokens == 0`).
 
 ---
 
-## 2. Greedy Parity & Cross-Quant Verification
+## 2. Official `merveenoyan/specbench` Dashboard
 
-Four deterministic 256-token prompts (`temperature=0`, `seed=1234`) verify that enabling MTP or DFlash2 never alters token outputs relative to Plain decoding on the same checkpoint:
+Below is the 4-panel dashboard generated directly by [`merveenoyan/specbench`](https://github.com/merveenoyan/specbench) (`speculation_benchmark.visualize.generate_visualizations`) from [`results/specbench_summary.json`](results/specbench_summary.json) via [`scripts/export_specbench_dashboard.py`](scripts/export_specbench_dashboard.py):
 
-| Prompt ID | M5 Ultra Exact (Plain = MTP = DFlash2) | M5U `output_sha256` (prefix) | M5U `token_sha256` (prefix) | DGX Spark Exact (Plain = MTP = DFlash2) | Spark `output_sha256` (prefix) | Spark `token_sha256` (prefix) | Cross-Quant Shared Text Prefix |
+![Official SpecBench dashboard rendered by merveenoyan/specbench](charts/specbench_dashboard.png)
+
+*(Chart rendered by `speculation_benchmark.visualize` from [`merveenoyan/specbench`](https://github.com/merveenoyan/specbench); speculative rows are paired with their host/engine Plain baseline and pooled over the `n=32` greedy SpecBench sweep.)*
+
+---
+
+## 3. Greedy Parity & Cross-Engine Verification
+
+Four deterministic 256-token prompts (`temperature=0`, `seed=1234`) verify whether enabling speculative decoding preserves exact token outputs against each engine's Plain baseline:
+
+| Prompt ID | M5U TF Exact (3/3) | M5U oMLX Exact (2/2) | Spark TF Exact (3/3) | Spark SGLang Exact (P=M=D) | SGLang P vs M / P vs D Prefix | M5U TF vs oMLX Prefix | Spark TF vs SGLang Prefix |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `parity-rust-csv` | Yes (3/3) | `96b7be33b19c` | `cd2454f748ee` | Yes (3/3) | `d1a24dc6fe05` | `8367cb155a11` | 125 / 1,072 chars |
-| `parity-dp-paths` | Yes (3/3) | `6cdbf61ce2b5` | `d8ff7993a809` | Yes (3/3) | `965bd28cbd05` | `2ce069bebb7b` | 206 / 1,037 chars |
-| `parity-sql-cte` | Yes (3/3) | `5cf4a2219bf2` | `6f6384625701` | Yes (3/3) | `dc80f83b61ed` | `b39aa10f34ae` | 137 / 986 chars |
-| `parity-essay` | Yes (3/3) | `f5a013a71292` | `44825e0c1d98` | Yes (3/3) | `a1a32e6f08c3` | `9b94a6fa132a` | 339 / 1,317 chars |
+| `parity-rust-csv` | Yes (`96b7be33`) | Yes (`5fbbe8bb`) | Yes (`d1a24dc6`) | **No** (`6fc8f92d` / `14cfd8ce` / `87be1a48`) | 154 / 154 chars | 382 chars (lstrip) | 125 chars |
+| `parity-dp-paths` | Yes (`6cdbf61c`) | Yes (`0715d625`) | Yes (`965bd28c`) | **No** (`386c3e6d` / `e4dd2144` / `d4835fd3`) | 231 / 231 chars | 150 chars (lstrip) | 150 chars |
+| `parity-sql-cte` | Yes (`5cf4a221`) | Yes (`21533fac`) | Yes (`dc80f83b`) | **No** (`3f2fa19a` / `b8f68224` / `99ddbf95`) | 10 / 145 chars | 414 chars (lstrip) | 137 chars |
+| `parity-essay` | Yes (`f5a013a7`) | Yes (`efd7b935`) | Yes (`a1a32e6f`) | **No** (`c09a72b7` / `808a73ca` / `d6c79c41`) | 114 / 114 chars | 114 chars (lstrip) | 204 chars |
 
-Cross-host outputs diverge solely after 125–339 identical leading characters due to expected numerical differences between group-64 affine 8-bit (`oQ8e`) and block-128 `F8_E4M3` (`FP8`) matrix kernels. Within each host, speculative verification guarantees 100% token identity across all three arms.
+- **TensorFold & oMLX maintain 100% intra-engine token identity** across speculative runs on every parity prompt (`M5U TF 3/3`, `M5U oMLX 2/2`, `Spark TF 3/3`). Note that oMLX strips the leading blank newline that TensorFold emits (`shared_prefix_lstrip_chars`: `114–414` chars).
+- **SGLang `PR #55182` does not preserve bitwise greedy determinism between Plain (`num_tokens=1`) and batched target-verify (`num_tokens=4` or `8`):** all three arms generate fluent, identical prefixes for `114–231` characters (save `10` chars on `parity-sql-cte` Plain vs MTP: `"We need a recursive CTE..."` vs `"We need a PostgreSQL query..."`) before FP8/FP4-KV CUDA kernel accumulation order flips a near-tied argmax.
 
 ---
 
-## 3. Single-Stream SpecBench Throughput
+## 4. Single-Stream SpecBench Throughput
 
-Across all 32 frozen `merveenoyan/specbench` greedy prompts (`31,776` total input tokens; `27,409` generated tokens on M5 Ultra `oQ8e`; `26,569` generated tokens on DGX Spark `FP8`):
+Across the 32 frozen `merveenoyan/specbench` greedy prompts (`31,776` total input tokens; `27,409` output tokens on M5U TF, `26,773` on M5U oMLX, `26,569` on Spark TF, and `26,534–27,542` on Spark SGLang):
 
-| Arm | Overall Mean Decode | Overall Weighted Decode | Median Decode | Speedup vs Host Plain | Coding (`n=12`) | LiveCodeBench (`n=12`) | Knowledge Work (`n=8`) | Overall Mean TTFT |
+| Arm | Mean Decode | Weighted Decode | Median Decode | Speedup vs Host Engine Plain | Coding (`n=12`) | LiveCodeBench (`n=12`) | Knowledge Work (`n=8`) | Mean TTFT |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `m5u-oq8-plain` | 91.67 tok/s | 91.56 tok/s | 92.36 tok/s | 1.00x | 89.43 tok/s | 92.86 tok/s | 93.24 tok/s | 0.661 s |
-| `m5u-oq8-mtp` | **141.94 tok/s** | **140.01 tok/s** | **140.04 tok/s** | **1.55x** | **138.39 tok/s** | **146.30 tok/s** | **140.75 tok/s** | 0.372 s |
+| `m5u-oq8-mtp` | 141.94 tok/s | 140.01 tok/s | 140.04 tok/s | 1.55x | 138.39 tok/s | 146.30 tok/s | 140.75 tok/s | 0.372 s |
 | `m5u-oq8-dflash2` | 119.76 tok/s | 114.32 tok/s | 119.63 tok/s | 1.31x | 103.47 tok/s | 132.38 tok/s | 125.28 tok/s | 0.662 s |
+| `m5u-omlx-oq8-plain` | 178.08 tok/s | 178.01 tok/s | 183.13 tok/s | 1.00x | 183.42 tok/s | 178.84 tok/s | 168.95 tok/s | 0.280 s |
+| `m5u-omlx-oq8-mtp` | **212.44 tok/s** | **210.33 tok/s** | **209.69 tok/s** | **1.19x** | **211.62 tok/s** | **221.56 tok/s** | **199.97 tok/s** | **0.155 s** |
 | `spark-fp8-plain` | 31.20 tok/s | 31.21 tok/s | 31.20 tok/s | 1.00x | 31.27 tok/s | 31.29 tok/s | 30.95 tok/s | **0.312 s** |
 | `spark-fp8-mtp` | 61.43 tok/s | 60.00 tok/s | 60.98 tok/s | 1.97x | 58.27 tok/s | 64.59 tok/s | 61.42 tok/s | 0.319 s |
-| `spark-fp8-dflash2` | **73.38 tok/s** | **68.06 tok/s** | **67.84 tok/s** | **2.35x** | **62.06 tok/s** | **87.38 tok/s** | **69.36 tok/s** | 0.330 s |
+| `spark-fp8-dflash2` | **73.38 tok/s** | **68.06 tok/s** | **67.84 tok/s** | **2.35x** | **62.06 tok/s** | 87.38 tok/s | **69.36 tok/s** | 0.330 s |
+| `spark-sglang-fp8-plain` | 32.17 tok/s | 32.15 tok/s | 32.31 tok/s | 1.00x | 32.34 tok/s | 32.34 tok/s | 31.66 tok/s | 0.340 s |
+| `spark-sglang-fp8-mtp` | 45.57 tok/s | 44.11 tok/s | 44.60 tok/s | 1.42x | 43.58 tok/s | 47.98 tok/s | 44.93 tok/s | 0.694 s |
+| `spark-sglang-fp8-dflash2` | 71.86 tok/s | 61.21 tok/s | 59.96 tok/s | 2.23x | 55.12 tok/s | **96.27 tok/s** | 60.34 tok/s | 0.350 s |
 
-![SpecBench greedy decode by task suite](charts/specbench_suites.png)
+![SpecBench greedy decode throughput across Coding, LiveCodeBench, and Knowledge Work](charts/specbench_suites.png)
 
-Key takeaways from the 3-suite breakdown:
+Four clear engine behaviors jump out:
 
-- **Unified memory bandwidth governs Plain decode:** M5 Ultra's higher memory bandwidth drives baseline Plain decoding at 89.4–93.2 tok/s across suites vs DGX Spark's tightly clustered 31.0–31.3 tok/s (2.94x ratio on `oQ8e` vs `FP8`).
-- **LiveCodeBench unlocks peak speculative gains on both hosts:** Competitive programming syntax yields higher structured lookahead acceptance, pushing `m5u-oq8-mtp` to 146.30 tok/s (peaking past 160 tok/s on individual prompts) and `spark-fp8-dflash2` to 87.38 tok/s mean (2.79x over Spark Plain, peaking at 114.07 tok/s on `abc387_a`).
-- **Agentic Coding prompts throttle DFlash2 on Metal more than CUDA:** Tool-use / multi-step coding (`coding`, `n=12`) lowers `m5u-oq8-dflash2` to 103.47 tok/s (1.16x vs Plain), while `spark-fp8-dflash2` still doubles Spark Plain at 62.06 tok/s (1.98x).
+- **oMLX `v0.8.5` custom Metal NAX kernels nearly double TensorFold on M5 Ultra:** oMLX Plain hits **178.08 tok/s** (`1.94x` TensorFold Plain's `91.67 tok/s`) and **183.42 tok/s** on Coding alone, while Lightning MTP lifts overall mean decode to **212.44 tok/s** (and **221.56 tok/s** on LiveCodeBench, peaking at `248.3 tok/s`).
+- **On DGX Spark, TensorFold `v1.3.8` wins Coding, Knowledge Work, weighted decode, and MTP; SGLang `PR #55182` wins Plain slightly and spikes highest on LiveCodeBench DFlash2:**
+  - `spark-fp8-dflash2` leads overall mean (`73.38` vs `71.86 tok/s`), median (`67.84` vs `59.96 tok/s`), and weighted decode (`68.06` vs `61.21 tok/s`) because TensorFold outperforms SGLang on Coding (`62.06` vs `55.12 tok/s`) and Knowledge Work (`69.36` vs `60.34 tok/s`).
+  - Conversely, `spark-sglang-fp8-dflash2` hits **96.27 tok/s** mean on LiveCodeBench (peaking at **146.5 tok/s** on `abc388_a` and `133.9 tok/s` on `abc387_a`, averaging `4.09` tokens/round!) vs TensorFold's `87.38 tok/s`.
+  - Under **MTP**, TensorFold beats SGLang by **1.35x** (`61.43` vs `45.57 tok/s`), despite SGLang logging higher tokens/round (`2.48` vs `2.37`), because SGLang `NEXTN` runs 3 separate draft-decode steps plus a `29 ms` verify/overhead cadence (`55.53 ms` SSE ITL vs TensorFold's `37.43 ms`).
 
 ---
 
-## 4. Speculation Economics: Acceptance Yield vs Round Latency
+## 5. Speculation Economics: Acceptance Yield vs Round Latency
 
-Why does **MTP win on Apple M5 Ultra** while **DFlash2 wins on NVIDIA DGX Spark** even though DFlash2 achieves higher tokens-per-round on *both* systems? Inter-token / per-round latency (`itl_p50_ms`) explains the inversion directly:
+Acceptance metrics below come directly from SSE speculative metadata on TensorFold (`n=32`), 1-to-1 `MTP[uid]` log records on `oMLX` (`n=32`), and 1-to-1 aligned `bs=1` `Decode batch` log snapshots on `SGLang` (`30/32` greedy prompts for MTP, `29/32` for DFlash2; fast `<32`-token replies finished between 2-second log ticks):
 
-| Arm | Total Drafted | Total Accepted | Token Acceptance Rate (`accepted / drafted`) | Mean Tokens / Round (`coding / LCB / KW`) | Overall Mean Tokens / Round | Mean Round `itl_p50` | Round Cost Overhead vs Plain |
+| Arm | Drafted Tokens | Accepted Tokens | Token Acceptance (`accepted / drafted`) | Suite Tokens / Round (`coding / LCB / KW`) | Overall Mean Tokens / Round | Stream `itl_p50` | Timing Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `m5u-oq8-plain` | 0 | 0 | — | 1.00 / 1.01 / 1.00 | 1.004 | 10.84 ms | baseline |
-| `m5u-oq8-mtp` | 26,034 | 15,022 | 57.70% | 2.20 / 2.23 / 2.36 | 2.250 | 14.94 ms | +4.10 ms (+37.8%) |
-| `m5u-oq8-dflash2` | 28,208 | 15,677 | 55.58% | 2.14 / 2.71 / 2.70 | 2.494 | 20.01 ms | +9.17 ms (+84.6%) |
-| `spark-fp8-plain` | 0 | 0 | — | 1.00 / 1.01 / 1.00 | 1.004 | 31.92 ms | baseline |
-| `spark-fp8-mtp` | 23,926 | 14,847 | 62.05% | 2.18 / 2.51 / 2.43 | 2.366 | 37.43 ms | +5.51 ms (+17.3%) |
-| `spark-fp8-dflash2` | 40,764 | 17,342 | 42.54% | 2.58 / 3.76 / 3.12 | **3.154** | 41.99 ms | +10.07 ms (+31.5%) |
+| `m5u-oq8-plain` | 0 | 0 | — | 1.00 / 1.01 / 1.00 | 1.004 | 10.84 ms | 1 token per step |
+| `m5u-oq8-mtp` | 26,034 | 15,022 | 57.70% | 2.20 / 2.23 / 2.36 | 2.250 | 14.94 ms | `+4.10 ms` round overhead vs Plain |
+| `m5u-oq8-dflash2` | 28,208 | 15,677 | 55.58% | 2.14 / 2.71 / 2.70 | 2.494 | 20.01 ms | `+9.17 ms` round overhead vs Plain |
+| `m5u-omlx-oq8-plain` | 0 | 0 | — | — | — | 103.70 ms | SSE chunked (~18 tok / flush) |
+| `m5u-omlx-oq8-mtp` | 19,462 | 13,781 | **70.81%** | 2.04 / 2.31 / 2.44 | 2.239 | 101.91 ms | SSE chunked; `MTP[uid]` exact counts |
+| `spark-fp8-plain` | 0 | 0 | — | 1.00 / 1.01 / 1.00 | 1.004 | 31.92 ms | 1 token per step |
+| `spark-fp8-mtp` | 23,926 | 14,847 | 62.05% | 2.18 / 2.51 / 2.43 | 2.366 | 37.43 ms | `+5.51 ms` round overhead vs Plain |
+| `spark-fp8-dflash2` | 40,764 | 17,342 | 42.54% | 2.58 / 3.76 / 3.12 | 3.154 | 41.99 ms | `+10.07 ms` round overhead vs Plain |
+| `spark-sglang-fp8-plain` | 0 | 0 | — | — | — | 31.09 ms | FlashInfer verify/decode |
+| `spark-sglang-fp8-mtp` | 32,409 | 15,682 | 48.39% | 2.37 / 2.55 / 2.56 | 2.483 | 55.53 ms | `steps=3` fixed per round (`1+3` tokens) |
+| `spark-sglang-fp8-dflash2` | 57,729 | 18,444 | 31.95% | 2.87 / **4.09** / 3.35 | **3.422** | 52.63 ms | `block_size=8` (`1+7` tokens) |
 
-![Speculation acceptance yield vs decode speed scatter](charts/speculation_acceptance.png)
+![Speculation acceptance yield vs decode speed scatter across all SpecBench greedy prompts](charts/speculation_acceptance.png)
 
-Notice two structural effects in the scatter and table:
+Why each engine lands where it does on the scatter plot:
 
-1. **Draft cost vs target step duration:** DFlash2 adds roughly `9.2–10.1 ms` per round on both GPUs (`+9.17 ms` on Metal, `+10.07 ms` on CUDA), while the lightweight MTP head adds `4.10–5.51 ms`. Because M5 Ultra's target verify step is only `10.84 ms`, an extra `9.17 ms` nearly doubles round time (`+84.6%`), requiring well above ~2.7–3.0 tokens/round just to break even with MTP's `14.94 ms` loop. On DGX Spark (`31.92 ms` base round), `+10.07 ms` is only a `+31.5%` surcharge relative to Plain and `+12.2%` relative to MTP (`37.43 ms`), which DFlash2's `+33.3%` higher yield (`3.154` vs `2.366` tokens/round) readily overcomes.
-2. **Longer block drafting on Spark DFlash2 (`40,764` drafted tokens):** Notice Spark DFlash2 proposed `40,764` tokens across `26,569` outputs (`42.54%` token-level hit rate) while hitting `3.756` tokens/round on LiveCodeBench (`4.79` tokens/round on `abc387_a`), capturing larger contiguous code spans than M5 Ultra's DFlash2 schedule (`28,208` drafted, `2.494` tokens/round).
-
----
-
-## 5. Multi-Stream Concurrency Scaling (`c = 1, 4, 8`)
-
-Eight coding prompts (3,640 generated tokens on M5 Ultra; 3,620 on DGX Spark) were executed at `c = 1`, `c = 4`, and `c = 8` concurrent requests:
-
-| Arm | `c=1` Agg / Per-Stream | `c=4` Agg / Per-Stream | `c=8` Agg / Per-Stream | `c=1` Mean / P95 TTFT | `c=4` Mean / P95 TTFT | `c=8` Mean / P95 TTFT | Mean Tokens/Round (`c=1 / 4 / 8`) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `m5u-oq8-plain` | 96.26 / 98.93 tok/s | **208.59 / 58.83 tok/s** | 216.51 / 30.17 tok/s | 0.137 / 0.163 s | 0.365 / 0.617 s | **0.731 / 1.260 s** | 1.00 / 1.00 / 1.00 |
-| `m5u-oq8-mtp` | **140.24 / 149.26 tok/s** | 184.66 / 55.06 tok/s | **218.89 / 32.82 tok/s** | 0.143 / 0.169 s | 0.348 / 0.663 s | 0.769 / 1.336 s | 2.32 / 1.46 / 1.90 |
-| `m5u-oq8-dflash2` | 125.86 / 138.18 tok/s | 174.12 / 52.16 tok/s | 185.59 / 28.74 tok/s | 0.154 / 0.183 s | **0.325 / 0.714 s** | 0.830 / 1.461 s | 2.72 / 1.49 / 1.49 |
-| `spark-fp8-plain` | 31.43 / 31.75 tok/s | 78.00 / 21.84 tok/s | 110.64 / 15.58 tok/s | 0.181 / 0.194 s | 0.461 / 0.724 s | 0.941 / 1.442 s | 1.00 / 1.00 / 1.00 |
-| `spark-fp8-mtp` | 57.96 / 60.38 tok/s | 116.97 / 36.02 tok/s | **159.14 / 24.07 tok/s** | 0.190 / 0.207 s | 0.439 / 0.808 s | 1.027 / 1.604 s | 2.28 / 2.28 / 2.28 |
-| `spark-fp8-dflash2` | **65.93 / 74.18 tok/s** | **124.99 / 43.05 tok/s** | 139.95 / 24.86 tok/s | 0.202 / 0.220 s | 0.470 / 0.866 s | 1.084 / 1.699 s | 3.09 / 2.82 / 2.06 |
-
-![Multi-stream concurrency scaling c=1,4,8](charts/concurrency_scaling.png)
-
-Concurrency reveals three distinct scaling behaviors:
-
-- **DGX Spark keeps scaling smoothly from `c=1` to `c=8`:** Because a 3B-active MoE (`top_k=8` out of 256 experts) leaves Tensor Core capacity under-utilized at `c=1`, `spark-fp8-plain` scales **3.52x** from `c=1` (31.43 tok/s) to `c=8` (110.64 tok/s). Speculation multiplies that further, with `spark-fp8-mtp` sustaining **2.28 tokens/round** cleanly across `c=1`, `c=4`, and `c=8` to reach **159.14 agg tok/s** (`1.44x` Spark Plain at `c=8`). By contrast, `spark-fp8-dflash2` drops from 3.09 to 2.06 tokens/round at `c=8`, falling behind MTP (`139.95` vs `159.14 tok/s`).
-- **M5 Ultra Plain catches drafted arms at `c=4`:** At `c=4`, `m5u-oq8-plain` hits **208.59 agg tok/s** cleanly without speculation verify batches (`208.59` vs MTP's `184.66` where batch-4 `TPR` dips to `1.457`), while at `c=8` `m5u-oq8-mtp` edges back ahead slightly (`218.89` vs `216.51` tok/s, `32.82` vs `30.17` per-stream).
-- **Sub-second mean TTFT even at `c=8` on M5 Ultra:** Mean TTFT stays under 0.83 s on M5 Ultra at `c=8` (`0.73–0.83 s`, P95 `1.26–1.46 s`), vs `0.94–1.08 s` mean (`1.44–1.70 s` P95) on DGX Spark.
+1. **Draft cost vs base step time:** On M5 Ultra Metal, TensorFold's base round takes `10.84 ms`, so DFlash2's `+9.17 ms` round overhead (`+84.6%`) outpaces its higher yield (`2.494` vs `2.250`), letting MTP win easily (`141.9` vs `119.8 tok/s`). In `oMLX v0.8.5`, even faster custom Metal kernels push Plain to `178.1 tok/s` (`~5.6 ms` effective token latency) and Lightning MTP achieves a `70.81%` token hit rate (`2.239` tok/cycle), giving a clean `+19.3%` boost to `212.4 tok/s`.
+2. **DGX Spark CUDA inversion + SGLang MTP vs DFlash2 split:** On DGX Spark (`~31–32 ms` Plain step), TensorFold DFlash2 adds only `+10.07 ms` (`+31.5%`) to harvest `3.154` tokens/round, jumping `2.35x` to `73.4 tok/s`. SGLang `DFLASH` drafts full 7-token blocks every step (`3.422` tokens/round across matched decode snapshots, **`4.086` on LiveCodeBench**), turning block verification into `96.27 tok/s` on LiveCodeBench even though heavier `Coding` misses lower `mean` slightly (`71.86` vs `73.38 tok/s`). Conversely, SGLang's `NEXTN` MTP loop incurs ~`55.5 ms` per 3-step round vs TensorFold's `37.4 ms` adaptive MTP loop, explaining why TensorFold MTP (`61.4 tok/s`) outperforms SGLang MTP (`45.6 tok/s`).
+3. **Note on SSE `itl_p50`:** oMLX batches ~18–21 tokens per SSE flush (`~102–104 ms` per HTTP chunk) rather than flushing per verify cycle, so `itl_p50` reflects chunk flush cadence rather than decode latency.
 
 ---
 
-## 6. Cold Prefill Scaling & Long-Context Decode
+## 6. Multi-Stream Concurrency Scaling (`c = 1, 4, 8`)
 
-Each cold-prefill payload (`1,969`, `7,334`, and `27,859` tokens, 128 output tokens) ran twice (`Pass 1` cold kernel warmup + `Pass 2` warm kernels) with prompt cache disabled (`--prompt-cache-gib 0`):
+Eight coding prompts ran concurrently at `c = 1`, `c = 4`, and `c = 8` (`3,620–3,640` output tokens on TensorFold; `3,055–3,624` output tokens across oMLX and SGLang where minor coding early-EOS lengths differed):
 
-| Arm | Pass 2 `1,969` tok Prefill (s / tok/s) | Pass 2 `7,334` tok Prefill (s / tok/s) | Pass 2 `27,859` tok Prefill (s / tok/s) | Post-Prefill Decode `2K / 8K / 28K` | Pass 1 `27,859` tok Prefill (s / tok/s) |
+| Arm | `c=1` Agg / Per-Stream | `c=4` Agg / Per-Stream | `c=8` Agg / Per-Stream | `c=1` Mean / P95 TTFT | `c=4` Mean / P95 TTFT | `c=8` Mean / P95 TTFT |
+| --- | --- | --- | --- | --- | --- | --- |
+| `m5u-oq8-plain` | 96.26 / 98.93 tok/s | 208.59 / 58.83 tok/s | 216.51 / 30.17 tok/s | 0.137 / 0.163 s | 0.365 / 0.617 s | 0.731 / 1.260 s |
+| `m5u-oq8-mtp` | 140.24 / 149.26 tok/s | 184.66 / 55.06 tok/s | 218.89 / 32.82 tok/s | 0.143 / 0.169 s | 0.348 / 0.663 s | 0.769 / 1.336 s |
+| `m5u-oq8-dflash2` | 125.86 / 138.18 tok/s | 174.12 / 52.16 tok/s | 185.59 / 28.74 tok/s | 0.154 / 0.183 s | **0.325** / 0.714 s | 0.830 / 1.461 s |
+| `m5u-omlx-oq8-plain` | 177.19 / 182.94 tok/s | **284.84 / 95.54 tok/s** | **386.66 / 60.39 tok/s** | 0.093 / 0.100 s | 0.584 / 1.428 s | 0.774 / 1.462 s |
+| `m5u-omlx-oq8-mtp` | **210.13 / 219.54 tok/s** | 258.51 / 87.71 tok/s | 348.79 / 50.77 tok/s | **0.091 / 0.099 s** | 0.553 / 1.293 s | **0.553 / 0.882 s** |
+| `spark-fp8-plain` | 31.43 / 31.75 tok/s | 78.00 / 21.84 tok/s | 110.64 / 15.58 tok/s | 0.181 / 0.194 s | 0.461 / 0.724 s | 0.941 / 1.442 s |
+| `spark-fp8-mtp` | 57.96 / 60.38 tok/s | 116.97 / 36.02 tok/s | **159.14** / 24.07 tok/s | 0.190 / 0.207 s | 0.439 / 0.808 s | 1.027 / 1.604 s |
+| `spark-fp8-dflash2` | **65.93 / 74.18 tok/s** | **124.99 / 43.05 tok/s** | 139.95 / 24.86 tok/s | 0.202 / 0.220 s | 0.470 / 0.866 s | 1.084 / 1.699 s |
+| `spark-sglang-fp8-plain` | 32.16 / 32.51 tok/s | 85.28 / 24.89 tok/s | 124.89 / 18.20 tok/s | 0.176 / 0.200 s | **0.353 / 0.447 s** | 0.679 / 0.704 s |
+| `spark-sglang-fp8-mtp` | 43.53 / 45.70 tok/s | 96.29 / 31.96 tok/s | 147.70 / 23.10 tok/s | 0.214 / 0.262 s | 0.494 / 0.665 s | 0.647 / **0.697 s** |
+| `spark-sglang-fp8-dflash2` | 60.74 / 74.14 tok/s | 106.91 / 44.49 tok/s | 145.35 / **30.99 tok/s** | 0.206 / 0.234 s | 0.384 / 0.457 s | **0.640** / 0.702 s |
+
+![Multi-stream concurrency scaling across aggregate throughput, per-stream decode, and TTFT](charts/concurrency_scaling.png)
+
+- **oMLX Plain overtakes MTP by `c=4` and dominates `c=8` at `386.66 tok/s`:** Just as TensorFold M5U Plain surpasses TensorFold MTP at `c=4` (`208.59` vs `184.66`), `m5u-omlx-oq8-plain` pulls ahead of `m5u-omlx-oq8-mtp` cleanly at `c=4` (`284.84` vs `258.51 tok/s`) and climbs to **386.66 tok/s** aggregate (**60.39 tok/s** per stream) at `c=8` without draft-verification contention.
+- **On DGX Spark `c=8`, TensorFold wins absolute aggregate (`159.14 tok/s` MTP), while SGLang wins Plain (`124.89` vs `110.64`), DFlash2 per-stream (`30.99 tok/s`), and tail TTFT (`0.70 s` P95 vs `1.44–1.70 s`):** Notice also that `spark-sglang-fp8-dflash2` matches `spark-fp8-dflash2` almost identically at `c=1` (`74.14` vs `74.18` per-stream) and surpasses it at `c=8` (`145.35` vs `139.95` agg, `30.99` vs `24.86` per-stream), while SGLang's continuous batching holds `c=8` P95 TTFT flat near `0.70 s` across all three SGLang arms.
+
+---
+
+## 7. Cold Prefill Scaling & Long-Context Decode
+
+Two passes (`Pass 1` kernel warmup + `Pass 2` steady warm-kernel run) at `1,969`, `7,334`, and `27,859` input tokens (`128` output tokens, prompt cache disabled, verified `cached_tokens == 0`):
+
+| Arm | Pass 2 `1,969` tok Prefill | Pass 2 `7,334` tok Prefill | Pass 2 `27,859` tok Prefill | Post-Prefill Decode `2K / 8K / 28K` | Pass 1 `27,859` tok Prefill |
 | --- | --- | --- | --- | --- | --- |
-| `m5u-oq8-plain` | 0.644 s / 3,058.0 tok/s | 2.497 s / 2,937.5 tok/s | 9.718 s / 2,866.7 tok/s | 95.05 / 94.72 / 94.72 tok/s | 12.263 s / 2,271.8 tok/s |
-| `m5u-oq8-mtp` | 0.661 s / 2,979.4 tok/s | 2.552 s / 2,874.2 tok/s | 9.888 s / 2,817.4 tok/s | **154.10 / 137.03 / 136.13 tok/s** | 9.972 s / 2,793.7 tok/s |
-| `m5u-oq8-dflash2` | 0.726 s / 2,711.9 tok/s | 2.633 s / 2,785.1 tok/s | 9.858 s / 2,826.0 tok/s | 124.84 / 107.86 / 114.40 tok/s | 11.819 s / 2,357.2 tok/s |
-| `spark-fp8-plain` | **0.482 s / 4,083.6 tok/s** | **1.619 s / 4,530.4 tok/s** | **6.334 s / 4,398.4 tok/s** | 31.07 / 31.07 / 30.79 tok/s | **6.393 s / 4,357.9 tok/s** |
-| `spark-fp8-mtp` | 0.494 s / 3,982.3 tok/s | 1.649 s / 4,448.5 tok/s | 6.675 s / 4,173.9 tok/s | 58.51 / 57.13 / 59.94 tok/s | 6.689 s / 4,164.7 tok/s |
-| `spark-fp8-dflash2` | 0.508 s / 3,879.1 tok/s | 1.701 s / 4,310.4 tok/s | 6.775 s / 4,111.7 tok/s | 61.82 / 59.35 / 69.08 tok/s | 6.984 s / 3,988.9 tok/s |
+| `m5u-oq8-plain` | 0.645 s / 3,058.0 tok/s | 2.499 s / 2,937.5 tok/s | 9.725 s / 2,866.7 tok/s | 95.05 / 94.72 / 94.72 tok/s | 12.269 s / 2,271.8 tok/s |
+| `m5u-oq8-mtp` | 0.662 s / 2,979.4 tok/s | 2.554 s / 2,874.2 tok/s | 9.894 s / 2,817.4 tok/s | 154.10 / 137.03 / 136.13 tok/s | 9.979 s / 2,793.7 tok/s |
+| `m5u-oq8-dflash2` | 0.727 s / 2,711.9 tok/s | 2.635 s / 2,785.1 tok/s | 9.864 s / 2,826.0 tok/s | 124.84 / 107.86 / 114.40 tok/s | 11.825 s / 2,357.2 tok/s |
+| `m5u-omlx-oq8-plain` | **0.232 s / 8,502.4 tok/s** | **0.756 s / 9,706.4 tok/s** | **2.876 s / 9,685.9 tok/s** | 176.77 / 167.79 / 160.02 tok/s | 3.229 s / 8,628.8 tok/s |
+| `m5u-omlx-oq8-mtp` | 0.233 s / 8,448.1 tok/s | 0.777 s / 9,434.3 tok/s | 2.980 s / 9,350.0 tok/s | **212.07 / 170.14 / 179.66 tok/s** | **3.084 s / 9,034.2 tok/s** |
+| `spark-fp8-plain` | **0.485 s / 4,083.6 tok/s** | 1.625 s / 4,530.4 tok/s | 6.348 s / 4,398.4 tok/s | 31.07 / 31.07 / 30.79 tok/s | 6.406 s / 4,357.9 tok/s |
+| `spark-fp8-mtp` | 0.499 s / 3,982.3 tok/s | 1.653 s / 4,448.5 tok/s | 6.688 s / 4,173.9 tok/s | 58.51 / 57.13 / 59.94 tok/s | 6.703 s / 4,164.7 tok/s |
+| `spark-fp8-dflash2` | 0.511 s / 3,879.1 tok/s | 1.707 s / 4,310.4 tok/s | 6.789 s / 4,111.7 tok/s | 61.82 / 59.35 / **69.08 tok/s** | 6.998 s / 3,988.9 tok/s |
+| `spark-sglang-fp8-plain` | 0.494 s / 3,987.4 tok/s | **1.567 s / 4,681.3 tok/s** | **5.918 s / 4,707.4 tok/s** | 31.71 / 31.64 / 31.53 tok/s | 6.790 s / 4,102.7 tok/s |
+| `spark-sglang-fp8-mtp` | 0.512 s / 3,845.6 tok/s | 1.694 s / 4,329.6 tok/s | 6.207 s / 4,488.5 tok/s | 43.24 / 48.69 / 42.90 tok/s | 7.956 s / 3,501.4 tok/s |
+| `spark-sglang-fp8-dflash2` | 0.552 s / 3,564.2 tok/s | 1.666 s / 4,402.8 tok/s | 5.975 s / 4,662.4 tok/s | **73.95** / 46.53 / 56.81 tok/s | **6.393 s / 4,357.8 tok/s** |
 
-![Cold prefill throughput and post-prefill decode speed](charts/prefill_and_ttft.png)
+![Cold prefill throughput and post-prefill long-context decode stability](charts/prefill_and_ttft.png)
 
-- **CUDA compute dominates prefill:** DGX Spark sustains `4,112–4,530 tok/s` across `7.3K–27.9K` contexts on Pass 2 (**1.54x** faster than M5 Ultra at `7,334` tokens and **1.53x** faster at `27,859` tokens on Plain), and hits steady speed immediately on Pass 1 (`4,358 tok/s` vs `4,398 tok/s` at `28K`).
-- **Context length barely touches decode speed:** From `1,969` to `27,859` tokens, `m5u-oq8-plain` stays completely flat (`95.05` -> `94.72` tok/s), `spark-fp8-plain` stays flat (`31.07` -> `30.79` tok/s), and `spark-fp8-dflash2` reaches `69.08` tok/s at `28K` context (`3.122` tokens/round).
+- **oMLX `v0.8.5` flips the prefill crown back to M5 Ultra:** With custom Metal `quant_matmul` / NAX kernels, `oMLX` sustains **8,448–9,706 tok/s** prefill (**2.88 s** on `27,859` tokens), **2.06x** DGX Spark SGLang (`4,707 tok/s`, `5.92 s`), **2.20x** DGX Spark TensorFold (`4,398 tok/s`, `6.35 s`), and **3.38x** TensorFold on the very same M5 Ultra (`2,867 tok/s`, `9.73 s`).
+- **On DGX Spark long prefill (`27,859` tokens), SGLang beats TensorFold by 7% (`5.92–6.21 s` vs `6.35–6.79 s`),** powered by FlashInfer GDN prefill and FP4 KV allocation.
+- **Long-context decode holds up cleanly across all engines:** Even at `27,859` tokens, `m5u-omlx-oq8-mtp` still emits **179.66 tok/s** (`160.02 tok/s` Plain), `spark-fp8-dflash2` hits **69.08 tok/s**, and `spark-sglang-fp8-dflash2` sustains **56.81 tok/s**.
 
 ---
 
-## 7. Greedy vs Model-Card Sampling (`T=1.0`, `top_p=0.95`)
+## 8. Greedy vs Model-Card Sampling (`T=1.0`, `top_p=0.95`)
 
 Running the matched 16-prompt subset (`6 coding + 6 livecodebench + 4 knowledge_work`) under greedy decoding (`T=0`) vs the Qwen4 model card (`temperature=1.0, top_p=0.95, top_k=20, seed=1234`):
 
@@ -154,19 +194,25 @@ Running the matched 16-prompt subset (`6 coding + 6 livecodebench + 4 knowledge_
 | `m5u-oq8-plain` | 90.75 tok/s | 90.90 tok/s | 1.002x | 1.005 | 1.006 |
 | `m5u-oq8-mtp` | 144.29 tok/s | 134.54 tok/s | 0.932x | 2.296 | 2.194 |
 | `m5u-oq8-dflash2` | 119.66 tok/s | 121.20 tok/s | 1.013x | 2.512 | 2.453 |
+| `m5u-omlx-oq8-plain` | 178.16 tok/s | 178.75 tok/s | 1.003x | — | — |
+| `m5u-omlx-oq8-mtp` | **214.39 tok/s** | **198.24 tok/s** | 0.925x | 2.282 | 2.124 |
 | `spark-fp8-plain` | 31.17 tok/s | 31.33 tok/s | 1.005x | 1.005 | 1.010 |
 | `spark-fp8-mtp` | 61.96 tok/s | 58.67 tok/s | 0.947x | 2.405 | 2.250 |
 | `spark-fp8-dflash2` | 74.11 tok/s | 69.99 tok/s | 0.944x | 3.189 | 2.997 |
+| `spark-sglang-fp8-plain` | 32.20 tok/s | 28.09 tok/s | 0.872x | — | — |
+| `spark-sglang-fp8-mtp` | 46.13 tok/s | 42.28 tok/s | 0.917x | 2.494 | 2.294 |
+| `spark-sglang-fp8-dflash2` | **76.21 tok/s** | **73.01 tok/s** | 0.958x | **3.521** | **3.373** |
 
-![Matched 16-prompt Greedy vs Model-Card Sampling](charts/sampling_greedy_vs_card.png)
+![Matched 16-prompt Greedy vs Model-Card Sampling throughput and acceptance comparison](charts/sampling_greedy_vs_card.png)
 
-Non-greedy stochastic sampling slightly reduces speculative acceptance by `0.06–0.19` tokens/round (`-5.3%` to `-6.8%` decode on Spark MTP/DFlash2 and M5U MTP), while leaving Plain arms completely unaffected (`1.002x–1.005x`). Every arm preserves its hardware ranking under realistic sampling.
+Stochastic sampling (`T=1.0`, `top_p=0.95`, `top_k=20`) trims speculative acceptance modestly by `0.06–0.20` tokens/round (`-4.2%` to `-8.3%` decode across speculative arms), while `spark-sglang-fp8-plain` also shows a `-12.8%` sampler overhead on Spark (`28.09` vs `32.20 tok/s`). Crucially, `spark-sglang-fp8-dflash2` edges out `spark-fp8-dflash2` on the 16-prompt subset (`76.21 -> 73.01 tok/s` vs `74.11 -> 69.99 tok/s`) because SGLang DFlash2 sustains `3.373` tokens/round even under `T=1.0`.
 
 ---
 
-## 8. Reproducibility & Artifacts
+## 9. Reproducibility, Credit & Artifacts
 
+- **SpecBench credit:** Prompt suites (`coding`, `livecodebench`, `knowledge_work`) and the official 4-panel dashboard [`charts/specbench_dashboard.png`](charts/specbench_dashboard.png) are sourced from and rendered using **[`merveenoyan/specbench`](https://github.com/merveenoyan/specbench)** (`speculation_benchmark.visualize.generate_visualizations`).
 - **Dataset freezing & frozen inputs:** [`scripts/freeze_specbench.py`](scripts/freeze_specbench.py) generated [`datasets/specbench_frozen.json`](datasets/specbench_frozen.json) from `merveenoyan/specbench`.
-- **Spark FP8 block-128 CUDA patch:** [`scripts/0008-flashnext-cuda-fp8-block128.patch`](scripts/0008-flashnext-cuda-fp8-block128.patch) adds `.fp8` (`"fp8-block128"`) expert/scale loading, `f32`/`bf16` scale-inverse probing, and memory-floor estimation on top of the 7-patch FlashNext 35B CUDA stack (`tensorfold-native 1.3.8`, `-Dsm=121 -Dflashnext-shape=a3b`).
-- **Benchmark harness:** [`scripts/run_specbench_tf.py`](scripts/run_specbench_tf.py) drives `/v1/chat/completions` streaming with `seed=1234`, measuring server-side and client-side decode rates, TTFT, ITL percentiles, acceptance counters, concurrency `c=1/4/8`, and two-pass cold prefill.
-- **Summary tables & charts:** [`scripts/make_charts.py`](scripts/make_charts.py) regenerates [`results/summary_tables.json`](results/summary_tables.json) and all six PNG charts from the raw arm JSON files in [`results/`](results/).
+- **Spark FP8 block-128 CUDA patch:** [`scripts/0008-flashnext-cuda-fp8-block128.patch`](scripts/0008-flashnext-cuda-fp8-block128.patch) adds `.fp8` (`"fp8-block128"`) expert/scale loading, `f32`/`bf16` scale-inverse probing, and memory-floor estimation on top of `tensorfold-native 1.3.8` (`-Dsm=121 -Dflashnext-shape=a3b`).
+- **Benchmark harness:** [`scripts/run_specbench_tf.py`](scripts/run_specbench_tf.py) drives `/v1/chat/completions` streaming with `seed=1234`, measuring decode throughput, TTFT, `cached_tokens`, ITL percentiles, speculative acceptance counters, concurrency `c=1/4/8`, and two-pass cold prefill.
+- **Summary tables & charts:** [`scripts/make_charts.py`](scripts/make_charts.py) and [`scripts/export_specbench_dashboard.py`](scripts/export_specbench_dashboard.py) regenerate [`results/summary_tables.json`](results/summary_tables.json), [`results/specbench_summary.json`](results/specbench_summary.json), and all seven PNG charts from [`results/`](results/).

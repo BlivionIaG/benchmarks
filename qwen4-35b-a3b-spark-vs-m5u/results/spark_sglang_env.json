@@ -1,0 +1,11 @@
+{
+    "docker_image": "lmsysorg/sglang:qwen4",
+    "pr_55182_commit": "b69214f35e86050e9e7663fefb0836c2b630b323",
+    "sglang_file": "/sglang-pr55182/python/sglang/__init__.py",
+    "sglang": "0.5.24.dev1+gcd1dc28",
+    "torch": "2.14.1+cu130",
+    "qwen4_exp_has_capture": true,
+    "flashinfer": "0.7.4",
+    "sgl_kernel": "0.4.11",
+    "transformers": "5.19.0"
+}

@@ -1,0 +1,340 @@
+2026-12-05 01:45:02,672 - omlx.settings - INFO - Saved settings to <home>/bench-qwen4-35b/omlx-base-m5u-omlx-oq8-plain/settings.json
+2026-12-05 01:45:02,673 - omlx.cli - INFO - CLI flag changed a saved setting, it also applies to future runs: server.port: 8000 -> 8057
+2026-12-05 01:45:02,673 - omlx.cli - INFO - CLI flag changed a saved setting, it also applies to future runs: model.model_dirs: [] -> ['<home>/bench-qwen4-35b/omlx-models']
+2026-12-05 01:45:02,673 - omlx.cli - INFO - CLI flag changed a saved setting, it also applies to future runs: model.model_dir: None -> '<home>/bench-qwen4-35b/omlx-models'
+2026-12-05 01:45:02,673 - omlx.cli - INFO - CLI flag changed a saved setting, it also applies to future runs: cache.enabled: True -> False
+2026-12-05 01:45:02,673 - omlx.cli - INFO - CLI flag changed a saved setting, it also applies to future runs: cache.gdn_ssd_split_enabled: True -> False
+2026-12-05 01:45:02,673 - omlx.cli - INFO - CLI flag changed a saved setting, it also applies to future runs: huggingface.hf_cache_enabled: (value hidden)
+INFO:     Uvicorn running on http://127.0.0.1:8057 (Press CTRL+C to quit)
+2026-12-05 01:45:03,893 - omlx.scheduler - INFO - ChunkedKVCache patch: methods already present upstream, skipped: size
+2026-12-05 01:45:04,282 - omlx.server - INFO - Headless mode: serving the API without the web UI
+2026-12-05 01:45:04,287 - omlx.settings - INFO - Saved settings to <home>/bench-qwen4-35b/omlx-base-m5u-omlx-oq8-plain/settings.json
+2026-12-05 01:45:04,287 - omlx.server - INFO - Generated and saved new auth secret key
+2026-12-05 01:45:04,287 - omlx.server - INFO - CORS origins: ['*']
+2026-12-05 01:45:04,287 - omlx.model_settings - INFO - Loaded settings for 1 models
+2026-12-05 01:45:04,306 - omlx.model_discovery - INFO - qwen4_moe detected as mlx-vlm native text model
+2026-12-05 01:45:04,309 - omlx.model_discovery - INFO - Discovered model: Qwen4-35B-A3B-oQ8e-mtp (type: vlm, engine: vlm, size: 60.68GB, text-only: 59.81GB)
+2026-12-05 01:45:04,309 - omlx.engine_pool - INFO - Discovered 1 models
+2026-12-05 01:45:04,311 - omlx.server - INFO - Server initialized with 1 models
+2026-12-05 01:45:04,311 - omlx.server - INFO - Default model: Qwen4-35B-A3B-oQ8e-mtp
+2026-12-05 01:45:04,311 - omlx.server - INFO - Memory guard tier: balanced (guard on)
+2026-12-05 01:45:04,311 - omlx.server - INFO - Default max tokens: 32768
+2026-12-05 01:45:04,311 - omlx.server - INFO - HF Downloader initialized
+2026-12-05 01:45:04,311 - omlx.server - INFO - ModelScope SDK not installed, MS downloader disabled
+2026-12-05 01:45:04,312 - omlx.server - INFO - oQ Quantizer initialized
+2026-12-05 01:45:04,316 - omlx.server - INFO - HF Uploader initialized
+INFO:     Started server process [12017]
+INFO:     Waiting for application startup.
+2026-12-05 01:45:04,329 - omlx.settings - INFO - Saved settings to <home>/bench-qwen4-35b/omlx-base-m5u-omlx-oq8-plain/settings.json
+2026-12-05 01:45:04,329 - omlx.server - INFO - Auto-detected server aliases: ['localhost', '127.0.0.1', '<host>', '<lan-ip>', '<lan-ip>']
+2026-12-05 01:45:04,349 - omlx.process_memory_enforcer - WARNING - Metal cap (222.7GB, Apple max_recommended_working_set_size) is below the oMLX static ceiling (248.0GB); leaving Apple's default Metal cap active because iogpu.wired_limit_mb is unset. Raise it with: sudo sysctl iogpu.wired_limit_mb=249036
+2026-12-05 01:45:04,349 - omlx.process_memory_enforcer - INFO - Process memory enforcer started (tier=balanced, ceiling=223.1GB, interval=1.0s)
+INFO:     Application startup complete.
+2026-12-05 01:45:04,498 - omlx.engine_pool - INFO - Loading model: Qwen4-35B-A3B-oQ8e-mtp
+2026-12-05 01:45:04,501 - omlx.utils.model_loading - INFO - M5 sorted gather_qmm reroute installed (issue #2267)
+2026-12-05 01:45:04,507 - omlx.patches.mlx_vlm_qwen4_exp_compat - INFO - Qwen4-Exp mlx-vlm compatibility patch applied
+2026-12-05 01:45:04,507 - omlx.utils.model_loading - INFO - Qwen4-Exp mlx-vlm compatibility patch applied for <home>/bench-qwen4-35b/omlx-models/Qwen4-35B-A3B-oQ8e-mtp
+2026-12-05 01:45:04,508 - omlx.patches.mlx_vlm_qwen4_exp_compat - INFO - Qwen4-Exp PLE mode for <home>/bench-qwen4-35b/omlx-models/Qwen4-35B-A3B-oQ8e-mtp: resident
+2026-12-05 01:45:04,513 - omlx.engine.vlm - INFO - qwen4_moe pre-quantization sanitize active for Qwen4-35B-A3B-oQ8e-mtp
+2026-12-05 01:45:04,552 - mlx_vlm.models.qwen4_exp.qwen4_exp - WARNING - Qwen4-Exp RMSNorm checkpoint centering is ambiguous (40 anchors, median -0.0607, ones-centered vote 10.0%); leaving weights unchanged
+2026-12-05 01:45:05,829 - mlx_vlm.models.qwen4_exp.qwen4_exp - INFO - Enabled Qwen4-Exp hyper-connection optimizations: 80 exact hybrid projection pairs, 81 compiled decode paths
+2026-12-05 01:45:05,829 - mlx_vlm.models.qwen4_exp.qwen4_exp - INFO - Fused 1 resident Qwen4-Exp PLE table into one packed device-side embedding
+[transformers] You are using a model of type `qwen4_moe` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+2026-12-05 01:45:10,130 - omlx.patches.qwen35_moe_gate_up - INFO - MoE gate+up fusion applied: 40 layers
+2026-12-05 01:45:10,135 - omlx.engine.vlm - INFO - Vision feature cache enabled (SSD: disabled)
+2026-12-05 01:45:10,478 - omlx.scheduler - INFO - Loaded 1 additional EOS token(s) from generation_config.json: {248044}
+2026-12-05 01:45:10,481 - omlx.scheduler - INFO - Decode KV cache materialization interval set to 256 tokens
+2026-12-05 01:45:10,481 - omlx.memory_monitor - INFO - MemoryMonitor initialized (estimator-only, eviction disabled)
+2026-12-05 01:45:10,496 - omlx.memory_monitor - INFO - Model info set: 40 layers (10 KVCache), 2 KV heads, 16 Q heads, 256 head_dim. Estimated memory per 64-token block: 1.42 MB, KV override 22.73 KB/tok
+2026-12-05 01:45:10,496 - omlx.scheduler - INFO - oMLX cache disabled (mlx-lm BatchGenerator manages KV internally)
+2026-12-05 01:45:10,497 - omlx.engine_core - INFO - Engine started
+2026-12-05 01:45:10,498 - omlx.patches.sdpa256_attention - INFO - sdpa256 attention patch applied (head_dim=256 prefill, kv_len>=8192, always force bounded for qualifying calls (#2025))
+2026-12-05 01:45:10,498 - omlx.patches.qwen35_fa256_attention - INFO - Qwen FA-256 steel patch skipped: NAX GPU, MLX native fused SDPA is faster
+2026-12-05 01:45:10,498 - omlx.patches.qwen35_gdn_prework - INFO - mlx-vlm Qwen3.5 GDN q/k normalization follows mlx-lm normalize_qk
+2026-12-05 01:45:10,498 - omlx.patches.qwen35_gdn_verify_fused - INFO - GDN verify replay commit patch applied
+2026-12-05 01:45:10,498 - omlx.patches.qwen35_gdn_prework - INFO - Qwen fused GDN prework patch applied
+2026-12-05 01:45:10,718 - omlx.patches.qwen35_verify_sdpa_split - INFO - Qwen3.5/3.6 verify-width causal vector attention patch applied
+2026-12-05 01:45:10,720 - omlx.patches.qwen35_gdn_chunked - INFO - Qwen3.5/3.6 GDN prefill kernel patch applied (Metal, impl=pipelined, min_t=64)
+2026-12-05 01:45:10,722 - omlx.patches.qwen35_q4_mlp - INFO - Qwen quantized MLP prefill patch applied (variant=8, min_tokens=2048, q8_min_tokens=16384)
+2026-12-05 01:45:10,726 - omlx.patches.qwen35_moe_router - INFO - Qwen MoE fused router top-k patch applied
+2026-12-05 01:45:10,729 - omlx.patches.qwen35_moe_routed_decode - INFO - Qwen MoE fused routed-expert decode patch applied
+2026-12-05 01:45:10,730 - omlx.patches.qwen35_moe_weighted_sum - INFO - Qwen3.5/3.6 MoE weighted-sum patch applied (min_tokens=1024)
+2026-12-05 01:45:10,730 - omlx.patches.qwen35_ragged_decode - INFO - qwen3_5 ragged decode threadgroup fallback patch applied
+2026-12-05 01:45:10,732 - omlx.patches.qwen35_padded_row_attention - INFO - qwen3_5 padded-row attention patch applied
+2026-12-05 01:45:10,732 - omlx.patches.qwen35_deferred_realign - INFO - qwen3_5 deferred ragged-rollback realignment patch applied
+2026-12-05 01:45:10,732 - omlx.engine.vlm - INFO - VLMBatchedEngine loaded: <home>/bench-qwen4-35b/omlx-models/Qwen4-35B-A3B-oQ8e-mtp
+2026-12-05 01:45:10,733 - omlx.engine_pool - INFO - Loaded model: Qwen4-35B-A3B-oQ8e-mtp (actual: 57.31GB, local estimate: 60.68GB, full model: 60.68GB, total: 60.68GB)
+2026-12-05 01:45:11,071 - omlx.scheduler - INFO - Enabled boundary cache snapshots for stateful non-sliceable cache layers
+2026-12-05 01:45:11,071 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 26 tokens across 10 caches
+2026-12-05 01:45:11,072 - omlx.scheduler - INFO - Prefill lm_head skip enabled: chunk logits are discarded, vocabulary projection deferred to first decode step.
+2026-12-05 01:45:13,316 - omlx.patches.qwen35_gdn_prework - INFO - Qwen4 fused B1/T1 GDN decode prework and norm-gate engaged
+2026-12-05 01:45:13,607 - omlx.patches.qwen35_moe_routed_decode - INFO - Qwen MoE fused routed-expert decode engaged
+2026-12-05 01:45:14,192 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.0ms/1
+2026-12-05 01:45:14,193 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 16 tokens in 3.45s (177.0 tok/s), prompt: 26, finish_reason=length, max_tokens=16, request_max_tokens=16, stream_model_ttft=3.36s, stream_visible_ttft=3.36s
+2026-12-05 01:45:14,198 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 43 tokens across 10 caches
+2026-12-05 01:45:15,688 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.1ms/2
+2026-12-05 01:45:15,689 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 256 tokens in 1.49s (184.9 tok/s), prompt: 43, finish_reason=length, max_tokens=256, request_max_tokens=256, stream_model_ttft=0.11s, stream_visible_ttft=0.11s
+2026-12-05 01:45:15,693 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 42 tokens across 10 caches
+2026-12-05 01:45:17,131 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.1ms/3
+2026-12-05 01:45:17,132 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 256 tokens in 1.44s (185.0 tok/s), prompt: 42, finish_reason=length, max_tokens=256, request_max_tokens=256, stream_model_ttft=0.06s, stream_visible_ttft=0.06s
+2026-12-05 01:45:17,136 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 48 tokens across 10 caches
+2026-12-05 01:45:18,574 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.1ms/4
+2026-12-05 01:45:18,575 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 256 tokens in 1.44s (185.3 tok/s), prompt: 48, finish_reason=length, max_tokens=256, request_max_tokens=256, stream_model_ttft=0.06s, stream_visible_ttft=0.06s
+2026-12-05 01:45:18,579 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 39 tokens across 10 caches
+2026-12-05 01:45:20,017 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.1ms/5
+2026-12-05 01:45:20,018 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 256 tokens in 1.44s (184.8 tok/s), prompt: 39, finish_reason=length, max_tokens=256, request_max_tokens=256, stream_model_ttft=0.05s, stream_visible_ttft=0.06s
+2026-12-05 01:45:20,022 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 291 tokens across 10 caches
+2026-12-05 01:45:20,245 - omlx.patches.qwen35_gdn_prework - INFO - Qwen4 fused GDN prefill prework and norm-gate engaged
+2026-12-05 01:45:23,968 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.2ms/6
+2026-12-05 01:45:23,969 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 390 tokens in 3.95s (183.6 tok/s), prompt: 291, finish_reason=stop, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=1.82s, stream_visible_ttft=1.82s
+2026-12-05 01:45:23,972 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 243 tokens across 10 caches
+2026-12-05 01:45:29,638 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.2ms/7
+2026-12-05 01:45:29,639 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.67s (183.8 tok/s), prompt: 243, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.10s, stream_visible_ttft=0.10s
+2026-12-05 01:45:29,643 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 297 tokens across 10 caches
+2026-12-05 01:45:35,309 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.2ms/8
+2026-12-05 01:45:35,310 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.67s (183.7 tok/s), prompt: 297, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.09s, stream_visible_ttft=0.09s
+2026-12-05 01:45:35,315 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 253 tokens across 10 caches
+2026-12-05 01:45:40,970 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.2ms/9
+2026-12-05 01:45:40,971 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.66s (183.7 tok/s), prompt: 253, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.08s, stream_visible_ttft=0.08s
+2026-12-05 01:45:40,975 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 249 tokens across 10 caches
+2026-12-05 01:45:46,633 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.3ms/10
+2026-12-05 01:45:46,633 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.66s (183.6 tok/s), prompt: 249, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.08s, stream_visible_ttft=0.08s
+2026-12-05 01:45:46,638 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 300 tokens across 10 caches
+2026-12-05 01:45:52,298 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.3ms/11
+2026-12-05 01:45:52,298 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.66s (183.8 tok/s), prompt: 300, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.09s, stream_visible_ttft=0.09s
+2026-12-05 01:45:52,303 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 295 tokens across 10 caches
+2026-12-05 01:45:57,965 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.3ms/12
+2026-12-05 01:45:57,966 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.66s (183.8 tok/s), prompt: 295, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.09s, stream_visible_ttft=0.09s
+2026-12-05 01:45:57,971 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 630 tokens across 10 caches
+2026-12-05 01:46:03,853 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.3ms/13
+2026-12-05 01:46:03,854 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.88s (183.3 tok/s), prompt: 630, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.30s, stream_visible_ttft=0.30s
+2026-12-05 01:46:03,858 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 247 tokens across 10 caches
+2026-12-05 01:46:09,523 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.4ms/14
+2026-12-05 01:46:09,524 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.67s (183.5 tok/s), prompt: 247, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.09s, stream_visible_ttft=0.09s
+2026-12-05 01:46:09,530 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 335 tokens across 10 caches
+2026-12-05 01:46:12,495 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.4ms/15
+2026-12-05 01:46:12,495 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 527 tokens in 2.97s (183.7 tok/s), prompt: 335, finish_reason=stop, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.10s, stream_visible_ttft=0.10s
+2026-12-05 01:46:12,499 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 376 tokens across 10 caches
+2026-12-05 01:46:18,176 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.4ms/16
+2026-12-05 01:46:18,177 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.68s (183.5 tok/s), prompt: 376, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.10s, stream_visible_ttft=0.10s
+2026-12-05 01:46:18,181 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 318 tokens across 10 caches
+2026-12-05 01:46:23,851 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.4ms/17
+2026-12-05 01:46:23,852 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.67s (183.6 tok/s), prompt: 318, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.10s, stream_visible_ttft=0.10s
+2026-12-05 01:46:23,856 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 218 tokens across 10 caches
+2026-12-05 01:46:24,152 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.5ms/18
+2026-12-05 01:46:24,152 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 39 tokens in 0.30s (181.0 tok/s), prompt: 218, finish_reason=stop, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.08s, stream_visible_ttft=0.08s
+2026-12-05 01:46:24,156 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 352 tokens across 10 caches
+2026-12-05 01:46:26,841 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.5ms/19
+2026-12-05 01:46:26,842 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 475 tokens in 2.69s (183.2 tok/s), prompt: 352, finish_reason=stop, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.10s, stream_visible_ttft=0.10s
+2026-12-05 01:46:26,846 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 336 tokens across 10 caches
+2026-12-05 01:46:32,519 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.5ms/20
+2026-12-05 01:46:32,520 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.68s (183.6 tok/s), prompt: 336, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.10s, stream_visible_ttft=0.10s
+2026-12-05 01:46:32,525 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 384 tokens across 10 caches
+2026-12-05 01:46:38,203 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.5ms/21
+2026-12-05 01:46:38,204 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.68s (183.5 tok/s), prompt: 384, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.10s, stream_visible_ttft=0.10s
+2026-12-05 01:46:38,208 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 233 tokens across 10 caches
+2026-12-05 01:46:38,430 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.6ms/22
+2026-12-05 01:46:38,431 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 25 tokens in 0.22s (177.2 tok/s), prompt: 233, finish_reason=stop, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.08s, stream_visible_ttft=0.08s
+2026-12-05 01:46:38,434 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 451 tokens across 10 caches
+2026-12-05 01:46:39,394 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.6ms/23
+2026-12-05 01:46:39,395 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 157 tokens in 0.96s (183.1 tok/s), prompt: 451, finish_reason=stop, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.10s, stream_visible_ttft=0.10s
+2026-12-05 01:46:39,398 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 623 tokens across 10 caches
+2026-12-05 01:46:44,601 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.6ms/24
+2026-12-05 01:46:44,601 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 932 tokens in 5.20s (183.3 tok/s), prompt: 623, finish_reason=stop, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.12s, stream_visible_ttft=0.12s
+2026-12-05 01:46:44,605 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 581 tokens across 10 caches
+2026-12-05 01:46:50,298 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.6ms/25
+2026-12-05 01:46:50,299 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.69s (183.7 tok/s), prompt: 581, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.12s, stream_visible_ttft=0.12s
+2026-12-05 01:46:50,303 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 574 tokens across 10 caches
+2026-12-05 01:46:53,965 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.7ms/26
+2026-12-05 01:46:53,965 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 649 tokens in 3.66s (183.1 tok/s), prompt: 574, finish_reason=stop, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.12s, stream_visible_ttft=0.12s
+2026-12-05 01:46:53,969 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 543 tokens across 10 caches
+2026-12-05 01:46:59,662 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.7ms/27
+2026-12-05 01:46:59,662 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.69s (183.5 tok/s), prompt: 543, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.11s, stream_visible_ttft=0.11s
+2026-12-05 01:46:59,667 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 1084 tokens across 10 caches
+2026-12-05 01:47:06,217 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.7ms/28
+2026-12-05 01:47:06,218 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 6.55s (162.7 tok/s), prompt: 1084, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.26s, stream_visible_ttft=0.26s
+2026-12-05 01:47:06,224 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 234 tokens across 10 caches
+2026-12-05 01:47:06,455 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.7ms/29
+2026-12-05 01:47:06,456 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 27 tokens in 0.23s (178.1 tok/s), prompt: 234, finish_reason=stop, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.08s, stream_visible_ttft=0.08s
+2026-12-05 01:47:06,461 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 2265 tokens across 10 caches
+2026-12-05 01:47:13,980 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.8ms/30
+2026-12-05 01:47:13,980 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 7.52s (165.8 tok/s), prompt: 2265, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=1.35s, stream_visible_ttft=1.35s
+2026-12-05 01:47:13,986 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 2938 tokens across 10 caches
+2026-12-05 01:47:20,305 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.8ms/31
+2026-12-05 01:47:20,306 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 6.32s (170.4 tok/s), prompt: 2938, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.31s, stream_visible_ttft=0.31s
+2026-12-05 01:47:20,311 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 3154 tokens across 10 caches
+2026-12-05 01:47:27,739 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.8ms/32
+2026-12-05 01:47:27,739 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 7.43s (164.8 tok/s), prompt: 3154, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=1.22s, stream_visible_ttft=1.22s
+2026-12-05 01:47:27,745 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 2586 tokens across 10 caches
+2026-12-05 01:47:34,036 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.8ms/33
+2026-12-05 01:47:34,037 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 6.29s (170.5 tok/s), prompt: 2586, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.29s, stream_visible_ttft=0.29s
+2026-12-05 01:47:34,042 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 2909 tokens across 10 caches
+2026-12-05 01:47:40,361 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.9ms/34
+2026-12-05 01:47:40,362 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 6.32s (170.3 tok/s), prompt: 2909, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.31s, stream_visible_ttft=0.31s
+2026-12-05 01:47:40,368 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 2916 tokens across 10 caches
+2026-12-05 01:47:46,687 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.9ms/35
+2026-12-05 01:47:46,688 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 6.32s (170.4 tok/s), prompt: 2916, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.31s, stream_visible_ttft=0.31s
+2026-12-05 01:47:46,694 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 2433 tokens across 10 caches
+2026-12-05 01:47:53,022 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.9ms/36
+2026-12-05 01:47:53,023 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 6.33s (170.5 tok/s), prompt: 2433, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.32s, stream_visible_ttft=0.32s
+2026-12-05 01:47:53,029 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 3128 tokens across 10 caches
+2026-12-05 01:47:59,374 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.9ms/37
+2026-12-05 01:47:59,374 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 6.35s (170.3 tok/s), prompt: 3128, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.33s, stream_visible_ttft=0.33s
+2026-12-05 01:47:59,379 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 291 tokens across 10 caches
+2026-12-05 01:48:01,928 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.0ms/38
+2026-12-05 01:48:01,928 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 425 tokens in 2.55s (184.1 tok/s), prompt: 291, finish_reason=stop, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.24s, stream_visible_ttft=0.24s
+2026-12-05 01:48:01,932 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 243 tokens across 10 caches
+2026-12-05 01:48:07,586 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.0ms/39
+2026-12-05 01:48:07,586 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.66s (183.8 tok/s), prompt: 243, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.08s, stream_visible_ttft=0.09s
+2026-12-05 01:48:07,593 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 297 tokens across 10 caches
+2026-12-05 01:48:13,247 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.0ms/40
+2026-12-05 01:48:13,248 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.66s (184.1 tok/s), prompt: 297, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.10s, stream_visible_ttft=0.10s
+2026-12-05 01:48:13,253 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 253 tokens across 10 caches
+2026-12-05 01:48:18,901 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.0ms/41
+2026-12-05 01:48:18,901 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.65s (184.0 tok/s), prompt: 253, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.09s, stream_visible_ttft=0.09s
+2026-12-05 01:48:18,907 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 249 tokens across 10 caches
+2026-12-05 01:48:24,548 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.1ms/42
+2026-12-05 01:48:24,548 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.64s (184.2 tok/s), prompt: 249, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.08s, stream_visible_ttft=0.09s
+2026-12-05 01:48:24,553 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 300 tokens across 10 caches
+2026-12-05 01:48:30,210 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.1ms/43
+2026-12-05 01:48:30,210 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.66s (184.0 tok/s), prompt: 300, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.09s, stream_visible_ttft=0.09s
+2026-12-05 01:48:30,215 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 218 tokens across 10 caches
+2026-12-05 01:48:30,468 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.1ms/44
+2026-12-05 01:48:30,469 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 31 tokens in 0.26s (179.0 tok/s), prompt: 218, finish_reason=stop, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.08s, stream_visible_ttft=0.08s
+2026-12-05 01:48:30,472 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 352 tokens across 10 caches
+2026-12-05 01:48:32,880 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.1ms/45
+2026-12-05 01:48:32,880 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 425 tokens in 2.41s (183.6 tok/s), prompt: 352, finish_reason=stop, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.10s, stream_visible_ttft=0.10s
+2026-12-05 01:48:32,884 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 336 tokens across 10 caches
+2026-12-05 01:48:38,540 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.2ms/46
+2026-12-05 01:48:38,541 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.66s (184.0 tok/s), prompt: 336, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.09s, stream_visible_ttft=0.09s
+2026-12-05 01:48:38,546 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 384 tokens across 10 caches
+2026-12-05 01:48:44,215 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.2ms/47
+2026-12-05 01:48:44,216 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 5.67s (183.7 tok/s), prompt: 384, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.10s, stream_visible_ttft=0.10s
+2026-12-05 01:48:44,220 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 233 tokens across 10 caches
+2026-12-05 01:48:44,440 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.2ms/48
+2026-12-05 01:48:44,441 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 25 tokens in 0.22s (177.1 tok/s), prompt: 233, finish_reason=stop, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.08s, stream_visible_ttft=0.08s
+2026-12-05 01:48:44,444 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 451 tokens across 10 caches
+2026-12-05 01:48:45,578 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.2ms/49
+2026-12-05 01:48:45,579 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 189 tokens in 1.14s (183.4 tok/s), prompt: 451, finish_reason=stop, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.10s, stream_visible_ttft=0.11s
+2026-12-05 01:48:45,584 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 2265 tokens across 10 caches
+2026-12-05 01:48:51,860 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.3ms/50
+2026-12-05 01:48:51,860 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 6.28s (170.3 tok/s), prompt: 2265, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.27s, stream_visible_ttft=0.27s
+2026-12-05 01:48:51,867 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 2938 tokens across 10 caches
+2026-12-05 01:48:58,192 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.3ms/51
+2026-12-05 01:48:58,193 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 6.33s (170.2 tok/s), prompt: 2938, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.31s, stream_visible_ttft=0.31s
+2026-12-05 01:48:58,199 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 3154 tokens across 10 caches
+2026-12-05 01:49:04,553 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.3ms/52
+2026-12-05 01:49:04,554 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 6.36s (170.1 tok/s), prompt: 3154, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.34s, stream_visible_ttft=0.34s
+2026-12-05 01:49:04,560 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 2586 tokens across 10 caches
+2026-12-05 01:49:10,870 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.4ms/53
+2026-12-05 01:49:10,870 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 1024 tokens in 6.31s (169.9 tok/s), prompt: 2586, finish_reason=length, max_tokens=1024, request_max_tokens=1024, stream_model_ttft=0.29s, stream_visible_ttft=0.29s
+2026-12-05 01:49:10,877 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 291 tokens across 10 caches
+2026-12-05 01:49:13,085 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.4ms/54
+2026-12-05 01:49:13,085 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 390 tokens in 2.21s (183.9 tok/s), prompt: 291, finish_reason=stop, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.09s, stream_visible_ttft=0.09s
+2026-12-05 01:49:13,089 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 243 tokens across 10 caches
+2026-12-05 01:49:15,949 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.4ms/55
+2026-12-05 01:49:15,950 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 512 tokens in 2.86s (184.4 tok/s), prompt: 243, finish_reason=length, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.08s, stream_visible_ttft=0.09s
+2026-12-05 01:49:15,953 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 297 tokens across 10 caches
+2026-12-05 01:49:18,814 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.5ms/56
+2026-12-05 01:49:18,815 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 512 tokens in 2.86s (184.8 tok/s), prompt: 297, finish_reason=length, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.09s, stream_visible_ttft=0.09s
+2026-12-05 01:49:18,819 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 253 tokens across 10 caches
+2026-12-05 01:49:21,681 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.5ms/57
+2026-12-05 01:49:21,682 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 512 tokens in 2.86s (184.2 tok/s), prompt: 253, finish_reason=length, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.09s, stream_visible_ttft=0.09s
+2026-12-05 01:49:21,686 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 218 tokens across 10 caches
+2026-12-05 01:49:21,980 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.5ms/58
+2026-12-05 01:49:21,981 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 39 tokens in 0.30s (180.8 tok/s), prompt: 218, finish_reason=stop, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.08s, stream_visible_ttft=0.08s
+2026-12-05 01:49:21,984 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 352 tokens across 10 caches
+2026-12-05 01:49:24,659 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.5ms/59
+2026-12-05 01:49:24,660 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 475 tokens in 2.68s (184.0 tok/s), prompt: 352, finish_reason=stop, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.10s, stream_visible_ttft=0.10s
+2026-12-05 01:49:24,663 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 336 tokens across 10 caches
+2026-12-05 01:49:27,538 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.6ms/60
+2026-12-05 01:49:27,539 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 512 tokens in 2.88s (184.1 tok/s), prompt: 336, finish_reason=length, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.10s, stream_visible_ttft=0.10s
+2026-12-05 01:49:27,543 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 384 tokens across 10 caches
+2026-12-05 01:49:30,420 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.6ms/61
+2026-12-05 01:49:30,420 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 512 tokens in 2.88s (184.1 tok/s), prompt: 384, finish_reason=length, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.10s, stream_visible_ttft=0.10s
+2026-12-05 01:49:30,430 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 291 tokens across 10 caches
+2026-12-05 01:49:30,523 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 243 tokens across 10 caches
+2026-12-05 01:49:30,523 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 253 tokens across 10 caches
+2026-12-05 01:49:30,967 - omlx.patches.qwen35_moe_routed_decode - INFO - Qwen MoE fused verify-window experts engaged
+2026-12-05 01:49:31,233 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 297 tokens across 10 caches
+2026-12-05 01:49:32,249 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.6ms/62
+2026-12-05 01:49:32,250 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 17 tokens in 1.82s (9.8 tok/s), prompt: 291, finish_reason=stop, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.10s, stream_visible_ttft=0.10s
+2026-12-05 01:49:32,349 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 218 tokens across 10 caches
+2026-12-05 01:49:32,955 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.7ms/63
+2026-12-05 01:49:32,956 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 50 tokens in 0.70s (99.5 tok/s), prompt: 218, finish_reason=stop, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.20s, stream_visible_ttft=0.20s
+2026-12-05 01:49:33,057 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 352 tokens across 10 caches
+2026-12-05 01:49:37,289 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.7ms/64
+2026-12-05 01:49:37,290 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 512 tokens in 6.86s (84.5 tok/s), prompt: 243, finish_reason=length, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.80s, stream_visible_ttft=0.80s
+2026-12-05 01:49:37,318 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.7ms/65
+2026-12-05 01:49:37,389 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.7ms/66
+2026-12-05 01:49:37,390 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 512 tokens in 6.96s (93.6 tok/s), prompt: 297, finish_reason=length, max_tokens=512, request_max_tokens=512, stream_model_ttft=1.49s, stream_visible_ttft=1.49s
+2026-12-05 01:49:37,391 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 512 tokens in 6.96s (90.2 tok/s), prompt: 253, finish_reason=length, max_tokens=512, request_max_tokens=512, stream_model_ttft=1.29s, stream_visible_ttft=1.29s
+2026-12-05 01:49:37,463 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.8ms/67
+2026-12-05 01:49:37,464 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 428 tokens in 4.50s (99.8 tok/s), prompt: 352, finish_reason=stop, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.22s, stream_visible_ttft=0.22s
+2026-12-05 01:49:37,465 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 336 tokens across 10 caches
+2026-12-05 01:49:37,558 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 384 tokens across 10 caches
+2026-12-05 01:49:41,127 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.8ms/68
+2026-12-05 01:49:41,128 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 512 tokens in 3.83s (143.4 tok/s), prompt: 336, finish_reason=length, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.26s, stream_visible_ttft=0.26s
+2026-12-05 01:49:41,145 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.8ms/69
+2026-12-05 01:49:41,145 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 512 tokens in 3.75s (147.4 tok/s), prompt: 384, finish_reason=length, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.28s, stream_visible_ttft=0.28s
+2026-12-05 01:49:41,162 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 291 tokens across 10 caches
+2026-12-05 01:49:41,256 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 253 tokens across 10 caches
+2026-12-05 01:49:41,256 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 243 tokens across 10 caches
+2026-12-05 01:49:41,256 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 297 tokens across 10 caches
+2026-12-05 01:49:41,256 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 218 tokens across 10 caches
+2026-12-05 01:49:41,442 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 352 tokens across 10 caches
+2026-12-05 01:49:41,442 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 384 tokens across 10 caches
+2026-12-05 01:49:41,442 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 336 tokens across 10 caches
+2026-12-05 01:49:42,825 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.8ms/70
+2026-12-05 01:49:42,857 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 17 tokens in 1.70s (10.6 tok/s), prompt: 291, finish_reason=stop, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.10s, stream_visible_ttft=0.10s
+2026-12-05 01:49:43,432 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.9ms/71
+2026-12-05 01:49:43,473 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 55 tokens in 2.32s (34.2 tok/s), prompt: 218, finish_reason=stop, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.71s, stream_visible_ttft=0.72s
+2026-12-05 01:49:47,979 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.9ms/72
+2026-12-05 01:49:47,980 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 425 tokens in 6.82s (72.6 tok/s), prompt: 352, finish_reason=stop, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.97s, stream_visible_ttft=0.97s
+2026-12-05 01:49:48,938 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.9ms/73
+2026-12-05 01:49:48,939 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 512 tokens in 7.79s (69.9 tok/s), prompt: 253, finish_reason=length, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.47s, stream_visible_ttft=0.47s
+2026-12-05 01:49:48,971 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=1.9ms/74
+2026-12-05 01:49:48,998 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=2.0ms/75
+2026-12-05 01:49:49,006 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 512 tokens in 7.85s (69.6 tok/s), prompt: 243, finish_reason=length, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.49s, stream_visible_ttft=0.49s
+2026-12-05 01:49:49,006 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 512 tokens in 7.85s (69.9 tok/s), prompt: 297, finish_reason=length, max_tokens=512, request_max_tokens=512, stream_model_ttft=0.52s, stream_visible_ttft=0.52s
+2026-12-05 01:49:49,040 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=2.0ms/76
+2026-12-05 01:49:49,050 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=2.0ms/77
+2026-12-05 01:49:49,051 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 512 tokens in 7.89s (80.3 tok/s), prompt: 336, finish_reason=length, max_tokens=512, request_max_tokens=512, stream_model_ttft=1.52s, stream_visible_ttft=1.52s
+2026-12-05 01:49:49,052 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 512 tokens in 7.90s (77.9 tok/s), prompt: 384, finish_reason=length, max_tokens=512, request_max_tokens=512, stream_model_ttft=1.32s, stream_visible_ttft=1.32s
+2026-12-05 01:49:49,057 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 1969 tokens across 10 caches
+2026-12-05 01:49:50,008 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=2.1ms/78
+2026-12-05 01:49:50,008 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 128 tokens in 0.95s (177.9 tok/s), prompt: 1969, finish_reason=length, max_tokens=128, request_max_tokens=128, stream_model_ttft=0.23s, stream_visible_ttft=0.23s
+2026-12-05 01:49:50,015 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 7334 tokens across 10 caches
+2026-12-05 01:49:51,942 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=2.1ms/79
+2026-12-05 01:49:51,943 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 128 tokens in 1.93s (168.6 tok/s), prompt: 7334, finish_reason=length, max_tokens=128, request_max_tokens=128, stream_model_ttft=1.17s, stream_visible_ttft=1.17s
+2026-12-05 01:49:51,956 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 27859 tokens across 10 caches
+2026-12-05 01:49:52,920 - omlx.scheduler - INFO - Reserved prefill capacity for 27859 tokens across 10 caches (+0.62GB)
+2026-12-05 01:49:56,104 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=2.1ms/80
+2026-12-05 01:49:56,105 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 128 tokens in 4.16s (137.1 tok/s), prompt: 27859, finish_reason=length, max_tokens=128, request_max_tokens=128, stream_model_ttft=3.22s, stream_visible_ttft=3.22s
+2026-12-05 01:49:56,110 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 1969 tokens across 10 caches
+2026-12-05 01:49:57,055 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=2.2ms/81
+2026-12-05 01:49:57,055 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 128 tokens in 0.95s (178.1 tok/s), prompt: 1969, finish_reason=length, max_tokens=128, request_max_tokens=128, stream_model_ttft=0.23s, stream_visible_ttft=0.23s
+2026-12-05 01:49:57,062 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 7334 tokens across 10 caches
+2026-12-05 01:49:58,567 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=2.2ms/82
+2026-12-05 01:49:58,568 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 128 tokens in 1.51s (169.0 tok/s), prompt: 7334, finish_reason=length, max_tokens=128, request_max_tokens=128, stream_model_ttft=0.75s, stream_visible_ttft=0.75s
+2026-12-05 01:49:58,581 - omlx.scheduler - INFO - Reserved QSA indexer capacity for 27859 tokens across 10 caches
+2026-12-05 01:49:59,398 - omlx.scheduler - INFO - Reserved prefill capacity for 27859 tokens across 10 caches (+0.62GB)
+2026-12-05 01:50:02,238 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=2.2ms/83
+2026-12-05 01:50:02,238 - omlx.server - INFO - Chat completion: model=Qwen4-35B-A3B-oQ8e-mtp, 128 tokens in 3.66s (161.2 tok/s), prompt: 27859, finish_reason=length, max_tokens=128, request_max_tokens=128, stream_model_ttft=2.87s, stream_visible_ttft=2.87s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-05 01:50:02,419 - omlx.process_memory_enforcer - INFO - Process memory enforcer stopped
+2026-12-05 01:50:02,419 - omlx.server - INFO - Process memory enforcer stopped
+2026-12-05 01:50:02,419 - omlx.admin.hf_downloader - INFO - HF Downloader shut down
+2026-12-05 01:50:02,419 - omlx.server - INFO - HF Downloader stopped
+2026-12-05 01:50:02,419 - omlx.engine_pool - INFO - Unloading model: Qwen4-35B-A3B-oQ8e-mtp (immediate abort)
+2026-12-05 01:50:02,420 - omlx.engine_core - INFO - Engine stopped
+2026-12-05 01:50:02,420 - omlx.scheduler - INFO - Scheduler shutdown initiated...
+2026-12-05 01:50:02,420 - omlx.scheduler - INFO - Scheduler shutdown completed
+2026-12-05 01:50:02,541 - omlx.scheduler - INFO - Deep reset completed - all caches cleared
+2026-12-05 01:50:02,675 - omlx.engine.vlm - INFO - VLMBatchedEngine stopped
+2026-12-05 01:50:03,409 - omlx.engine_pool - INFO - Settle for 'Qwen4-35B-A3B-oQ8e-mtp' stalled at 56.94GB across two rounds (need>=57.65GB); skipping further settle rounds
+2026-12-05 01:50:03,524 - omlx.engine_pool - INFO - Engine pool shutdown complete
+2026-12-05 01:50:03,524 - omlx.server - INFO - Engine pool shutdown
+INFO:     Application shutdown complete.
+INFO:     Finished server process [12017]
