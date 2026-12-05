@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compute summary_tables.json and generate 6 charts for Qwen4-35B-A3B M5 Ultra (TF vs oMLX) vs DGX Spark (TF vs SGLang)."""
+"""Compute summary_tables.json and generate 8 charts for Qwen4-35B-A3B M5 Ultra (TF vs oMLX) vs DGX Spark (TF vs SGLang)."""
 from __future__ import annotations
 
 import copy
@@ -246,6 +246,7 @@ def summarize_rows(rows: list[dict]) -> dict:
         "weighted_client_decode_tok_s": round(comp_toks / decode_s, 3) if decode_s > 0 else None,
         "mean_ttft_s": round(mean(ttfts), 4),
         "median_ttft_s": round(median(ttfts), 4),
+        "p95_ttft_s": round(float(np.percentile(ttfts, 95)), 4) if ttfts else None,
         "mean_itl_p50_ms": round(mean(itl_p50s), 2) if itl_p50s else None,
         "mean_itl_p95_ms": round(mean(itl_p95s), 2) if itl_p95s else None,
         "mean_tokens_per_round": round(mean(tprs), 3) if tprs else None,
@@ -433,7 +434,7 @@ def line_style_for(arm_id: str) -> tuple[str, str]:
 
 def add_shared_legend(fig, arm_list: list[tuple[str, str, str]], ncol: int = 4):
     handles = [mpatches.Patch(color=c, label=l) for _, l, c in arm_list]
-    fig.legend(
+    return fig.legend(
         handles=handles,
         loc="outside lower center",
         ncol=min(ncol, len(handles)),
@@ -807,6 +808,147 @@ def chart_sampling_greedy_vs_card(summary: dict, arms: dict[str, dict]):
     plt.close(fig)
 
 
+def chart_specbench_prompt_distribution(summary: dict, arms: dict[str, dict]):
+    """Per-prompt decode tok/s distribution (32 greedy SpecBench prompts) by suite and arm."""
+    arm_list = active_arms(arms)
+    fig, axes = plt.subplots(1, 3, figsize=(13.4, 6.4), sharey=True, layout="constrained")
+    fig.suptitle("SpecBench Greedy Per-Prompt Decode Throughput Distribution (tok/s, higher is better)")
+
+    y = np.arange(len(arm_list))
+    rng = np.random.default_rng(1234)  # fixed seed: jitter is reproducible
+    for ax, (sid, sname) in zip(axes, SUITES_ORDER):
+        per_arm = []
+        for a, _, _ in arm_list:
+            vals = [eff_decode_tps(r) for r in arms[a]["specbench_greedy"] if r["suite"] == sid]
+            per_arm.append([v for v in vals if v is not None])
+        xmax = max(max(v) for v in per_arm if v)
+        for i, ((a, _, c), vals) in enumerate(zip(arm_list, per_arm)):
+            if not vals:
+                continue
+            ax.boxplot(
+                [vals],
+                positions=[i],
+                orientation="horizontal",
+                widths=0.62,
+                whis=(0, 100),
+                showfliers=False,
+                patch_artist=True,
+                boxprops=dict(facecolor=c, alpha=0.28, edgecolor=c, linewidth=1.2),
+                medianprops=dict(color=c, linewidth=2.4),
+                whiskerprops=dict(color=c, linewidth=1.1),
+                capprops=dict(color=c, linewidth=1.1),
+            )
+            jitter = rng.uniform(-0.2, 0.2, size=len(vals))
+            ax.scatter(vals, i + jitter, s=11, color=c, edgecolor="white", linewidth=0.4, zorder=3)
+            peak = max(vals)
+            ax.annotate(
+                f"{peak:.0f}",
+                xy=(peak, i),
+                xytext=(5, 0),
+                textcoords="offset points",
+                ha="left",
+                va="center",
+                fontsize=7.8,
+                color="#1E293B",
+            )
+        ax.set_xlim(0, xmax * 1.16)
+        ax.set_xlabel("Per-prompt decode (tok/s)")
+        ax.set_title(sname)
+        ax.grid(axis="x", alpha=0.25)
+        ax.grid(axis="y", visible=False)
+
+    axes[0].set_yticks(y)
+    axes[0].set_yticklabels([l for _, l, _ in arm_list], fontsize=8.8)
+    axes[0].invert_yaxis()
+    leg = add_shared_legend(fig, arm_list, ncol=4)
+    leg.set_title(
+        "Box = IQR, thick line = median, whiskers = min to max, dots = individual prompts, number = prompt peak (tok/s)",
+        prop={"size": 8.6},
+    )
+    fig.savefig(CHARTS / "specbench_prompt_distribution.png", dpi=180, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+def chart_latency_ttft_itl(summary: dict, arms: dict[str, dict]):
+    """Single-stream SpecBench TTFT (mean, p95) beside SSE ITL p50 and effective ms per token."""
+    arm_list = active_arms(arms)
+    g = summary["specbench_greedy"]
+    fig, (ax_t, ax_i) = plt.subplots(1, 2, figsize=(13.0, 6.2), sharey=True, layout="constrained")
+    fig.suptitle("Single-Stream SpecBench Latency (n=32 greedy prompts, c=1, lower is better)")
+
+    y = np.arange(len(arm_list))
+    h = 0.38
+    colors = [c for _, _, c in arm_list]
+
+    t_mean = [g[a]["overall"]["mean_ttft_s"] * 1000.0 for a, _, _ in arm_list]
+    t_p95 = [g[a]["overall"]["p95_ttft_s"] * 1000.0 for a, _, _ in arm_list]
+    ax_t.barh(y - h / 2, t_mean, height=h, color=colors, edgecolor="#1E293B", linewidth=0.5)
+    ax_t.barh(y + h / 2, t_p95, height=h, color=colors, alpha=0.45, hatch="///", edgecolor="#1E293B", linewidth=0.5)
+    for yy, v in zip(y - h / 2, t_mean):
+        ax_t.annotate(f"{v:.0f}", xy=(v, yy), xytext=(3, 0), textcoords="offset points", ha="left", va="center", fontsize=7.8)
+    for yy, v in zip(y + h / 2, t_p95):
+        ax_t.annotate(f"{v:.0f}", xy=(v, yy), xytext=(3, 0), textcoords="offset points", ha="left", va="center", fontsize=7.8, color="#475569")
+    ax_t.set_xlim(0, max(t_p95) * 1.15)
+    ax_t.set_xlabel("Time to first token (ms)")
+    ax_t.set_title("TTFT: mean (solid) and p95 (hatched)")
+    ax_t.grid(axis="x", alpha=0.25)
+    ax_t.grid(axis="y", visible=False)
+    ax_t.legend(
+        handles=[
+            mpatches.Patch(facecolor="#94A3B8", edgecolor="#1E293B", label="Mean TTFT"),
+            mpatches.Patch(facecolor="#94A3B8", alpha=0.45, hatch="///", edgecolor="#1E293B", label="p95 TTFT"),
+        ],
+        loc="lower right",
+        fontsize=8.5,
+        frameon=True,
+        facecolor="white",
+        edgecolor="#CBD5E1",
+    )
+
+    itl = [g[a]["overall"]["mean_itl_p50_ms"] for a, _, _ in arm_list]
+    per_tok = [1000.0 / g[a]["overall"]["mean_decode_tok_s"] for a, _, _ in arm_list]
+    is_chunked = ["omlx" in a for a, _, _ in arm_list]
+    bars = ax_i.barh(y - h / 2, itl, height=h, color=colors, edgecolor="#1E293B", linewidth=0.5)
+    for b, chunked in zip(bars, is_chunked):
+        if chunked:
+            b.set_hatch("xx")
+            b.set_alpha(0.55)
+    ax_i.barh(y + h / 2, per_tok, height=h, color="#334155", alpha=0.75, edgecolor="#1E293B", linewidth=0.5)
+    for yy, v, (a, _, _), chunked in zip(y - h / 2, itl, arm_list, is_chunked):
+        label = f"{v:.1f}"
+        if chunked:
+            tok_per_flush = v * g[a]["overall"]["mean_decode_tok_s"] / 1000.0
+            label += f"  SSE flush, ~{tok_per_flush:.0f} tok/chunk"
+        ax_i.annotate(label, xy=(v, yy), xytext=(3, 0), textcoords="offset points", ha="left", va="center", fontsize=7.8)
+    for yy, v in zip(y + h / 2, per_tok):
+        ax_i.annotate(f"{v:.1f}", xy=(v, yy), xytext=(3, 0), textcoords="offset points", ha="left", va="center", fontsize=7.8, color="#334155")
+    ax_i.set_xlim(0, max(itl) * 1.75)
+    ax_i.set_xlabel("Milliseconds")
+    ax_i.set_title("SSE ITL p50 vs effective ms per token")
+    ax_i.grid(axis="x", alpha=0.25)
+    ax_i.grid(axis="y", visible=False)
+    ax_i.legend(
+        handles=[
+            mpatches.Patch(facecolor="#94A3B8", edgecolor="#1E293B", label="SSE ITL p50 (one round or chunk)"),
+            mpatches.Patch(facecolor="#94A3B8", alpha=0.55, hatch="xx", edgecolor="#1E293B", label="oMLX: chunk flush cadence, not decode"),
+            mpatches.Patch(facecolor="#334155", alpha=0.75, edgecolor="#1E293B", label="1000 / mean decode tok/s"),
+        ],
+        loc="lower right",
+        fontsize=8.5,
+        frameon=True,
+        facecolor="white",
+        edgecolor="#CBD5E1",
+    )
+
+    ax_t.set_yticks(y)
+    ax_t.set_yticklabels([l for _, l, _ in arm_list], fontsize=8.8)
+    ax_t.invert_yaxis()
+
+    add_shared_legend(fig, arm_list, ncol=4)
+    fig.savefig(CHARTS / "latency_ttft_itl.png", dpi=180, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
 def main():
     arms = load_arm_data()
     if not arms:
@@ -818,7 +960,9 @@ def main():
     chart_concurrency_scaling(summary, arms)
     chart_prefill_and_ttft(summary, arms)
     chart_sampling_greedy_vs_card(summary, arms)
-    print(f"Generated summary_tables.json and 6 charts for {len(arms)} arm(s): {[a for a, _, _ in active_arms(arms)]}")
+    chart_specbench_prompt_distribution(summary, arms)
+    chart_latency_ttft_itl(summary, arms)
+    print(f"Generated summary_tables.json and 8 charts for {len(arms)} arm(s): {[a for a, _, _ in active_arms(arms)]}")
 
 
 if __name__ == "__main__":

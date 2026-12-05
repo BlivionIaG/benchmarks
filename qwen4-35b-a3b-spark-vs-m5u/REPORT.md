@@ -58,6 +58,16 @@ Below is the 4-panel dashboard generated directly by [`merveenoyan/specbench`](h
 
 *(Chart rendered by `speculation_benchmark.visualize` from [`merveenoyan/specbench`](https://github.com/merveenoyan/specbench); speculative rows are paired with their host/engine Plain baseline and pooled over the `n=32` greedy SpecBench sweep.)*
 
+The same `generate_visualizations` call also writes three standalone panels, kept here at full width. All three are rendered by [`merveenoyan/specbench`](https://github.com/merveenoyan/specbench) from the same [`results/specbench_summary.json`](results/specbench_summary.json) rows:
+
+[![Decode throughput and speedup vs draft tokens, rendered by merveenoyan/specbench](charts/specbench_throughput_speedup.png)](charts/specbench_throughput_speedup.png)
+
+[![Token acceptance rate vs requested draft tokens, rendered by merveenoyan/specbench](charts/specbench_acceptance_rate.png)](charts/specbench_acceptance_rate.png)
+
+[![Peak memory per arm and speculator overhead, rendered by merveenoyan/specbench](charts/specbench_memory_overhead.png)](charts/specbench_memory_overhead.png)
+
+*(Standalone charts rendered by `speculation_benchmark.visualize` from [`merveenoyan/specbench`](https://github.com/merveenoyan/specbench). Mean decode is in tok/s (higher is better), acceptance in % of drafted tokens, and memory in GiB (lower is better). Memory bars are weight-loaded or RSS footprints, as listed in Section 1.)*
+
 ---
 
 ## 3. Greedy Parity & Cross-Engine Verification
@@ -104,6 +114,10 @@ Four clear engine behaviors jump out:
   - Conversely, `spark-sglang-fp8-dflash2` hits **96.27 tok/s** mean on LiveCodeBench (peaking at **146.5 tok/s** on `abc388_a` and `133.9 tok/s` on `abc387_a`, averaging `4.09` tokens/round!) vs TensorFold's `87.38 tok/s`.
   - Under **MTP**, TensorFold beats SGLang by **1.35x** (`61.43` vs `45.57 tok/s`), despite SGLang logging higher tokens/round (`2.48` vs `2.37`), because SGLang `NEXTN` runs 3 separate draft-decode steps plus a `29 ms` verify/overhead cadence (`55.53 ms` SSE ITL vs TensorFold's `37.43 ms`).
 
+The mean hides how spread out each arm is. The per-prompt view below plots all 32 greedy prompts, one dot each, by suite (decode tok/s, higher is better). Plain arms stay tight: Spark TF and SGLang Plain stay within 0.5 tok/s per suite and M5U TF Plain within 8.4 tok/s; the widest is oMLX Plain on LiveCodeBench, at 162.5 to 183.5 tok/s. Speculative arms spread out with acceptance: in LiveCodeBench, Spark SGLang DFlash2 ranges from 59.1 to 146.5 tok/s and Spark TF DFlash2 from 65.0 to 114.1 tok/s. Medians and peaks for every arm and suite come from the per-prompt rows in `results/<arm>.json`:
+
+[![Per-prompt decode throughput distribution by suite and arm across 32 SpecBench greedy prompts](charts/specbench_prompt_distribution.png)](charts/specbench_prompt_distribution.png)
+
 ---
 
 ## 5. Speculation Economics: Acceptance Yield vs Round Latency
@@ -131,6 +145,10 @@ Why each engine lands where it does on the scatter plot:
 1. **Draft cost vs base step time:** On M5 Ultra Metal, TensorFold's base round takes `10.84 ms`, so DFlash2's `+9.17 ms` round overhead (`+84.6%`) outpaces its higher yield (`2.494` vs `2.250`), letting MTP win easily (`141.9` vs `119.8 tok/s`). In `oMLX v0.8.5`, even faster custom Metal kernels push Plain to `178.1 tok/s` (`~5.6 ms` effective token latency) and Lightning MTP achieves a `70.81%` token hit rate (`2.239` tok/cycle), giving a clean `+19.3%` boost to `212.4 tok/s`.
 2. **DGX Spark CUDA inversion + SGLang MTP vs DFlash2 split:** On DGX Spark (`~31–32 ms` Plain step), TensorFold DFlash2 adds only `+10.07 ms` (`+31.5%`) to harvest `3.154` tokens/round, jumping `2.35x` to `73.4 tok/s`. SGLang `DFLASH` drafts full 7-token blocks every step (`3.422` tokens/round across matched decode snapshots, **`4.086` on LiveCodeBench**), turning block verification into `96.27 tok/s` on LiveCodeBench even though heavier `Coding` misses lower `mean` slightly (`71.86` vs `73.38 tok/s`). Conversely, SGLang's `NEXTN` MTP loop incurs ~`55.5 ms` per 3-step round vs TensorFold's `37.4 ms` adaptive MTP loop, explaining why TensorFold MTP (`61.4 tok/s`) outperforms SGLang MTP (`45.6 tok/s`).
 3. **Note on SSE `itl_p50`:** oMLX batches ~18–21 tokens per SSE flush (`~102–104 ms` per HTTP chunk) rather than flushing per verify cycle, so `itl_p50` reflects chunk flush cadence rather than decode latency.
+
+The latency chart below puts single-stream TTFT (mean and p95, ms, lower is better) next to SSE ITL p50 and effective time per token (1000 / mean decode tok/s, ms, lower is better). It covers the same 32 greedy prompts at c=1, with values from [`results/summary_tables.json`](results/summary_tables.json) (`specbench_greedy.<arm>.overall`: `mean_ttft_s`, `p95_ttft_s`, `mean_itl_p50_ms`, `mean_decode_tok_s`). The oMLX ITL bars are hatched because they measure HTTP chunk flushes, not decode steps. Multiplying ITL p50 by mean decode gives about 18 tokens per flush on oMLX Plain and about 22 on oMLX MTP, while effective per-token time is 5.6 ms and 4.7 ms. The widest TTFT tail is Spark SGLang MTP: 694 ms mean, 2,823 ms p95.
+
+[![Single-stream TTFT mean and p95 beside SSE ITL p50 and effective ms per token, with oMLX chunk-flush cadence marked](charts/latency_ttft_itl.png)](charts/latency_ttft_itl.png)
 
 ---
 
@@ -211,8 +229,10 @@ Stochastic sampling (`T=1.0`, `top_p=0.95`, `top_k=20`) trims speculative accept
 
 ## 9. Reproducibility, Credit & Artifacts
 
-- **SpecBench credit:** Prompt suites (`coding`, `livecodebench`, `knowledge_work`) and the official 4-panel dashboard [`charts/specbench_dashboard.png`](charts/specbench_dashboard.png) are sourced from and rendered using **[`merveenoyan/specbench`](https://github.com/merveenoyan/specbench)** (`speculation_benchmark.visualize.generate_visualizations`).
+- **SpecBench credit:** Prompt suites (`coding`, `livecodebench`, `knowledge_work`), the official 4-panel dashboard [`charts/specbench_dashboard.png`](charts/specbench_dashboard.png), and its three standalone panels [`charts/specbench_throughput_speedup.png`](charts/specbench_throughput_speedup.png), [`charts/specbench_acceptance_rate.png`](charts/specbench_acceptance_rate.png), and [`charts/specbench_memory_overhead.png`](charts/specbench_memory_overhead.png) are sourced from and rendered using **[`merveenoyan/specbench`](https://github.com/merveenoyan/specbench)** (`speculation_benchmark.visualize.generate_visualizations`).
 - **Dataset freezing & frozen inputs:** [`scripts/freeze_specbench.py`](scripts/freeze_specbench.py) generated [`datasets/specbench_frozen.json`](datasets/specbench_frozen.json) from `merveenoyan/specbench`.
 - **Spark FP8 block-128 CUDA patch:** [`scripts/0008-flashnext-cuda-fp8-block128.patch`](scripts/0008-flashnext-cuda-fp8-block128.patch) adds `.fp8` (`"fp8-block128"`) expert/scale loading, `f32`/`bf16` scale-inverse probing, and memory-floor estimation on top of `tensorfold-native 1.3.8` (`-Dsm=121 -Dflashnext-shape=a3b`).
 - **Benchmark harness:** [`scripts/run_specbench_tf.py`](scripts/run_specbench_tf.py) drives `/v1/chat/completions` streaming with `seed=1234`, measuring decode throughput, TTFT, `cached_tokens`, ITL percentiles, speculative acceptance counters, concurrency `c=1/4/8`, and two-pass cold prefill.
-- **Summary tables & charts:** [`scripts/make_charts.py`](scripts/make_charts.py) and [`scripts/export_specbench_dashboard.py`](scripts/export_specbench_dashboard.py) regenerate [`results/summary_tables.json`](results/summary_tables.json), [`results/specbench_summary.json`](results/specbench_summary.json), and all seven PNG charts from [`results/`](results/).
+- **Summary tables & charts:** [`scripts/make_charts.py`](scripts/make_charts.py) and [`scripts/export_specbench_dashboard.py`](scripts/export_specbench_dashboard.py) regenerate [`results/summary_tables.json`](results/summary_tables.json), [`results/specbench_summary.json`](results/specbench_summary.json), and all 12 PNG charts from [`results/`](results/):
+  - From [`scripts/make_charts.py`](scripts/make_charts.py) (8): [`charts/headline.png`](charts/headline.png), [`charts/specbench_suites.png`](charts/specbench_suites.png), [`charts/specbench_prompt_distribution.png`](charts/specbench_prompt_distribution.png), [`charts/speculation_acceptance.png`](charts/speculation_acceptance.png), [`charts/latency_ttft_itl.png`](charts/latency_ttft_itl.png), [`charts/concurrency_scaling.png`](charts/concurrency_scaling.png), [`charts/prefill_and_ttft.png`](charts/prefill_and_ttft.png), [`charts/sampling_greedy_vs_card.png`](charts/sampling_greedy_vs_card.png).
+  - From [`scripts/export_specbench_dashboard.py`](scripts/export_specbench_dashboard.py) via `merveenoyan/specbench` (4): [`charts/specbench_dashboard.png`](charts/specbench_dashboard.png), [`charts/specbench_throughput_speedup.png`](charts/specbench_throughput_speedup.png), [`charts/specbench_acceptance_rate.png`](charts/specbench_acceptance_rate.png), [`charts/specbench_memory_overhead.png`](charts/specbench_memory_overhead.png).
