@@ -443,6 +443,1490 @@
       }
     }
   },
+  "draft_sweeps": {
+    "acceptance_definition": {
+      "omlx": "Per prompt from the serve log record MTP[i] (i=1..32; MTP[0] is the warmup): tokens_per_round = tok/cycle, accepted/drafted = accept=a/d. Record tokens must equal completion_tokens or completion_tokens+1 (stop token). acceptance_rate_pct = 100 * sum(accepted) / sum(drafted).",
+      "sglang": "Per prompt, the Prefill batch group for that request is aligned 1-to-1 in send order (new-token == prompt_tokens) and tokens_per_round = mean 'accept len' over its bs=1 Decode batch snapshots (2 s log interval, so very short replies have none). rounds = round(completion_tokens / tokens_per_round), drafted = rounds * draft_n, accepted = completion_tokens - rounds; acceptance_rate_pct = 100 * sum(accepted) / sum(drafted) over matched prompts. Identical to the method used for the spark-sglang-fp8-mtp and -dflash2 arms."
+    },
+    "adaptive_references": {
+      "m5u": {
+        "omlx_adaptive_mtp": {
+          "acceptance_rate_pct": 70.81,
+          "arm": "m5u-omlx-oq8-mtp",
+          "by_suite": {
+            "coding": 211.621,
+            "knowledge_work": 199.973,
+            "livecodebench": 221.562
+          },
+          "mean_decode_tok_s": 212.437,
+          "mean_tokens_per_round": 2.239
+        },
+        "tf_metal_adaptive_mtp": {
+          "acceptance_rate_pct": 57.7,
+          "arm": "m5u-oq8-mtp",
+          "by_suite": {
+            "coding": 138.386,
+            "knowledge_work": 140.747,
+            "livecodebench": 146.301
+          },
+          "mean_decode_tok_s": 141.944,
+          "mean_tokens_per_round": 2.25
+        },
+        "tf_metal_dflash2": {
+          "acceptance_rate_pct": 55.58,
+          "arm": "m5u-oq8-dflash2",
+          "by_suite": {
+            "coding": 103.473,
+            "knowledge_work": 125.277,
+            "livecodebench": 132.379
+          },
+          "mean_decode_tok_s": 119.764,
+          "mean_tokens_per_round": 2.494
+        }
+      },
+      "spark": {
+        "tf_cuda_adaptive_mtp": {
+          "acceptance_rate_pct": 62.05,
+          "arm": "spark-fp8-mtp",
+          "by_suite": {
+            "coding": 58.268,
+            "knowledge_work": 61.419,
+            "livecodebench": 64.589
+          },
+          "mean_decode_tok_s": 61.426,
+          "mean_tokens_per_round": 2.366
+        },
+        "tf_cuda_dflash2": {
+          "acceptance_rate_pct": 42.54,
+          "arm": "spark-fp8-dflash2",
+          "by_suite": {
+            "coding": 62.057,
+            "knowledge_work": 69.356,
+            "livecodebench": 87.383
+          },
+          "mean_decode_tok_s": 73.379,
+          "mean_tokens_per_round": 3.154
+        }
+      }
+    },
+    "sweeps": {
+      "m5u_omlx_mtp": {
+        "best_by_bucket": {
+          "coding": {
+            "draft_n": 2,
+            "label": "N=2",
+            "mean_decode_tok_s": 221.234
+          },
+          "knowledge_work": {
+            "draft_n": 2,
+            "label": "N=2",
+            "mean_decode_tok_s": 209.89
+          },
+          "livecodebench": {
+            "draft_n": 2,
+            "label": "N=2",
+            "mean_decode_tok_s": 233.357
+          },
+          "overall": {
+            "draft_n": 2,
+            "label": "N=2",
+            "mean_decode_tok_s": 222.944
+          }
+        },
+        "draft_n_meaning": "MTP draft depth N (tokens drafted per round)",
+        "failed_points": [],
+        "points": [
+          {
+            "by_suite": {
+              "coding": {
+                "acceptance_rate_pct": null,
+                "mean_decode_tok_s": 183.42,
+                "mean_tokens_per_round": null,
+                "mean_ttft_s": 0.2563,
+                "median_decode_tok_s": 183.455,
+                "n": 12,
+                "n_acceptance_rows": 0,
+                "speedup_vs_n0": 1.0,
+                "total_accepted": 0,
+                "total_completion_tokens": 11157,
+                "total_drafted": 0,
+                "weighted_decode_tok_s": 183.634
+              },
+              "knowledge_work": {
+                "acceptance_rate_pct": null,
+                "mean_decode_tok_s": 168.945,
+                "mean_tokens_per_round": null,
+                "mean_ttft_s": 0.5584,
+                "median_decode_tok_s": 170.17,
+                "n": 8,
+                "n_acceptance_rows": 0,
+                "speedup_vs_n0": 1.0,
+                "total_accepted": 0,
+                "total_completion_tokens": 8192,
+                "total_drafted": 0,
+                "weighted_decode_tok_s": 169.081
+              },
+              "livecodebench": {
+                "acceptance_rate_pct": null,
+                "mean_decode_tok_s": 178.84,
+                "mean_tokens_per_round": null,
+                "mean_ttft_s": 0.117,
+                "median_decode_tok_s": 182.822,
+                "n": 12,
+                "n_acceptance_rows": 0,
+                "speedup_vs_n0": 1.0,
+                "total_accepted": 0,
+                "total_completion_tokens": 7424,
+                "total_drafted": 0,
+                "weighted_decode_tok_s": 180.2
+              }
+            },
+            "draft_n": 0,
+            "label": "Plain",
+            "overall": {
+              "acceptance_rate_pct": null,
+              "mean_decode_tok_s": 178.084,
+              "mean_tokens_per_round": null,
+              "mean_ttft_s": 0.2796,
+              "median_decode_tok_s": 183.126,
+              "n": 32,
+              "n_acceptance_rows": 0,
+              "speedup_vs_n0": 1.0,
+              "total_accepted": 0,
+              "total_completion_tokens": 26773,
+              "total_drafted": 0,
+              "weighted_decode_tok_s": 178.005
+            },
+            "result_file": "m5u-omlx-oq8-plain.json",
+            "serve_log": "serve_m5u-omlx-oq8-plain.log",
+            "status": "ok",
+            "weights": {
+              "source": "oMLX 'Loaded model ... actual'",
+              "total_gb": 57.31
+            }
+          },
+          {
+            "by_suite": {
+              "coding": {
+                "acceptance_rate_pct": 76.9,
+                "mean_decode_tok_s": 210.482,
+                "mean_tokens_per_round": 1.806,
+                "mean_ttft_s": 0.0939,
+                "median_decode_tok_s": 209.271,
+                "n": 12,
+                "n_acceptance_rows": 12,
+                "speedup_vs_n0": 1.148,
+                "total_accepted": 4766,
+                "total_completion_tokens": 11157,
+                "total_drafted": 6198,
+                "weighted_decode_tok_s": 209.762
+              },
+              "knowledge_work": {
+                "acceptance_rate_pct": 83.93,
+                "mean_decode_tok_s": 198.895,
+                "mean_tokens_per_round": 1.909,
+                "mean_ttft_s": 0.3132,
+                "median_decode_tok_s": 201.04,
+                "n": 8,
+                "n_acceptance_rows": 8,
+                "speedup_vs_n0": 1.177,
+                "total_accepted": 3535,
+                "total_completion_tokens": 8192,
+                "total_drafted": 4212,
+                "weighted_decode_tok_s": 198.901
+              },
+              "livecodebench": {
+                "acceptance_rate_pct": 84.96,
+                "mean_decode_tok_s": 213.714,
+                "mean_tokens_per_round": 1.939,
+                "mean_ttft_s": 0.1053,
+                "median_decode_tok_s": 217.989,
+                "n": 12,
+                "n_acceptance_rows": 12,
+                "speedup_vs_n0": 1.195,
+                "total_accepted": 3379,
+                "total_completion_tokens": 7424,
+                "total_drafted": 3977,
+                "weighted_decode_tok_s": 219.012
+              }
+            },
+            "draft_n": 1,
+            "label": "N=1",
+            "max_draft_depth_logged": 1,
+            "overall": {
+              "acceptance_rate_pct": 81.18,
+              "mean_decode_tok_s": 208.797,
+              "mean_tokens_per_round": 1.882,
+              "mean_ttft_s": 0.153,
+              "median_decode_tok_s": 208.443,
+              "n": 32,
+              "n_acceptance_rows": 32,
+              "speedup_vs_n0": 1.172,
+              "total_accepted": 11680,
+              "total_completion_tokens": 26773,
+              "total_drafted": 14387,
+              "weighted_decode_tok_s": 208.719
+            },
+            "result_file": "sweep_m5u-omlx-oq8-mtp-n1.json",
+            "serve_log": "serve_sweep_m5u-omlx-oq8-mtp-n1.log",
+            "status": "ok",
+            "weights": {
+              "source": "oMLX 'Loaded model ... actual'",
+              "total_gb": 58.14
+            }
+          },
+          {
+            "by_suite": {
+              "coding": {
+                "acceptance_rate_pct": 65.75,
+                "mean_decode_tok_s": 221.234,
+                "mean_tokens_per_round": 2.208,
+                "mean_ttft_s": 0.0941,
+                "median_decode_tok_s": 218.047,
+                "n": 12,
+                "n_acceptance_rows": 12,
+                "speedup_vs_n0": 1.206,
+                "total_accepted": 5900,
+                "total_completion_tokens": 11157,
+                "total_drafted": 8974,
+                "weighted_decode_tok_s": 219.524
+              },
+              "knowledge_work": {
+                "acceptance_rate_pct": 71.91,
+                "mean_decode_tok_s": 209.89,
+                "mean_tokens_per_round": 2.393,
+                "mean_ttft_s": 0.3137,
+                "median_decode_tok_s": 209.358,
+                "n": 8,
+                "n_acceptance_rows": 8,
+                "speedup_vs_n0": 1.242,
+                "total_accepted": 4418,
+                "total_completion_tokens": 8192,
+                "total_drafted": 6144,
+                "weighted_decode_tok_s": 209.752
+              },
+              "livecodebench": {
+                "acceptance_rate_pct": 71.78,
+                "mean_decode_tok_s": 233.357,
+                "mean_tokens_per_round": 2.492,
+                "mean_ttft_s": 0.1065,
+                "median_decode_tok_s": 234.762,
+                "n": 12,
+                "n_acceptance_rows": 12,
+                "speedup_vs_n0": 1.305,
+                "total_accepted": 4190,
+                "total_completion_tokens": 7424,
+                "total_drafted": 5837,
+                "weighted_decode_tok_s": 234.551
+              }
+            },
+            "draft_n": 2,
+            "label": "N=2",
+            "max_draft_depth_logged": 2,
+            "overall": {
+              "acceptance_rate_pct": 69.23,
+              "mean_decode_tok_s": 222.944,
+              "mean_tokens_per_round": 2.36,
+              "mean_ttft_s": 0.1537,
+              "median_decode_tok_s": 217.015,
+              "n": 32,
+              "n_acceptance_rows": 32,
+              "speedup_vs_n0": 1.252,
+              "total_accepted": 14508,
+              "total_completion_tokens": 26773,
+              "total_drafted": 20955,
+              "weighted_decode_tok_s": 220.297
+            },
+            "result_file": "sweep_m5u-omlx-oq8-mtp-n2.json",
+            "serve_log": "serve_sweep_m5u-omlx-oq8-mtp-n2.log",
+            "status": "ok",
+            "weights": {
+              "source": "oMLX 'Loaded model ... actual'",
+              "total_gb": 58.14
+            }
+          },
+          {
+            "by_suite": {
+              "coding": {
+                "acceptance_rate_pct": 59.72,
+                "mean_decode_tok_s": 197.351,
+                "mean_tokens_per_round": 2.332,
+                "mean_ttft_s": 0.0958,
+                "median_decode_tok_s": 195.334,
+                "n": 12,
+                "n_acceptance_rows": 12,
+                "speedup_vs_n0": 1.076,
+                "total_accepted": 6180,
+                "total_completion_tokens": 11157,
+                "total_drafted": 10349,
+                "weighted_decode_tok_s": 195.585
+              },
+              "knowledge_work": {
+                "acceptance_rate_pct": 63.99,
+                "mean_decode_tok_s": 187.797,
+                "mean_tokens_per_round": 2.546,
+                "mean_ttft_s": 0.3146,
+                "median_decode_tok_s": 186.862,
+                "n": 8,
+                "n_acceptance_rows": 8,
+                "speedup_vs_n0": 1.112,
+                "total_accepted": 4626,
+                "total_completion_tokens": 8192,
+                "total_drafted": 7229,
+                "weighted_decode_tok_s": 187.458
+              },
+              "livecodebench": {
+                "acceptance_rate_pct": 63.82,
+                "mean_decode_tok_s": 213.84,
+                "mean_tokens_per_round": 2.713,
+                "mean_ttft_s": 0.1079,
+                "median_decode_tok_s": 212.09,
+                "n": 12,
+                "n_acceptance_rows": 12,
+                "speedup_vs_n0": 1.196,
+                "total_accepted": 4385,
+                "total_completion_tokens": 7424,
+                "total_drafted": 6871,
+                "weighted_decode_tok_s": 210.253
+              }
+            },
+            "draft_n": 3,
+            "label": "N=3",
+            "max_draft_depth_logged": 3,
+            "overall": {
+              "acceptance_rate_pct": 62.13,
+              "mean_decode_tok_s": 201.146,
+              "mean_tokens_per_round": 2.528,
+              "mean_ttft_s": 0.155,
+              "median_decode_tok_s": 198.348,
+              "n": 32,
+              "n_acceptance_rows": 32,
+              "speedup_vs_n0": 1.13,
+              "total_accepted": 15191,
+              "total_completion_tokens": 26773,
+              "total_drafted": 24449,
+              "weighted_decode_tok_s": 196.781
+            },
+            "result_file": "sweep_m5u-omlx-oq8-mtp-n3.json",
+            "serve_log": "serve_sweep_m5u-omlx-oq8-mtp-n3.log",
+            "status": "ok",
+            "weights": {
+              "source": "oMLX 'Loaded model ... actual'",
+              "total_gb": 58.14
+            }
+          },
+          {
+            "by_suite": {
+              "coding": {
+                "acceptance_rate_pct": 57.33,
+                "mean_decode_tok_s": 162.802,
+                "mean_tokens_per_round": 2.355,
+                "mean_ttft_s": 0.0973,
+                "median_decode_tok_s": 160.888,
+                "n": 12,
+                "n_acceptance_rows": 12,
+                "speedup_vs_n0": 0.888,
+                "total_accepted": 6222,
+                "total_completion_tokens": 11157,
+                "total_drafted": 10853,
+                "weighted_decode_tok_s": 160.989
+              },
+              "knowledge_work": {
+                "acceptance_rate_pct": 61.17,
+                "mean_decode_tok_s": 158.691,
+                "mean_tokens_per_round": 2.586,
+                "mean_ttft_s": 0.3153,
+                "median_decode_tok_s": 159.052,
+                "n": 8,
+                "n_acceptance_rows": 8,
+                "speedup_vs_n0": 0.939,
+                "total_accepted": 4686,
+                "total_completion_tokens": 8192,
+                "total_drafted": 7661,
+                "weighted_decode_tok_s": 158.441
+              },
+              "livecodebench": {
+                "acceptance_rate_pct": 61.22,
+                "mean_decode_tok_s": 178.284,
+                "mean_tokens_per_round": 2.751,
+                "mean_ttft_s": 0.1086,
+                "median_decode_tok_s": 176.594,
+                "n": 12,
+                "n_acceptance_rows": 12,
+                "speedup_vs_n0": 0.997,
+                "total_accepted": 4429,
+                "total_completion_tokens": 7424,
+                "total_drafted": 7234,
+                "weighted_decode_tok_s": 174.491
+              }
+            },
+            "draft_n": 4,
+            "label": "N=4",
+            "max_draft_depth_logged": 4,
+            "overall": {
+              "acceptance_rate_pct": 59.57,
+              "mean_decode_tok_s": 167.58,
+              "mean_tokens_per_round": 2.561,
+              "mean_ttft_s": 0.156,
+              "median_decode_tok_s": 164.149,
+              "n": 32,
+              "n_acceptance_rows": 32,
+              "speedup_vs_n0": 0.941,
+              "total_accepted": 15337,
+              "total_completion_tokens": 26773,
+              "total_drafted": 25748,
+              "weighted_decode_tok_s": 163.696
+            },
+            "result_file": "sweep_m5u-omlx-oq8-mtp-n4.json",
+            "serve_log": "serve_sweep_m5u-omlx-oq8-mtp-n4.log",
+            "status": "ok",
+            "weights": {
+              "source": "oMLX 'Loaded model ... actual'",
+              "total_gb": 58.15
+            }
+          },
+          {
+            "by_suite": {
+              "coding": {
+                "acceptance_rate_pct": 56.72,
+                "mean_decode_tok_s": 128.605,
+                "mean_tokens_per_round": 2.359,
+                "mean_ttft_s": 0.1003,
+                "median_decode_tok_s": 127.022,
+                "n": 12,
+                "n_acceptance_rows": 12,
+                "speedup_vs_n0": 0.701,
+                "total_accepted": 6230,
+                "total_completion_tokens": 11157,
+                "total_drafted": 10984,
+                "weighted_decode_tok_s": 126.987
+              },
+              "knowledge_work": {
+                "acceptance_rate_pct": 60.42,
+                "mean_decode_tok_s": 124.268,
+                "mean_tokens_per_round": 2.596,
+                "mean_ttft_s": 0.3161,
+                "median_decode_tok_s": 125.079,
+                "n": 8,
+                "n_acceptance_rows": 8,
+                "speedup_vs_n0": 0.736,
+                "total_accepted": 4698,
+                "total_completion_tokens": 8192,
+                "total_drafted": 7776,
+                "weighted_decode_tok_s": 124.038
+              },
+              "livecodebench": {
+                "acceptance_rate_pct": 60.42,
+                "mean_decode_tok_s": 142.507,
+                "mean_tokens_per_round": 2.768,
+                "mean_ttft_s": 0.1114,
+                "median_decode_tok_s": 141.215,
+                "n": 12,
+                "n_acceptance_rows": 12,
+                "speedup_vs_n0": 0.797,
+                "total_accepted": 4446,
+                "total_completion_tokens": 7424,
+                "total_drafted": 7359,
+                "weighted_decode_tok_s": 138.371
+              }
+            },
+            "draft_n": 6,
+            "label": "N=6",
+            "max_draft_depth_logged": 6,
+            "overall": {
+              "acceptance_rate_pct": 58.86,
+              "mean_decode_tok_s": 132.734,
+              "mean_tokens_per_round": 2.572,
+              "mean_ttft_s": 0.1584,
+              "median_decode_tok_s": 130.418,
+              "n": 32,
+              "n_acceptance_rows": 32,
+              "speedup_vs_n0": 0.745,
+              "total_accepted": 15374,
+              "total_completion_tokens": 26773,
+              "total_drafted": 26119,
+              "weighted_decode_tok_s": 128.991
+            },
+            "result_file": "sweep_m5u-omlx-oq8-mtp-n6.json",
+            "serve_log": "serve_sweep_m5u-omlx-oq8-mtp-n6.log",
+            "status": "ok",
+            "weights": {
+              "source": "oMLX 'Loaded model ... actual'",
+              "total_gb": 58.14
+            }
+          }
+        ],
+        "title": "M5 Ultra, oMLX v0.8.5 MTP at fixed depth N"
+      },
+      "spark_sglang_dflash2": {
+        "best_by_bucket": {
+          "coding": {
+            "draft_n": 3,
+            "label": "B=4",
+            "mean_decode_tok_s": 57.634
+          },
+          "knowledge_work": {
+            "draft_n": 5,
+            "label": "B=6",
+            "mean_decode_tok_s": 61.303
+          },
+          "livecodebench": {
+            "draft_n": 7,
+            "label": "B=8 (default)",
+            "mean_decode_tok_s": 96.27
+          },
+          "overall": {
+            "draft_n": 7,
+            "label": "B=8 (default)",
+            "mean_decode_tok_s": 71.858
+          }
+        },
+        "draft_n_meaning": "B-1 drafted tokens per round (--speculative-dflash-block-size B)",
+        "failed_points": [
+          {
+            "draft_n": 11,
+            "engine_args": {
+              "mem_fraction_static": 0.68,
+              "speculative_algorithm": "DFLASH",
+              "speculative_dflash_block_size": 12,
+              "speculative_num_draft_tokens": 12,
+              "speculative_num_steps": 1
+            },
+            "error": "ValueError: Loaded weights leave no GPU memory for the KV cache under --mem-fraction-static=0.68. Raise --mem-fraction-static above 0.516 (minimum viable = 1 - available/pre = 0.5159). If using speculative decoding, draft weights are now counted.",
+            "label": "B=12",
+            "serve_log": "serve_sweep_spark-sglang-fp8-dflash2-bs12.log",
+            "status": "startup_failed",
+            "weights": {
+              "draft_gb": 1.38,
+              "draft_model": "DFlash2DraftModel",
+              "source": "SGLang 'Load weight end ... mem usage'",
+              "target_gb": 56.69,
+              "total_gb": 58.07
+            }
+          },
+          {
+            "draft_n": 15,
+            "engine_args": {
+              "mem_fraction_static": 0.68,
+              "speculative_algorithm": "DFLASH",
+              "speculative_dflash_block_size": 16,
+              "speculative_num_draft_tokens": 16,
+              "speculative_num_steps": 1
+            },
+            "error": "ValueError: Loaded weights leave no GPU memory for the KV cache under --mem-fraction-static=0.68. Raise --mem-fraction-static above 0.524 (minimum viable = 1 - available/pre = 0.5234). If using speculative decoding, draft weights are now counted.",
+            "label": "B=16",
+            "serve_log": "serve_sweep_spark-sglang-fp8-dflash2-bs16.log",
+            "status": "startup_failed",
+            "weights": {
+              "draft_gb": 1.33,
+              "draft_model": "DFlash2DraftModel",
+              "source": "SGLang 'Load weight end ... mem usage'",
+              "target_gb": 57.6,
+              "total_gb": 58.93
+            }
+          }
+        ],
+        "points": [
+          {
+            "by_suite": {
+              "coding": {
+                "acceptance_rate_pct": null,
+                "mean_decode_tok_s": 32.342,
+                "mean_tokens_per_round": null,
+                "mean_ttft_s": 0.1947,
+                "median_decode_tok_s": 32.366,
+                "n": 12,
+                "n_acceptance_rows": 0,
+                "speedup_vs_n0": 1.0,
+                "total_accepted": 0,
+                "total_completion_tokens": 11833,
+                "total_drafted": 0,
+                "weighted_decode_tok_s": 32.372
+              },
+              "knowledge_work": {
+                "acceptance_rate_pct": null,
+                "mean_decode_tok_s": 31.656,
+                "mean_tokens_per_round": null,
+                "mean_ttft_s": 0.7078,
+                "median_decode_tok_s": 31.663,
+                "n": 8,
+                "n_acceptance_rows": 0,
+                "speedup_vs_n0": 1.0,
+                "total_accepted": 0,
+                "total_completion_tokens": 8192,
+                "total_drafted": 0,
+                "weighted_decode_tok_s": 31.686
+              },
+              "livecodebench": {
+                "acceptance_rate_pct": null,
+                "mean_decode_tok_s": 32.339,
+                "mean_tokens_per_round": null,
+                "mean_ttft_s": 0.2404,
+                "median_decode_tok_s": 32.347,
+                "n": 12,
+                "n_acceptance_rows": 0,
+                "speedup_vs_n0": 1.0,
+                "total_accepted": 0,
+                "total_completion_tokens": 7517,
+                "total_drafted": 0,
+                "weighted_decode_tok_s": 32.309
+              }
+            },
+            "draft_n": 0,
+            "engine_args": {
+              "mem_fraction_static": 0.6,
+              "speculative_algorithm": null,
+              "speculative_dflash_block_size": null,
+              "speculative_num_draft_tokens": null,
+              "speculative_num_steps": null
+            },
+            "label": "Plain (B=1)",
+            "overall": {
+              "acceptance_rate_pct": null,
+              "mean_decode_tok_s": 32.169,
+              "mean_tokens_per_round": null,
+              "mean_ttft_s": 0.3401,
+              "median_decode_tok_s": 32.312,
+              "n": 32,
+              "n_acceptance_rows": 0,
+              "speedup_vs_n0": 1.0,
+              "total_accepted": 0,
+              "total_completion_tokens": 27542,
+              "total_drafted": 0,
+              "weighted_decode_tok_s": 32.148
+            },
+            "result_file": "spark-sglang-fp8-plain.json",
+            "serve_log": "serve_spark-sglang-fp8-plain.log",
+            "status": "ok",
+            "weights": {
+              "source": "SGLang 'Load weight end ... mem usage'",
+              "target_gb": 53.92,
+              "total_gb": 53.92
+            }
+          },
+          {
+            "by_suite": {
+              "coding": {
+                "acceptance_rate_pct": 72.21,
+                "mean_decode_tok_s": 42.351,
+                "mean_tokens_per_round": 1.727,
+                "mean_ttft_s": 0.2098,
+                "median_decode_tok_s": 42.89,
+                "n": 12,
+                "n_acceptance_rows": 12,
+                "speedup_vs_n0": 1.309,
+                "total_accepted": 4102,
+                "total_completion_tokens": 9783,
+                "total_drafted": 5681,
+                "weighted_decode_tok_s": 42.28
+              },
+              "knowledge_work": {
+                "acceptance_rate_pct": 79.77,
+                "mean_decode_tok_s": 42.725,
+                "mean_tokens_per_round": 1.798,
+                "mean_ttft_s": 0.7639,
+                "median_decode_tok_s": 42.64,
+                "n": 8,
+                "n_acceptance_rows": 8,
+                "speedup_vs_n0": 1.35,
+                "total_accepted": 3635,
+                "total_completion_tokens": 8192,
+                "total_drafted": 4557,
+                "weighted_decode_tok_s": 42.749
+              },
+              "livecodebench": {
+                "acceptance_rate_pct": 82.5,
+                "mean_decode_tok_s": 45.375,
+                "mean_tokens_per_round": 1.839,
+                "mean_ttft_s": 0.2597,
+                "median_decode_tok_s": 45.692,
+                "n": 12,
+                "n_acceptance_rows": 10,
+                "speedup_vs_n0": 1.403,
+                "total_accepted": 3461,
+                "total_completion_tokens": 7711,
+                "total_drafted": 4195,
+                "weighted_decode_tok_s": 44.988
+              }
+            },
+            "draft_n": 1,
+            "engine_args": {
+              "mem_fraction_static": 0.68,
+              "speculative_algorithm": "DFLASH",
+              "speculative_dflash_block_size": 2,
+              "speculative_num_draft_tokens": 2,
+              "speculative_num_steps": 1
+            },
+            "label": "B=2",
+            "overall": {
+              "acceptance_rate_pct": 77.59,
+              "mean_decode_tok_s": 43.579,
+              "mean_tokens_per_round": 1.783,
+              "mean_ttft_s": 0.367,
+              "median_decode_tok_s": 43.16,
+              "n": 32,
+              "n_acceptance_rows": 30,
+              "speedup_vs_n0": 1.355,
+              "total_accepted": 11198,
+              "total_completion_tokens": 25686,
+              "total_drafted": 14433,
+              "weighted_decode_tok_s": 43.212
+            },
+            "result_file": "sweep_spark-sglang-fp8-dflash2-bs2.json",
+            "serve_log": "serve_sweep_spark-sglang-fp8-dflash2-bs2.log",
+            "status": "ok",
+            "weights": {
+              "draft_gb": 1.19,
+              "draft_model": "DFlash2DraftModel",
+              "source": "SGLang 'Load weight end ... mem usage'",
+              "target_gb": 56.09,
+              "total_gb": 57.28
+            }
+          },
+          {
+            "by_suite": {
+              "coding": {
+                "acceptance_rate_pct": 50.7,
+                "mean_decode_tok_s": 57.634,
+                "mean_tokens_per_round": 2.563,
+                "mean_ttft_s": 0.2061,
+                "median_decode_tok_s": 55.874,
+                "n": 12,
+                "n_acceptance_rows": 12,
+                "speedup_vs_n0": 1.782,
+                "total_accepted": 6873,
+                "total_completion_tokens": 11392,
+                "total_drafted": 13557,
+                "weighted_decode_tok_s": 56.585
+              },
+              "knowledge_work": {
+                "acceptance_rate_pct": 59.61,
+                "mean_decode_tok_s": 60.724,
+                "mean_tokens_per_round": 2.796,
+                "mean_ttft_s": 0.7013,
+                "median_decode_tok_s": 60.12,
+                "n": 8,
+                "n_acceptance_rows": 8,
+                "speedup_vs_n0": 1.918,
+                "total_accepted": 5254,
+                "total_completion_tokens": 8192,
+                "total_drafted": 8814,
+                "weighted_decode_tok_s": 60.492
+              },
+              "livecodebench": {
+                "acceptance_rate_pct": 62.74,
+                "mean_decode_tok_s": 72.037,
+                "mean_tokens_per_round": 2.989,
+                "mean_ttft_s": 0.2577,
+                "median_decode_tok_s": 73.328,
+                "n": 12,
+                "n_acceptance_rows": 10,
+                "speedup_vs_n0": 2.228,
+                "total_accepted": 5195,
+                "total_completion_tokens": 8012,
+                "total_drafted": 8280,
+                "weighted_decode_tok_s": 65.125
+              }
+            },
+            "draft_n": 3,
+            "engine_args": {
+              "mem_fraction_static": 0.68,
+              "speculative_algorithm": "DFLASH",
+              "speculative_dflash_block_size": 4,
+              "speculative_num_draft_tokens": 4,
+              "speculative_num_steps": 1
+            },
+            "label": "B=4",
+            "overall": {
+              "acceptance_rate_pct": 56.51,
+              "mean_decode_tok_s": 63.808,
+              "mean_tokens_per_round": 2.767,
+              "mean_ttft_s": 0.3493,
+              "median_decode_tok_s": 60.163,
+              "n": 32,
+              "n_acceptance_rows": 30,
+              "speedup_vs_n0": 1.984,
+              "total_accepted": 17322,
+              "total_completion_tokens": 27596,
+              "total_drafted": 30651,
+              "weighted_decode_tok_s": 60.021
+            },
+            "result_file": "sweep_spark-sglang-fp8-dflash2-bs4.json",
+            "serve_log": "serve_sweep_spark-sglang-fp8-dflash2-bs4.log",
+            "status": "ok",
+            "weights": {
+              "draft_gb": 1.32,
+              "draft_model": "DFlash2DraftModel",
+              "source": "SGLang 'Load weight end ... mem usage'",
+              "target_gb": 56.69,
+              "total_gb": 58.01
+            }
+          },
+          {
+            "by_suite": {
+              "coding": {
+                "acceptance_rate_pct": 35.5,
+                "mean_decode_tok_s": 56.554,
+                "mean_tokens_per_round": 2.802,
+                "mean_ttft_s": 0.2215,
+                "median_decode_tok_s": 57.464,
+                "n": 12,
+                "n_acceptance_rows": 11,
+                "speedup_vs_n0": 1.749,
+                "total_accepted": 6715,
+                "total_completion_tokens": 10516,
+                "total_drafted": 18915,
+                "weighted_decode_tok_s": 55.815
+              },
+              "knowledge_work": {
+                "acceptance_rate_pct": 44.23,
+                "mean_decode_tok_s": 61.303,
+                "mean_tokens_per_round": 3.231,
+                "mean_ttft_s": 0.714,
+                "median_decode_tok_s": 61.753,
+                "n": 8,
+                "n_acceptance_rows": 8,
+                "speedup_vs_n0": 1.937,
+                "total_accepted": 5641,
+                "total_completion_tokens": 8192,
+                "total_drafted": 12755,
+                "weighted_decode_tok_s": 60.901
+              },
+              "livecodebench": {
+                "acceptance_rate_pct": 48.3,
+                "mean_decode_tok_s": 84.247,
+                "mean_tokens_per_round": 3.532,
+                "mean_ttft_s": 0.2826,
+                "median_decode_tok_s": 75.953,
+                "n": 12,
+                "n_acceptance_rows": 10,
+                "speedup_vs_n0": 2.605,
+                "total_accepted": 5984,
+                "total_completion_tokens": 8514,
+                "total_drafted": 12390,
+                "weighted_decode_tok_s": 69.518
+              }
+            },
+            "draft_n": 5,
+            "engine_args": {
+              "mem_fraction_static": 0.68,
+              "speculative_algorithm": "DFLASH",
+              "speculative_dflash_block_size": 6,
+              "speculative_num_draft_tokens": 6,
+              "speculative_num_steps": 1
+            },
+            "label": "B=6",
+            "overall": {
+              "acceptance_rate_pct": 41.63,
+              "mean_decode_tok_s": 68.126,
+              "mean_tokens_per_round": 3.172,
+              "mean_ttft_s": 0.3675,
+              "median_decode_tok_s": 59.983,
+              "n": 32,
+              "n_acceptance_rows": 29,
+              "speedup_vs_n0": 2.118,
+              "total_accepted": 18340,
+              "total_completion_tokens": 27222,
+              "total_drafted": 44060,
+              "weighted_decode_tok_s": 61.119
+            },
+            "result_file": "sweep_spark-sglang-fp8-dflash2-bs6.json",
+            "serve_log": "serve_sweep_spark-sglang-fp8-dflash2-bs6.log",
+            "status": "ok",
+            "weights": {
+              "draft_gb": 0.6,
+              "draft_model": "DFlash2DraftModel",
+              "source": "SGLang 'Load weight end ... mem usage'",
+              "target_gb": 57.54,
+              "total_gb": 58.14
+            }
+          },
+          {
+            "by_suite": {
+              "coding": {
+                "acceptance_rate_pct": 26.63,
+                "mean_decode_tok_s": 55.124,
+                "mean_tokens_per_round": 2.87,
+                "mean_ttft_s": 0.2119,
+                "median_decode_tok_s": 54.4,
+                "n": 12,
+                "n_acceptance_rows": 11,
+                "speedup_vs_n0": 1.704,
+                "total_accepted": 6959,
+                "total_completion_tokens": 10710,
+                "total_drafted": 26131,
+                "weighted_decode_tok_s": 55.072
+              },
+              "knowledge_work": {
+                "acceptance_rate_pct": 32.96,
+                "mean_decode_tok_s": 60.34,
+                "mean_tokens_per_round": 3.351,
+                "mean_ttft_s": 0.6958,
+                "median_decode_tok_s": 57.514,
+                "n": 8,
+                "n_acceptance_rows": 8,
+                "speedup_vs_n0": 1.906,
+                "total_accepted": 5715,
+                "total_completion_tokens": 8192,
+                "total_drafted": 17339,
+                "weighted_decode_tok_s": 59.724
+              },
+              "livecodebench": {
+                "acceptance_rate_pct": 40.47,
+                "mean_decode_tok_s": 96.27,
+                "mean_tokens_per_round": 4.086,
+                "mean_ttft_s": 0.2588,
+                "median_decode_tok_s": 92.976,
+                "n": 12,
+                "n_acceptance_rows": 10,
+                "speedup_vs_n0": 2.977,
+                "total_accepted": 5770,
+                "total_completion_tokens": 7859,
+                "total_drafted": 14259,
+                "weighted_decode_tok_s": 74.438
+              }
+            },
+            "draft_n": 7,
+            "engine_args": {
+              "mem_fraction_static": 0.68,
+              "speculative_algorithm": "DFLASH",
+              "speculative_dflash_block_size": 8,
+              "speculative_num_draft_tokens": 8,
+              "speculative_num_steps": 1
+            },
+            "label": "B=8 (default)",
+            "overall": {
+              "acceptance_rate_pct": 31.95,
+              "mean_decode_tok_s": 71.858,
+              "mean_tokens_per_round": 3.422,
+              "mean_ttft_s": 0.3504,
+              "median_decode_tok_s": 59.963,
+              "n": 32,
+              "n_acceptance_rows": 29,
+              "speedup_vs_n0": 2.234,
+              "total_accepted": 18444,
+              "total_completion_tokens": 26761,
+              "total_drafted": 57729,
+              "weighted_decode_tok_s": 61.208
+            },
+            "result_file": "spark-sglang-fp8-dflash2.json",
+            "serve_log": "serve_spark-sglang-fp8-dflash2.log",
+            "status": "ok",
+            "weights": {
+              "draft_gb": 1.37,
+              "draft_model": "DFlash2DraftModel",
+              "source": "SGLang 'Load weight end ... mem usage'",
+              "target_gb": 55.84,
+              "total_gb": 57.21
+            }
+          }
+        ],
+        "title": "DGX Spark, SGLang PR #55182 DFlash2 at block size B"
+      },
+      "spark_sglang_nextn": {
+        "best_by_bucket": {
+          "coding": {
+            "draft_n": 1,
+            "label": "N=1",
+            "mean_decode_tok_s": 48.181
+          },
+          "knowledge_work": {
+            "draft_n": 2,
+            "label": "N=2",
+            "mean_decode_tok_s": 48.373
+          },
+          "livecodebench": {
+            "draft_n": 2,
+            "label": "N=2",
+            "mean_decode_tok_s": 50.773
+          },
+          "overall": {
+            "draft_n": 2,
+            "label": "N=2",
+            "mean_decode_tok_s": 48.744
+          }
+        },
+        "draft_n_meaning": "--speculative-num-steps N (N+1 draft tokens verified per round, topk=1)",
+        "failed_points": [],
+        "points": [
+          {
+            "by_suite": {
+              "coding": {
+                "acceptance_rate_pct": null,
+                "mean_decode_tok_s": 32.342,
+                "mean_tokens_per_round": null,
+                "mean_ttft_s": 0.1947,
+                "median_decode_tok_s": 32.366,
+                "n": 12,
+                "n_acceptance_rows": 0,
+                "speedup_vs_n0": 1.0,
+                "total_accepted": 0,
+                "total_completion_tokens": 11833,
+                "total_drafted": 0,
+                "weighted_decode_tok_s": 32.372
+              },
+              "knowledge_work": {
+                "acceptance_rate_pct": null,
+                "mean_decode_tok_s": 31.656,
+                "mean_tokens_per_round": null,
+                "mean_ttft_s": 0.7078,
+                "median_decode_tok_s": 31.663,
+                "n": 8,
+                "n_acceptance_rows": 0,
+                "speedup_vs_n0": 1.0,
+                "total_accepted": 0,
+                "total_completion_tokens": 8192,
+                "total_drafted": 0,
+                "weighted_decode_tok_s": 31.686
+              },
+              "livecodebench": {
+                "acceptance_rate_pct": null,
+                "mean_decode_tok_s": 32.339,
+                "mean_tokens_per_round": null,
+                "mean_ttft_s": 0.2404,
+                "median_decode_tok_s": 32.347,
+                "n": 12,
+                "n_acceptance_rows": 0,
+                "speedup_vs_n0": 1.0,
+                "total_accepted": 0,
+                "total_completion_tokens": 7517,
+                "total_drafted": 0,
+                "weighted_decode_tok_s": 32.309
+              }
+            },
+            "draft_n": 0,
+            "engine_args": {
+              "mem_fraction_static": 0.6,
+              "speculative_algorithm": null,
+              "speculative_dflash_block_size": null,
+              "speculative_num_draft_tokens": null,
+              "speculative_num_steps": null
+            },
+            "label": "Plain",
+            "overall": {
+              "acceptance_rate_pct": null,
+              "mean_decode_tok_s": 32.169,
+              "mean_tokens_per_round": null,
+              "mean_ttft_s": 0.3401,
+              "median_decode_tok_s": 32.312,
+              "n": 32,
+              "n_acceptance_rows": 0,
+              "speedup_vs_n0": 1.0,
+              "total_accepted": 0,
+              "total_completion_tokens": 27542,
+              "total_drafted": 0,
+              "weighted_decode_tok_s": 32.148
+            },
+            "result_file": "spark-sglang-fp8-plain.json",
+            "serve_log": "serve_spark-sglang-fp8-plain.log",
+            "status": "ok",
+            "weights": {
+              "source": "SGLang 'Load weight end ... mem usage'",
+              "target_gb": 53.92,
+              "total_gb": 53.92
+            }
+          },
+          {
+            "by_suite": {
+              "coding": {
+                "acceptance_rate_pct": 80.73,
+                "mean_decode_tok_s": 48.181,
+                "mean_tokens_per_round": 1.813,
+                "mean_ttft_s": 0.2067,
+                "median_decode_tok_s": 47.421,
+                "n": 12,
+                "n_acceptance_rows": 11,
+                "speedup_vs_n0": 1.49,
+                "total_accepted": 4509,
+                "total_completion_tokens": 10112,
+                "total_drafted": 5585,
+                "weighted_decode_tok_s": 47.167
+              },
+              "knowledge_work": {
+                "acceptance_rate_pct": 84.71,
+                "mean_decode_tok_s": 46.772,
+                "mean_tokens_per_round": 1.847,
+                "mean_ttft_s": 0.7293,
+                "median_decode_tok_s": 46.74,
+                "n": 8,
+                "n_acceptance_rows": 8,
+                "speedup_vs_n0": 1.478,
+                "total_accepted": 3757,
+                "total_completion_tokens": 8192,
+                "total_drafted": 4435,
+                "weighted_decode_tok_s": 46.81
+              },
+              "livecodebench": {
+                "acceptance_rate_pct": 83.98,
+                "mean_decode_tok_s": 48.859,
+                "mean_tokens_per_round": 1.859,
+                "mean_ttft_s": 0.2602,
+                "median_decode_tok_s": 48.872,
+                "n": 12,
+                "n_acceptance_rows": 9,
+                "speedup_vs_n0": 1.511,
+                "total_accepted": 3454,
+                "total_completion_tokens": 7661,
+                "total_drafted": 4113,
+                "weighted_decode_tok_s": 47.962
+              }
+            },
+            "draft_n": 1,
+            "engine_args": {
+              "mem_fraction_static": 0.68,
+              "speculative_algorithm": "EAGLE",
+              "speculative_dflash_block_size": null,
+              "speculative_num_draft_tokens": 2,
+              "speculative_num_steps": 1
+            },
+            "label": "N=1",
+            "overall": {
+              "acceptance_rate_pct": 82.93,
+              "mean_decode_tok_s": 48.083,
+              "mean_tokens_per_round": 1.837,
+              "mean_ttft_s": 0.3574,
+              "median_decode_tok_s": 47.421,
+              "n": 32,
+              "n_acceptance_rows": 28,
+              "speedup_vs_n0": 1.495,
+              "total_accepted": 11720,
+              "total_completion_tokens": 25965,
+              "total_drafted": 14133,
+              "weighted_decode_tok_s": 47.284
+            },
+            "result_file": "sweep_spark-sglang-fp8-mtp-n1.json",
+            "serve_log": "serve_sweep_spark-sglang-fp8-mtp-n1.log",
+            "status": "ok",
+            "weights": {
+              "draft_gb": 1.12,
+              "draft_model": "Qwen4ExpForCausalLMMTP",
+              "source": "SGLang 'Load weight end ... mem usage'",
+              "target_gb": 55.92,
+              "total_gb": 57.04
+            }
+          },
+          {
+            "by_suite": {
+              "coding": {
+                "acceptance_rate_pct": 60.36,
+                "mean_decode_tok_s": 46.963,
+                "mean_tokens_per_round": 2.219,
+                "mean_ttft_s": 0.2217,
+                "median_decode_tok_s": 46.809,
+                "n": 12,
+                "n_acceptance_rows": 12,
+                "speedup_vs_n0": 1.452,
+                "total_accepted": 5799,
+                "total_completion_tokens": 10603,
+                "total_drafted": 9608,
+                "weighted_decode_tok_s": 46.192
+              },
+              "knowledge_work": {
+                "acceptance_rate_pct": 67.67,
+                "mean_decode_tok_s": 48.373,
+                "mean_tokens_per_round": 2.356,
+                "mean_ttft_s": 0.7557,
+                "median_decode_tok_s": 48.53,
+                "n": 8,
+                "n_acceptance_rows": 8,
+                "speedup_vs_n0": 1.528,
+                "total_accepted": 4711,
+                "total_completion_tokens": 8192,
+                "total_drafted": 6962,
+                "weighted_decode_tok_s": 48.385
+              },
+              "livecodebench": {
+                "acceptance_rate_pct": 66.11,
+                "mean_decode_tok_s": 50.773,
+                "mean_tokens_per_round": 2.367,
+                "mean_ttft_s": 0.2768,
+                "median_decode_tok_s": 50.428,
+                "n": 12,
+                "n_acceptance_rows": 10,
+                "speedup_vs_n0": 1.57,
+                "total_accepted": 4185,
+                "total_completion_tokens": 7409,
+                "total_drafted": 6330,
+                "weighted_decode_tok_s": 48.44
+              }
+            },
+            "draft_n": 2,
+            "engine_args": {
+              "mem_fraction_static": 0.68,
+              "speculative_algorithm": "EAGLE",
+              "speculative_dflash_block_size": null,
+              "speculative_num_draft_tokens": 3,
+              "speculative_num_steps": 2
+            },
+            "label": "N=2",
+            "overall": {
+              "acceptance_rate_pct": 64.17,
+              "mean_decode_tok_s": 48.744,
+              "mean_tokens_per_round": 2.305,
+              "mean_ttft_s": 0.3759,
+              "median_decode_tok_s": 47.697,
+              "n": 32,
+              "n_acceptance_rows": 30,
+              "speedup_vs_n0": 1.515,
+              "total_accepted": 14695,
+              "total_completion_tokens": 26204,
+              "total_drafted": 22900,
+              "weighted_decode_tok_s": 47.488
+            },
+            "result_file": "sweep_spark-sglang-fp8-mtp-n2.json",
+            "serve_log": "serve_sweep_spark-sglang-fp8-mtp-n2.log",
+            "status": "ok",
+            "weights": {
+              "draft_gb": 3.53,
+              "draft_model": "Qwen4ExpForCausalLMMTP",
+              "source": "SGLang 'Load weight end ... mem usage'",
+              "target_gb": 57.46,
+              "total_gb": 60.99
+            }
+          },
+          {
+            "by_suite": {
+              "coding": {
+                "acceptance_rate_pct": 45.47,
+                "mean_decode_tok_s": 43.575,
+                "mean_tokens_per_round": 2.367,
+                "mean_ttft_s": 0.2265,
+                "median_decode_tok_s": 42.84,
+                "n": 12,
+                "n_acceptance_rows": 11,
+                "speedup_vs_n0": 1.347,
+                "total_accepted": 6090,
+                "total_completion_tokens": 10572,
+                "total_drafted": 13392,
+                "weighted_decode_tok_s": 42.838
+              },
+              "knowledge_work": {
+                "acceptance_rate_pct": 51.79,
+                "mean_decode_tok_s": 44.933,
+                "mean_tokens_per_round": 2.557,
+                "mean_ttft_s": 2.03,
+                "median_decode_tok_s": 44.788,
+                "n": 8,
+                "n_acceptance_rows": 8,
+                "speedup_vs_n0": 1.419,
+                "total_accepted": 4984,
+                "total_completion_tokens": 8192,
+                "total_drafted": 9624,
+                "weighted_decode_tok_s": 44.911
+              },
+              "livecodebench": {
+                "acceptance_rate_pct": 49.06,
+                "mean_decode_tok_s": 47.981,
+                "mean_tokens_per_round": 2.546,
+                "mean_ttft_s": 0.2699,
+                "median_decode_tok_s": 48.762,
+                "n": 12,
+                "n_acceptance_rows": 11,
+                "speedup_vs_n0": 1.484,
+                "total_accepted": 4608,
+                "total_completion_tokens": 7770,
+                "total_drafted": 9393,
+                "weighted_decode_tok_s": 45.097
+              }
+            },
+            "draft_n": 3,
+            "engine_args": {
+              "mem_fraction_static": 0.68,
+              "speculative_algorithm": "EAGLE",
+              "speculative_dflash_block_size": null,
+              "speculative_num_draft_tokens": 4,
+              "speculative_num_steps": 3
+            },
+            "label": "N=3 (default)",
+            "overall": {
+              "acceptance_rate_pct": 48.39,
+              "mean_decode_tok_s": 45.567,
+              "mean_tokens_per_round": 2.483,
+              "mean_ttft_s": 0.6937,
+              "median_decode_tok_s": 44.598,
+              "n": 32,
+              "n_acceptance_rows": 30,
+              "speedup_vs_n0": 1.416,
+              "total_accepted": 15682,
+              "total_completion_tokens": 26534,
+              "total_drafted": 32409,
+              "weighted_decode_tok_s": 44.114
+            },
+            "result_file": "spark-sglang-fp8-mtp.json",
+            "serve_log": "serve_spark-sglang-fp8-mtp.log",
+            "status": "ok",
+            "weights": {
+              "draft_gb": 4.23,
+              "draft_model": "Qwen4ExpForCausalLMMTP",
+              "source": "SGLang 'Load weight end ... mem usage'",
+              "target_gb": 56.06,
+              "total_gb": 60.29
+            }
+          },
+          {
+            "by_suite": {
+              "coding": {
+                "acceptance_rate_pct": 33.91,
+                "mean_decode_tok_s": 37.079,
+                "mean_tokens_per_round": 2.353,
+                "mean_ttft_s": 0.2322,
+                "median_decode_tok_s": 36.883,
+                "n": 12,
+                "n_acceptance_rows": 12,
+                "speedup_vs_n0": 1.146,
+                "total_accepted": 6126,
+                "total_completion_tokens": 10643,
+                "total_drafted": 18068,
+                "weighted_decode_tok_s": 36.856
+              },
+              "knowledge_work": {
+                "acceptance_rate_pct": 37.1,
+                "mean_decode_tok_s": 36.951,
+                "mean_tokens_per_round": 2.488,
+                "mean_ttft_s": 0.8169,
+                "median_decode_tok_s": 37.233,
+                "n": 8,
+                "n_acceptance_rows": 8,
+                "speedup_vs_n0": 1.167,
+                "total_accepted": 4894,
+                "total_completion_tokens": 8192,
+                "total_drafted": 13192,
+                "weighted_decode_tok_s": 36.943
+              },
+              "livecodebench": {
+                "acceptance_rate_pct": 38.27,
+                "mean_decode_tok_s": 41.615,
+                "mean_tokens_per_round": 2.596,
+                "mean_ttft_s": 0.3055,
+                "median_decode_tok_s": 41.035,
+                "n": 12,
+                "n_acceptance_rows": 11,
+                "speedup_vs_n0": 1.287,
+                "total_accepted": 4620,
+                "total_completion_tokens": 7669,
+                "total_drafted": 12072,
+                "weighted_decode_tok_s": 39.629
+              }
+            },
+            "draft_n": 4,
+            "engine_args": {
+              "mem_fraction_static": 0.68,
+              "speculative_algorithm": "EAGLE",
+              "speculative_dflash_block_size": null,
+              "speculative_num_draft_tokens": 5,
+              "speculative_num_steps": 4
+            },
+            "label": "N=4",
+            "overall": {
+              "acceptance_rate_pct": 36.09,
+              "mean_decode_tok_s": 38.748,
+              "mean_tokens_per_round": 2.474,
+              "mean_ttft_s": 0.4059,
+              "median_decode_tok_s": 38.121,
+              "n": 32,
+              "n_acceptance_rows": 31,
+              "speedup_vs_n0": 1.205,
+              "total_accepted": 15640,
+              "total_completion_tokens": 26504,
+              "total_drafted": 43332,
+              "weighted_decode_tok_s": 37.645
+            },
+            "result_file": "sweep_spark-sglang-fp8-mtp-n4.json",
+            "serve_log": "serve_sweep_spark-sglang-fp8-mtp-n4.log",
+            "status": "ok",
+            "weights": {
+              "draft_gb": 1.77,
+              "draft_model": "Qwen4ExpForCausalLMMTP",
+              "source": "SGLang 'Load weight end ... mem usage'",
+              "target_gb": 57.7,
+              "total_gb": 59.47
+            }
+          },
+          {
+            "by_suite": {
+              "coding": {
+                "acceptance_rate_pct": 23.93,
+                "mean_decode_tok_s": 30.116,
+                "mean_tokens_per_round": 2.437,
+                "mean_ttft_s": 0.2353,
+                "median_decode_tok_s": 30.207,
+                "n": 12,
+                "n_acceptance_rows": 12,
+                "speedup_vs_n0": 0.931,
+                "total_accepted": 6570,
+                "total_completion_tokens": 11145,
+                "total_drafted": 27450,
+                "weighted_decode_tok_s": 30.011
+              },
+              "knowledge_work": {
+                "acceptance_rate_pct": 26.13,
+                "mean_decode_tok_s": 30.596,
+                "mean_tokens_per_round": 2.573,
+                "mean_ttft_s": 0.8082,
+                "median_decode_tok_s": 31.027,
+                "n": 8,
+                "n_acceptance_rows": 8,
+                "speedup_vs_n0": 0.967,
+                "total_accepted": 5002,
+                "total_completion_tokens": 8192,
+                "total_drafted": 19140,
+                "weighted_decode_tok_s": 30.58
+              },
+              "livecodebench": {
+                "acceptance_rate_pct": 25.77,
+                "mean_decode_tok_s": 33.365,
+                "mean_tokens_per_round": 2.624,
+                "mean_ttft_s": 0.3057,
+                "median_decode_tok_s": 33.352,
+                "n": 12,
+                "n_acceptance_rows": 11,
+                "speedup_vs_n0": 1.032,
+                "total_accepted": 5017,
+                "total_completion_tokens": 8290,
+                "total_drafted": 19470,
+                "weighted_decode_tok_s": 31.64
+              }
+            },
+            "draft_n": 6,
+            "engine_args": {
+              "mem_fraction_static": 0.68,
+              "speculative_algorithm": "EAGLE",
+              "speculative_dflash_block_size": null,
+              "speculative_num_draft_tokens": 7,
+              "speculative_num_steps": 6
+            },
+            "label": "N=6",
+            "overall": {
+              "acceptance_rate_pct": 25.11,
+              "mean_decode_tok_s": 31.455,
+              "mean_tokens_per_round": 2.538,
+              "mean_ttft_s": 0.4049,
+              "median_decode_tok_s": 31.2,
+              "n": 32,
+              "n_acceptance_rows": 31,
+              "speedup_vs_n0": 0.978,
+              "total_accepted": 16589,
+              "total_completion_tokens": 27627,
+              "total_drafted": 66060,
+              "weighted_decode_tok_s": 30.654
+            },
+            "result_file": "sweep_spark-sglang-fp8-mtp-n6.json",
+            "serve_log": "serve_sweep_spark-sglang-fp8-mtp-n6.log",
+            "status": "ok",
+            "weights": {
+              "draft_gb": 3.45,
+              "draft_model": "Qwen4ExpForCausalLMMTP",
+              "source": "SGLang 'Load weight end ... mem usage'",
+              "target_gb": 57.49,
+              "total_gb": 60.94
+            }
+          }
+        ],
+        "title": "DGX Spark, SGLang PR #55182 NEXTN MTP at N steps"
+      }
+    },
+    "tensorfold_draft_depth_note": "TensorFold v1.3.8 has no user-tunable draft depth: its MTP and DFlash2 controllers pick the depth adaptively. The Metal build accepts --mtp-drafts 2 without error but it is not in serve --help and the server reports the default 'drafts: MTP + copies' (results/tf_mtp_drafts_probe.txt); the CUDA build refuses the flag (cuda_refusal.zig). TensorFold points are therefore single adaptive reference values, not sweep curves."
+  },
   "parity": {
     "cross_engine_m5u_tf_vs_omlx": {
       "parity-dp-paths": {

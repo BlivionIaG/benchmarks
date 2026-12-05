@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compute summary_tables.json and generate 8 charts for Qwen4-35B-A3B M5 Ultra (TF vs oMLX) vs DGX Spark (TF vs SGLang)."""
+"""Compute summary_tables.json (incl. draft_sweeps) and generate 9 charts for Qwen4-35B-A3B M5 Ultra (TF vs oMLX) vs DGX Spark (TF vs SGLang)."""
 from __future__ import annotations
 
 import copy
@@ -142,6 +142,16 @@ def inject_sglang_spec_stats(arm_data: dict, arm_id: str, draft_max: int) -> dic
     if not log_path.exists():
         return arm_data
     d = copy.deepcopy(arm_data)
+    seq_rows = d.get("parity", []) + d.get("specbench_greedy", []) + d.get("specbench_card", [])
+    align_sglang_decode_snapshots(seq_rows, log_path, draft_max)
+    return d
+
+
+def align_sglang_decode_snapshots(seq_rows: list[dict], log_path: Path, draft_max: int) -> int:
+    """Align SGLang `Prefill batch` groups 1-to-1 with request rows (in send order) and set
+    tokens_per_round = mean `accept len` over that request's bs=1 `Decode batch` snapshots,
+    drafted = rounds * draft_max, accepted = completion_tokens - rounds (rounds = ct / tpr).
+    Mutates seq_rows in place; returns how many rows received stats."""
     txt = log_path.read_text(encoding="utf-8", errors="replace")
 
     groups: list[dict] = []
@@ -163,14 +173,14 @@ def inject_sglang_spec_stats(arm_data: dict, arm_id: str, draft_max: int) -> dic
     if cur is not None:
         groups.append(cur)
 
-    seq_rows = d.get("parity", []) + d.get("specbench_greedy", []) + d.get("specbench_card", [])
     if not seq_rows:
-        return d
+        return 0
     first_pt = seq_rows[0]["prompt_tokens"]
     start = next((i for i, g in enumerate(groups) if g["nseq"] == 1 and g["ntok"] == first_pt), None)
     if start is None:
-        return d
+        return 0
 
+    n_set = 0
     for j, r in enumerate(seq_rows):
         if start + j >= len(groups):
             break
@@ -186,8 +196,9 @@ def inject_sglang_spec_stats(arm_data: dict, arm_id: str, draft_max: int) -> dic
         r["tokens_per_round"] = round(tpr, 4)
         r["drafted"] = rounds * draft_max
         r["accepted"] = max(0, ct - rounds)
+        n_set += 1
 
-    return d
+    return n_set
 
 
 def load_arm_data() -> dict[str, dict]:
@@ -254,6 +265,230 @@ def summarize_rows(rows: list[dict]) -> dict:
         "total_accepted": accepted,
         "acceptance_rate_pct": round(100.0 * accepted / drafted, 2) if drafted > 0 else None,
     }
+
+
+# ---------------------------------------------------------------------------
+# Draft-token sweeps: fixed draft depth, 32 greedy SpecBench prompts, c=1
+# ---------------------------------------------------------------------------
+
+SWEEP_SUITES = [sid for sid, _ in SUITES_ORDER]
+
+# Point tuples: (draft_n, label, result stem in results/, serve log, kind)
+#   kind "arm":    reuse the already-loaded main arm (SGLang arms already log-injected)
+#   kind "omlx":   oMLX sweep run; MTP[0] is the warmup, MTP[1..32] are the 32 greedy prompts in order
+#   kind "sglang": SGLang sweep run; per-request Prefill/Decode batch snapshots (align_sglang_decode_snapshots)
+DRAFT_SWEEPS = [
+    {
+        "id": "m5u_omlx_mtp",
+        "title": "M5 Ultra, oMLX v0.8.5 MTP at fixed depth N",
+        "draft_n_meaning": "MTP draft depth N (tokens drafted per round)",
+        "points": [
+            (0, "Plain", "m5u-omlx-oq8-plain", "serve_m5u-omlx-oq8-plain.log", "arm"),
+            (1, "N=1", "sweep_m5u-omlx-oq8-mtp-n1", "serve_sweep_m5u-omlx-oq8-mtp-n1.log", "omlx"),
+            (2, "N=2", "sweep_m5u-omlx-oq8-mtp-n2", "serve_sweep_m5u-omlx-oq8-mtp-n2.log", "omlx"),
+            (3, "N=3", "sweep_m5u-omlx-oq8-mtp-n3", "serve_sweep_m5u-omlx-oq8-mtp-n3.log", "omlx"),
+            (4, "N=4", "sweep_m5u-omlx-oq8-mtp-n4", "serve_sweep_m5u-omlx-oq8-mtp-n4.log", "omlx"),
+            (6, "N=6", "sweep_m5u-omlx-oq8-mtp-n6", "serve_sweep_m5u-omlx-oq8-mtp-n6.log", "omlx"),
+        ],
+        "failed": [],
+    },
+    {
+        "id": "spark_sglang_nextn",
+        "title": "DGX Spark, SGLang PR #55182 NEXTN MTP at N steps",
+        "draft_n_meaning": "--speculative-num-steps N (N+1 draft tokens verified per round, topk=1)",
+        "points": [
+            (0, "Plain", "spark-sglang-fp8-plain", "serve_spark-sglang-fp8-plain.log", "arm"),
+            (1, "N=1", "sweep_spark-sglang-fp8-mtp-n1", "serve_sweep_spark-sglang-fp8-mtp-n1.log", "sglang"),
+            (2, "N=2", "sweep_spark-sglang-fp8-mtp-n2", "serve_sweep_spark-sglang-fp8-mtp-n2.log", "sglang"),
+            (3, "N=3 (default)", "spark-sglang-fp8-mtp", "serve_spark-sglang-fp8-mtp.log", "arm"),
+            (4, "N=4", "sweep_spark-sglang-fp8-mtp-n4", "serve_sweep_spark-sglang-fp8-mtp-n4.log", "sglang"),
+            (6, "N=6", "sweep_spark-sglang-fp8-mtp-n6", "serve_sweep_spark-sglang-fp8-mtp-n6.log", "sglang"),
+        ],
+        "failed": [],
+    },
+    {
+        "id": "spark_sglang_dflash2",
+        "title": "DGX Spark, SGLang PR #55182 DFlash2 at block size B",
+        "draft_n_meaning": "B-1 drafted tokens per round (--speculative-dflash-block-size B)",
+        "points": [
+            (0, "Plain (B=1)", "spark-sglang-fp8-plain", "serve_spark-sglang-fp8-plain.log", "arm"),
+            (1, "B=2", "sweep_spark-sglang-fp8-dflash2-bs2", "serve_sweep_spark-sglang-fp8-dflash2-bs2.log", "sglang"),
+            (3, "B=4", "sweep_spark-sglang-fp8-dflash2-bs4", "serve_sweep_spark-sglang-fp8-dflash2-bs4.log", "sglang"),
+            (5, "B=6", "sweep_spark-sglang-fp8-dflash2-bs6", "serve_sweep_spark-sglang-fp8-dflash2-bs6.log", "sglang"),
+            (7, "B=8 (default)", "spark-sglang-fp8-dflash2", "serve_spark-sglang-fp8-dflash2.log", "arm"),
+        ],
+        "failed": [
+            (11, "B=12", "serve_sweep_spark-sglang-fp8-dflash2-bs12.log"),
+            (15, "B=16", "serve_sweep_spark-sglang-fp8-dflash2-bs16.log"),
+        ],
+    },
+]
+
+SWEEP_ACCEPTANCE_DEFINITION = {
+    "omlx": (
+        "Per prompt from the serve log record MTP[i] (i=1..32; MTP[0] is the warmup): tokens_per_round = tok/cycle, "
+        "accepted/drafted = accept=a/d. Record tokens must equal completion_tokens or completion_tokens+1 (stop token). "
+        "acceptance_rate_pct = 100 * sum(accepted) / sum(drafted)."
+    ),
+    "sglang": (
+        "Per prompt, the Prefill batch group for that request is aligned 1-to-1 in send order (new-token == prompt_tokens) "
+        "and tokens_per_round = mean 'accept len' over its bs=1 Decode batch snapshots (2 s log interval, so very short "
+        "replies have none). rounds = round(completion_tokens / tokens_per_round), drafted = rounds * draft_n, "
+        "accepted = completion_tokens - rounds; acceptance_rate_pct = 100 * sum(accepted) / sum(drafted) over matched "
+        "prompts. Identical to the method used for the spark-sglang-fp8-mtp and -dflash2 arms."
+    ),
+}
+
+TF_DRAFT_DEPTH_NOTE = (
+    "TensorFold v1.3.8 has no user-tunable draft depth: its MTP and DFlash2 controllers pick the depth adaptively. "
+    "The Metal build accepts --mtp-drafts 2 without error but it is not in serve --help and the server reports the "
+    "default 'drafts: MTP + copies' (results/tf_mtp_drafts_probe.txt); the CUDA build refuses the flag "
+    "(cuda_refusal.zig). TensorFold points are therefore single adaptive reference values, not sweep curves."
+)
+
+
+def _sweep_subset(rows: list[dict]) -> dict:
+    s = summarize_rows(rows)
+    keep = {k: s[k] for k in (
+        "n", "total_completion_tokens", "mean_decode_tok_s", "median_decode_tok_s", "weighted_decode_tok_s",
+        "mean_ttft_s", "mean_tokens_per_round", "total_drafted", "total_accepted", "acceptance_rate_pct",
+    )}
+    keep["n_acceptance_rows"] = sum(1 for r in rows if r.get("tokens_per_round") is not None)
+    return keep
+
+
+def align_omlx_sweep_records(rows: list[dict], log_path: Path) -> int:
+    """oMLX sweep logs: MTP[0] is the warmup request, MTP[1..32] the greedy prompts in send order.
+    Fails loudly if any record is missing, duplicated, or off by more than one stop token.
+    Returns the deepest draft position seen in depth[d1=..,dK=..]."""
+    txt = log_path.read_text(encoding="utf-8", errors="replace")
+    pat = re.compile(
+        r"MTP\[(\d+)\] finish=\S+ tokens=(\d+) cycles=\d+ tok/cycle=([0-9.]+) accept=(\d+)/(\d+) \([0-9.]+%\) depth\[([^\]]*)\]"
+    )
+    by_uid: dict[int, list[tuple[int, float, int, int, int]]] = {}
+    for m in pat.finditer(txt):
+        depth = max((int(k) for k in re.findall(r"d(\d+)=", m.group(6))), default=0)
+        by_uid.setdefault(int(m.group(1)), []).append(
+            (int(m.group(2)), float(m.group(3)), int(m.group(4)), int(m.group(5)), depth)
+        )
+    max_depth = 0
+    for i, r in enumerate(rows):
+        entries = by_uid.get(1 + i, [])
+        if len(entries) != 1 or not 0 <= entries[0][0] - int(r["completion_tokens"]) <= 1:
+            raise SystemExit(f"{log_path.name}: MTP[{1 + i}] does not match prompt {i} ({r['sample_id']}): {entries}")
+        _, tpr, acc, drf, depth = entries[0]
+        r["tokens_per_round"] = tpr
+        r["accepted"] = acc
+        r["drafted"] = drf
+        max_depth = max(max_depth, depth)
+    return max_depth
+
+
+def weights_from_log(log_path: Path) -> dict:
+    """Loaded-weight footprint as the engine logs it (oMLX: 'actual' GB; SGLang: per-model 'mem usage' GB)."""
+    txt = log_path.read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"Loaded model: \S+ \(actual: ([0-9.]+)GB", txt)
+    if m:
+        return {"total_gb": float(m.group(1)), "source": "oMLX 'Loaded model ... actual'"}
+    loads = re.findall(r"Load weight end\.[^\n]*?type=(\w+)[^\n]*?mem usage=([0-9.]+) GB", txt)
+    if not loads:
+        return {}
+    out = {"target_gb": float(loads[0][1]), "source": "SGLang 'Load weight end ... mem usage'"}
+    if len(loads) > 1:
+        out["draft_model"] = loads[1][0]
+        out["draft_gb"] = float(loads[1][1])
+    out["total_gb"] = round(sum(float(x[1]) for x in loads), 2)
+    return out
+
+
+def sglang_spec_args(log_path: Path) -> dict:
+    txt = log_path.read_text(encoding="utf-8", errors="replace")
+    out = {}
+    for key in ("speculative_algorithm", "speculative_num_steps", "speculative_num_draft_tokens",
+                "speculative_dflash_block_size", "mem_fraction_static"):
+        m = re.search(rf"'{key}': ('[^']*'|[^,}}]+)", txt)
+        if m:
+            v = m.group(1).strip("'")
+            out[key] = None if v == "None" else (float(v) if "." in v else (int(v) if v.isdigit() else v))
+    return out
+
+
+def build_draft_sweeps(arms: dict[str, dict], summary: dict) -> dict:
+    out: dict = {
+        "acceptance_definition": SWEEP_ACCEPTANCE_DEFINITION,
+        "tensorfold_draft_depth_note": TF_DRAFT_DEPTH_NOTE,
+        "sweeps": {},
+    }
+    for sw in DRAFT_SWEEPS:
+        points = []
+        for draft_n, label, stem, log_name, kind in sw["points"]:
+            log_path = RESULTS / log_name
+            if kind == "arm":
+                rows = arms[stem]["specbench_greedy"]
+            else:
+                rows = copy.deepcopy(json.loads((RESULTS / f"{stem}.json").read_text())["specbench_greedy"])
+            pt: dict = {"draft_n": draft_n, "label": label, "status": "ok",
+                        "result_file": f"{stem}.json", "serve_log": log_name}
+            if kind == "omlx":
+                pt["max_draft_depth_logged"] = align_omlx_sweep_records(rows, log_path)
+            elif kind == "sglang":
+                align_sglang_decode_snapshots(rows, log_path, draft_n)
+            if "sglang" in stem:
+                pt["engine_args"] = sglang_spec_args(log_path)
+            pt["weights"] = weights_from_log(log_path)
+            pt["overall"] = _sweep_subset(rows)
+            pt["by_suite"] = {sid: _sweep_subset([r for r in rows if r["suite"] == sid]) for sid in SWEEP_SUITES}
+            points.append(pt)
+        base = points[0]
+        for pt in points:
+            for bucket, b_stats in [("overall", base["overall"])] + [(sid, base["by_suite"][sid]) for sid in SWEEP_SUITES]:
+                tgt = pt["overall"] if bucket == "overall" else pt["by_suite"][bucket]
+                tgt["speedup_vs_n0"] = round(tgt["mean_decode_tok_s"] / b_stats["mean_decode_tok_s"], 3)
+        best = {}
+        for bucket in ["overall"] + SWEEP_SUITES:
+            def _val(p, bucket=bucket):
+                return p["overall"]["mean_decode_tok_s"] if bucket == "overall" else p["by_suite"][bucket]["mean_decode_tok_s"]
+            top = max(points, key=_val)
+            best[bucket] = {"draft_n": top["draft_n"], "label": top["label"], "mean_decode_tok_s": _val(top)}
+        failed = []
+        for draft_n, label, log_name in sw["failed"]:
+            txt = (RESULTS / log_name).read_text(encoding="utf-8", errors="replace")
+            err = re.search(r"^ValueError: [^\n]+", txt, flags=re.M)
+            failed.append({
+                "draft_n": draft_n, "label": label, "status": "startup_failed", "serve_log": log_name,
+                "engine_args": sglang_spec_args(RESULTS / log_name),
+                "weights": weights_from_log(RESULTS / log_name),
+                "error": err.group(0) if err else None,
+            })
+        out["sweeps"][sw["id"]] = {
+            "title": sw["title"], "draft_n_meaning": sw["draft_n_meaning"],
+            "points": points, "failed_points": failed, "best_by_bucket": best,
+        }
+
+    g = summary["specbench_greedy"]
+
+    def ref(arm_id: str) -> dict:
+        o = g[arm_id]["overall"]
+        return {
+            "arm": arm_id,
+            "mean_decode_tok_s": o["mean_decode_tok_s"],
+            "by_suite": {sid: g[arm_id]["by_suite"][sid]["mean_decode_tok_s"] for sid in SWEEP_SUITES},
+            "mean_tokens_per_round": o.get("mean_tokens_per_round"),
+            "acceptance_rate_pct": o.get("acceptance_rate_pct"),
+        }
+
+    out["adaptive_references"] = {
+        "m5u": {
+            "omlx_adaptive_mtp": ref("m5u-omlx-oq8-mtp"),
+            "tf_metal_adaptive_mtp": ref("m5u-oq8-mtp"),
+            "tf_metal_dflash2": ref("m5u-oq8-dflash2"),
+        },
+        "spark": {
+            "tf_cuda_adaptive_mtp": ref("spark-fp8-mtp"),
+            "tf_cuda_dflash2": ref("spark-fp8-dflash2"),
+        },
+    }
+    return out
 
 
 def _shared_prefix(a: str, b: str) -> int:
@@ -410,6 +645,8 @@ def build_summary_tables(arms: dict[str, dict]) -> dict:
                 "tokens_per_round": round(row["tokens_per_round"], 3) if row.get("tokens_per_round") is not None else None,
             }
         summary["prefill"][arm_id] = p_out
+
+    summary["draft_sweeps"] = build_draft_sweeps(arms, summary)
 
     (RESULTS / "summary_tables.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
     return summary
@@ -949,6 +1186,108 @@ def chart_latency_ttft_itl(summary: dict, arms: dict[str, dict]):
     plt.close(fig)
 
 
+ARM_COLOR = {arm_id: color for arm_id, _, color in ARMS_ORDER}
+
+
+def chart_draft_token_sweep_comparison(summary: dict):
+    ds = summary["draft_sweeps"]
+    sw = ds["sweeps"]
+    refs = ds["adaptive_references"]
+    rc = {
+        "font.size": 11.0, "axes.titlesize": 12.5, "axes.labelsize": 11.0,
+        "xtick.labelsize": 10.0, "ytick.labelsize": 10.0, "legend.fontsize": 9.5, "figure.titlesize": 14.5,
+    }
+    with plt.rc_context(rc):
+        fig, (ax_l, ax_r) = plt.subplots(1, 2, figsize=(12.5, 5.9), layout="constrained")
+        fig.suptitle("Qwen4-35B-A3B draft-token sweep: mean decode, 32 SpecBench greedy prompts, c=1")
+
+        def curve(ax, sweep_id, color, marker, ls, label, label_pos):
+            pts = sw[sweep_id]["points"]
+            xs = [p["draft_n"] for p in pts]
+            ys = [p["overall"]["mean_decode_tok_s"] for p in pts]
+            ax.plot(xs, ys, color=color, marker=marker, ls=ls, lw=2.4, ms=7.5, mec="white", mew=1.2,
+                    zorder=4, label=label)
+            for p, x, y in zip(pts, xs, ys):
+                if x == 0:
+                    continue
+                dx, dy, ha, va = label_pos.get(x, (0, 8, "center", "bottom"))
+                ax.annotate(f"{y:.1f}", xy=(x, y), xytext=(dx, dy), textcoords="offset points",
+                            ha=ha, va=va, fontsize=9.0, color=color, fontweight="bold", zorder=5)
+            return xs, ys
+
+        def ref_line(ax, y, color, text, x_text, ha, label):
+            ax.axhline(y, color=color, ls="--", lw=1.5, alpha=0.9, zorder=2, label=label)
+            ax.annotate(text, xy=(x_text, y), xytext=(0, 3), textcoords="offset points", ha=ha, va="bottom",
+                        fontsize=9.0, color=color,
+                        bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85), zorder=3)
+
+        # Left: M5 Ultra
+        omlx = ARM_COLOR["m5u-omlx-oq8-mtp"]
+        xs, ys = curve(ax_l, "m5u_omlx_mtp", omlx, "D", "-", "oMLX MTP, fixed depth N",
+                       {1: (8, -4, "left", "top"), 3: (8, 2, "left", "bottom"), 4: (8, 0, "left", "center"),
+                        6: (0, -9, "center", "top")})
+        ax_l.annotate(f"Plain {ys[0]:.1f}", xy=(0, ys[0]), xytext=(8, -2), textcoords="offset points",
+                      ha="left", va="top", fontsize=9.0, color="#334155")
+        r = refs["m5u"]
+        ref_line(ax_l, r["omlx_adaptive_mtp"]["mean_decode_tok_s"], "#3F6212",
+                 f"oMLX adaptive MTP {r['omlx_adaptive_mtp']['mean_decode_tok_s']:.1f}", 6.9, "right",
+                 "oMLX adaptive MTP (default)")
+        ref_line(ax_l, r["tf_metal_adaptive_mtp"]["mean_decode_tok_s"], ARM_COLOR["m5u-oq8-mtp"],
+                 f"TF Metal adaptive MTP {r['tf_metal_adaptive_mtp']['mean_decode_tok_s']:.1f}", -0.35, "left",
+                 "TensorFold Metal adaptive MTP")
+        ref_line(ax_l, r["tf_metal_dflash2"]["mean_decode_tok_s"], ARM_COLOR["m5u-oq8-dflash2"],
+                 f"TF Metal DFlash2 {r['tf_metal_dflash2']['mean_decode_tok_s']:.1f}", -0.35, "left",
+                 "TensorFold Metal DFlash2")
+        ax_l.set_xlim(-0.45, 7.0)
+        ax_l.set_ylim(100, 245)
+        ax_l.set_xticks([0, 1, 2, 3, 4, 6])
+        ax_l.set_xlabel("MTP draft depth N (0 = Plain)")
+        ax_l.set_ylabel("Mean decode (tok/s, higher is better)")
+        ax_l.set_title("M5 Ultra: oMLX v0.8.5 MTP depth sweep")
+
+        # Right: DGX Spark
+        nextn = ARM_COLOR["spark-sglang-fp8-mtp"]
+        dfl = ARM_COLOR["spark-sglang-fp8-dflash2"]
+        curve(ax_r, "spark_sglang_nextn", nextn, "^", "-", "SGLang NEXTN MTP, N steps",
+              {1: (0, 8, "center", "bottom"), 2: (2, -9, "center", "top"), 3: (0, -9, "center", "top"),
+               4: (0, -9, "center", "top"), 6: (0, 8, "center", "bottom")})
+        xs_d, ys_d = curve(ax_r, "spark_sglang_dflash2", dfl, "s", "--", "SGLang DFlash2, B-1 drafts",
+                           {1: (8, -3, "left", "top"), 3: (-6, 6, "right", "bottom"),
+                            5: (0, -9, "center", "top"), 7: (0, -9, "center", "top")})
+        ax_r.annotate(f"Plain {ys_d[0]:.1f}", xy=(0, ys_d[0]), xytext=(8, -2), textcoords="offset points",
+                      ha="left", va="top", fontsize=9.0, color="#334155")
+        r = refs["spark"]
+        ref_line(ax_r, r["tf_cuda_dflash2"]["mean_decode_tok_s"], ARM_COLOR["spark-fp8-dflash2"],
+                 f"TF CUDA DFlash2 {r['tf_cuda_dflash2']['mean_decode_tok_s']:.1f}", -0.35, "left",
+                 "TensorFold CUDA DFlash2")
+        ref_line(ax_r, r["tf_cuda_adaptive_mtp"]["mean_decode_tok_s"], ARM_COLOR["spark-fp8-mtp"],
+                 f"TF CUDA adaptive MTP {r['tf_cuda_adaptive_mtp']['mean_decode_tok_s']:.1f}", -0.35, "left",
+                 "TensorFold CUDA adaptive MTP")
+        failed = ", ".join(f["label"] for f in sw["spark_sglang_dflash2"]["failed_points"])
+        ax_r.text(0.98, 0.03, f"DFlash2 {failed}: startup failed\nat --mem-fraction-static 0.68",
+                  transform=ax_r.transAxes, ha="right", va="bottom", fontsize=9.0, color="#475569",
+                  bbox=dict(boxstyle="round,pad=0.3", fc="#F8FAFC", ec="#CBD5E1"))
+        ax_r.set_xlim(-0.45, 7.6)
+        ax_r.set_ylim(20, 82)
+        ax_r.set_xticks(range(0, 8))
+        ax_r.set_xlabel("Drafted tokens per round (NEXTN N, DFlash2 B-1)")
+        ax_r.set_ylabel("Mean decode (tok/s, higher is better)")
+        ax_r.set_title("DGX Spark: SGLang PR #55182 sweeps")
+
+        for ax in (ax_l, ax_r):
+            ax.grid(axis="x", visible=False)
+        handles, labels = [], []
+        for ax in (ax_l, ax_r):
+            h, l = ax.get_legend_handles_labels()
+            handles += h
+            labels += l
+        fig.legend(handles, labels, loc="outside lower center", ncol=4, frameon=True, facecolor="white",
+                   edgecolor="#CBD5E1", title="TensorFold draft depth is adaptive and not user-tunable, so it "
+                   "appears as dashed reference lines", title_fontsize=9.5)
+        fig.savefig(CHARTS / "draft_token_sweep_comparison.png", dpi=180, bbox_inches="tight", facecolor="white")
+        plt.close(fig)
+
+
 def main():
     arms = load_arm_data()
     if not arms:
@@ -962,7 +1301,8 @@ def main():
     chart_sampling_greedy_vs_card(summary, arms)
     chart_specbench_prompt_distribution(summary, arms)
     chart_latency_ttft_itl(summary, arms)
-    print(f"Generated summary_tables.json and 8 charts for {len(arms)} arm(s): {[a for a, _, _ in active_arms(arms)]}")
+    chart_draft_token_sweep_comparison(summary)
+    print(f"Generated summary_tables.json and 9 charts for {len(arms)} arm(s): {[a for a, _, _ in active_arms(arms)]}")
 
 
 if __name__ == "__main__":

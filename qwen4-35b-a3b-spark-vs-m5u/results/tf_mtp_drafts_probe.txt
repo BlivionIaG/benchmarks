@@ -1,0 +1,14 @@
+# TensorFold qwen4_exp Metal (tf-qwen4-35b-oq4e-macos-arm64-v1.1) --mtp-drafts probe, 2026-12-05
+$ tensorfold-native serve models/serve --mtp-drafts 2   (15 s window, then SIGTERM)
+# --mtp-drafts does not appear in serve --help; the flag was NOT refused: server started with default drafts.
+[tensorfold] chat template: the checkpoint's
+[tensorfold] prompt chunks of up to 2,048 tokens, cut at replies 256+ tokens apart
+[tensorfold] open-file limit raised: soft 256 -> 65536
+warning: libtfgrammar.dylib is required for structured output and required tool calls (HTTP 400 when missing); restore the matching release archive's lib/ directory or run zig build grammar -Dxgrammar=DIR; prepare DIR with git clone --branch v0.2.8 --recurse-submodules https://github.com/mlc-ai/xgrammar
+[tensorfold] profile: stable; registered overrides: none
+[tensorfold] serving serve at http://127.0.0.1:8080/v1 (sampling: temperature 1.0, top_k 20, top_p 0.95; drafts: MTP + copies; context: 1048576; loaded in 10.8s)
+[tensorfold] request limits: images none, videos none; context 1048576 tokens; reply at most 1048575 tokens (4096 without max_tokens); tools accepted, tool_choice "required" too
+[tensorfold] thinking on (the chat template's default): replies reason in reasoning_content before the answer in content, and max_tokens counts both. --no-thinking turns it off; a request can send chat_template_kwargs {"enable_thinking": false}
+[tensorfold] shutting down (SIGTERM): draining: new requests get 503; 0 request(s) in progress may finish within 20.0 s
+[tensorfold] shutting down: drained
+[tensorfold] shutting down: stopped

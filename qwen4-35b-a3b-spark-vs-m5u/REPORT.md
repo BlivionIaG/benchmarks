@@ -21,7 +21,8 @@
 6. [Multi-Stream Concurrency Scaling (`c = 1, 4, 8`)](#6-multi-stream-concurrency-scaling-c--1-4-8)
 7. [Cold Prefill Scaling & Long-Context Decode](#7-cold-prefill-scaling--long-context-decode)
 8. [Greedy vs Model-Card Sampling (`T=1.0`, `top_p=0.95`)](#8-greedy-vs-model-card-sampling-t10-top_p095)
-9. [Reproducibility, Credit & Artifacts](#9-reproducibility-credit--artifacts)
+9. [Draft-Token Sweep across Suites](#9-draft-token-sweep-across-suites)
+10. [Reproducibility, Credit and Artifacts](#10-reproducibility-credit-and-artifacts)
 
 ---
 
@@ -108,7 +109,7 @@ Across the 32 frozen `merveenoyan/specbench` greedy prompts (`31,776` total inpu
 
 Four clear engine behaviors jump out:
 
-- **oMLX `v0.8.5` custom Metal NAX kernels nearly double TensorFold on M5 Ultra:** oMLX Plain hits **178.08 tok/s** (`1.94x` TensorFold Plain's `91.67 tok/s`) and **183.42 tok/s** on Coding alone, while Lightning MTP lifts overall mean decode to **212.44 tok/s** (and **221.56 tok/s** on LiveCodeBench, peaking at `248.3 tok/s`).
+- **oMLX `v0.8.5` custom Metal NAX kernels nearly double TensorFold on M5 Ultra:** oMLX Plain hits **178.08 tok/s** (`1.94x` TensorFold Plain's `91.67 tok/s`) and **183.42 tok/s** on Coding alone, while Lightning MTP lifts overall mean decode to **212.44 tok/s** (and **221.56 tok/s** on LiveCodeBench, peaking at `245.8 tok/s`).
 - **On DGX Spark, TensorFold `v1.3.8` wins Coding, Knowledge Work, weighted decode, and MTP; SGLang `PR #55182` wins Plain slightly and spikes highest on LiveCodeBench DFlash2:**
   - `spark-fp8-dflash2` leads overall mean (`73.38` vs `71.86 tok/s`), median (`67.84` vs `59.96 tok/s`), and weighted decode (`68.06` vs `61.21 tok/s`) because TensorFold outperforms SGLang on Coding (`62.06` vs `55.12 tok/s`) and Knowledge Work (`69.36` vs `60.34 tok/s`).
   - Conversely, `spark-sglang-fp8-dflash2` hits **96.27 tok/s** mean on LiveCodeBench (peaking at **146.5 tok/s** on `abc388_a` and `133.9 tok/s` on `abc387_a`, averaging `4.09` tokens/round!) vs TensorFold's `87.38 tok/s`.
@@ -227,12 +228,114 @@ Stochastic sampling (`T=1.0`, `top_p=0.95`, `top_k=20`) trims speculative accept
 
 ---
 
-## 9. Reproducibility, Credit & Artifacts
+## 9. Draft-Token Sweep across Suites
+
+Every speculative arm above runs at its engine's default draft depth. This section fixes the depth and sweeps it on the same 32 greedy SpecBench prompts at c=1, so each suite's peak and fall-off is visible. Three engines expose a fixed depth: oMLX `v0.8.5` MTP on M5 Ultra, SGLang `PR #55182` NEXTN MTP on DGX Spark, and SGLang DFlash2 block size on DGX Spark. All values come from `draft_sweeps` in [`results/summary_tables.json`](results/summary_tables.json). N=0 is the engine's own Plain arm, and the default-depth points (SGLang N=3 and B=8) reuse the main runs from Sections 4 and 5. Decode is in tok/s (higher is better), and the best value in each column is bold.
+
+[![Mean decode vs draft tokens: oMLX MTP peaks at N=2 with 222.9 tok/s on M5 Ultra; on DGX Spark SGLang NEXTN peaks at N=2 with 48.7 tok/s and DFlash2 climbs to 71.9 tok/s at B=8](charts/draft_token_sweep_comparison.png)](charts/draft_token_sweep_comparison.png)
+
+*TensorFold appears only as dashed reference lines because its draft depth cannot be set (see below).*
+
+### 9.1 M5 Ultra, oMLX MTP at fixed depth N
+
+Sources: [`results/m5u-omlx-oq8-plain.json`](results/m5u-omlx-oq8-plain.json) for N=0, and `results/sweep_m5u-omlx-oq8-mtp-n{1,2,3,4,6}.json` with `results/serve_sweep_m5u-omlx-oq8-mtp-n{1,2,3,4,6}.log` for N≥1. In each sweep log, `MTP[0]` is the warmup and `MTP[1..32]` are the 32 greedy prompts in order (Coding 1–12, LiveCodeBench 13–24, Knowledge Work 25–32). All 160 records match the JSON completion tokens exactly or by one stop token, and the deepest logged draft position equals N in every run (`depth[d1..dN]`). All five depths produce the same 26,773 output tokens.
+
+| Setting | Mean decode | Coding (n=12) | LiveCodeBench (n=12) | Knowledge Work (n=8) | Speedup vs N=0 | Acceptance | Tokens per round |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Plain | 178.08 tok/s | 183.42 tok/s | 178.84 tok/s | 168.95 tok/s | 1.00× | — | — |
+| N=1 | 208.80 tok/s | 210.48 tok/s | 213.71 tok/s | 198.90 tok/s | 1.17× | 81.2% | 1.88 |
+| N=2 | **222.94 tok/s** | **221.23 tok/s** | **233.36 tok/s** | **209.89 tok/s** | 1.25× | 69.2% | 2.36 |
+| N=3 | 201.15 tok/s | 197.35 tok/s | 213.84 tok/s | 187.80 tok/s | 1.13× | 62.1% | 2.53 |
+| N=4 | 167.58 tok/s | 162.80 tok/s | 178.28 tok/s | 158.69 tok/s | 0.94× | 59.6% | 2.56 |
+| N=6 | 132.73 tok/s | 128.60 tok/s | 142.51 tok/s | 124.27 tok/s | 0.74× | 58.9% | 2.57 |
+| Adaptive MTP (default, Section 4) | 212.44 tok/s | 211.62 tok/s | 221.56 tok/s | 199.97 tok/s | 1.19× | 70.8% | 2.24 |
+
+- **N=2 is the best setting in every suite.** It reaches 222.94 tok/s mean (1.25× Plain), which beats the default adaptive controller's 212.44 tok/s by 4.9%. LiveCodeBench reaches 233.36 tok/s at N=2.
+- **Past N=2, extra drafts stop paying.** Tokens per round grow only from 2.36 at N=2 to 2.57 at N=6, but each round drafts more. Decode falls to 167.58 tok/s at N=4 and 132.73 tok/s at N=6, both below Plain's 178.08 tok/s.
+- **Memory:** oMLX logs 58.14 GB loaded for every N≥1 (58.15 GB at N=4), against 57.31 GB for the Plain run, so the MTP head adds about 0.83 GB regardless of depth.
+
+### 9.2 DGX Spark, SGLang NEXTN MTP at N steps
+
+Sources: [`results/spark-sglang-fp8-plain.json`](results/spark-sglang-fp8-plain.json) for N=0, [`results/spark-sglang-fp8-mtp.json`](results/spark-sglang-fp8-mtp.json) with [`results/serve_spark-sglang-fp8-mtp.log`](results/serve_spark-sglang-fp8-mtp.log) for N=3, and `results/sweep_spark-sglang-fp8-mtp-n{1,2,4,6}.json` with `results/serve_sweep_spark-sglang-fp8-mtp-n{1,2,4,6}.log` for the rest. N is `--speculative-num-steps` with `topk=1`, so each round verifies N+1 tokens (SGLang logs the algorithm as `EAGLE`).
+
+| Setting | Mean decode | Coding (n=12) | LiveCodeBench (n=12) | Knowledge Work (n=8) | Speedup vs N=0 | Acceptance | Tokens per round |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Plain | 32.17 tok/s | 32.34 tok/s | 32.34 tok/s | 31.66 tok/s | 1.00× | — | — |
+| N=1 | 48.08 tok/s | **48.18 tok/s** | 48.86 tok/s | 46.77 tok/s | 1.50× | 82.9% (28/32) | 1.84 |
+| N=2 | **48.74 tok/s** | 46.96 tok/s | **50.77 tok/s** | **48.37 tok/s** | 1.51× | 64.2% (30/32) | 2.31 |
+| N=3 (default) | 45.57 tok/s | 43.58 tok/s | 47.98 tok/s | 44.93 tok/s | 1.42× | 48.4% (30/32) | 2.48 |
+| N=4 | 38.75 tok/s | 37.08 tok/s | 41.62 tok/s | 36.95 tok/s | 1.21× | 36.1% (31/32) | 2.47 |
+| N=6 | 31.45 tok/s | 30.12 tok/s | 33.37 tok/s | 30.60 tok/s | 0.98× | 25.1% (31/32) | 2.54 |
+
+- **N=2 has the best mean, LiveCodeBench, and Knowledge Work.** It reaches 48.74 tok/s mean (1.51× Plain), which beats the default N=3's 45.57 tok/s by 7.0%. Coding peaks one step earlier, at N=1 with 48.18 tok/s.
+- **N=6 drops below Plain:** 31.45 tok/s against 32.17 tok/s (0.98×). Tokens per round barely move between N=3 and N=6 (2.48 to 2.54), while each round runs more draft steps.
+- Even at its best setting, SGLang NEXTN (48.74 tok/s) stays below TensorFold's adaptive CUDA MTP (61.43 tok/s, Section 4).
+
+### 9.3 DGX Spark, SGLang DFlash2 at block size B
+
+Sources: [`results/spark-sglang-fp8-plain.json`](results/spark-sglang-fp8-plain.json) for Plain (B=1), [`results/spark-sglang-fp8-dflash2.json`](results/spark-sglang-fp8-dflash2.json) with [`results/serve_spark-sglang-fp8-dflash2.log`](results/serve_spark-sglang-fp8-dflash2.log) for B=8, and `results/sweep_spark-sglang-fp8-dflash2-bs{2,4,6}.json` with `results/serve_sweep_spark-sglang-fp8-dflash2-bs{2,4,6}.log` for the rest. A block of B tokens carries B-1 drafts, so the draft counts on the chart are 0, 1, 3, 5, and 7.
+
+| Setting | Mean decode | Coding (n=12) | LiveCodeBench (n=12) | Knowledge Work (n=8) | Speedup vs N=0 | Acceptance | Tokens per round |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Plain (B=1) | 32.17 tok/s | 32.34 tok/s | 32.34 tok/s | 31.66 tok/s | 1.00× | — | — |
+| B=2 | 43.58 tok/s | 42.35 tok/s | 45.38 tok/s | 42.73 tok/s | 1.35× | 77.6% (30/32) | 1.78 |
+| B=4 | 63.81 tok/s | **57.63 tok/s** | 72.04 tok/s | 60.72 tok/s | 1.98× | 56.5% (30/32) | 2.77 |
+| B=6 | 68.13 tok/s | 56.55 tok/s | 84.25 tok/s | **61.30 tok/s** | 2.12× | 41.6% (29/32) | 3.17 |
+| B=8 (default) | **71.86 tok/s** | 55.12 tok/s | **96.27 tok/s** | 60.34 tok/s | 2.23× | 31.9% (29/32) | 3.42 |
+| B=12 | startup failed | — | — | — | — | — | — |
+| B=16 | startup failed | — | — | — | — | — | — |
+
+- **Each suite peaks at a different block size.** Coding peaks at B=4 (57.63 tok/s), Knowledge Work at B=6 (61.30 tok/s), and LiveCodeBench at B=8 (96.27 tok/s). The mean also peaks at B=8 (71.86 tok/s, 2.23× Plain), but only because LiveCodeBench keeps climbing. From B=4 to B=8, Coding falls by 2.51 tok/s and Knowledge Work moves by less than 1 tok/s.
+- **B=12 and B=16 never served a request.** Both runs loaded the target and the DFlash2 draft model (1.38 GB at B=12, 1.33 GB at B=16), then stopped while sizing the KV cache. SGLang's verdict, from [`results/serve_sweep_spark-sglang-fp8-dflash2-bs12.log`](results/serve_sweep_spark-sglang-fp8-dflash2-bs12.log) and [`results/serve_sweep_spark-sglang-fp8-dflash2-bs16.log`](results/serve_sweep_spark-sglang-fp8-dflash2-bs16.log): `ValueError: Loaded weights leave no GPU memory for the KV cache under --mem-fraction-static=0.68`. The same message suggests a minimum of 0.516 (B=12) and 0.524 (B=16), both below the 0.68 in use, so the log does not show which allocation ran out. These runs were not retried with other memory settings.
+
+### 9.4 How acceptance is counted
+
+- **oMLX:** each prompt's `MTP[i]` record gives `tok/cycle` (tokens per round) and `accept=a/d` (accepted / drafted). Acceptance is the sum of accepted over the sum of drafted across all 32 prompts.
+- **SGLang:** each request's `Prefill batch` group in the log is matched in send order to its JSON row (the new-token count must equal `prompt_tokens`). Tokens per round is the mean `accept len` across that request's single-request `Decode batch` snapshots. Then rounds = completion tokens / tokens per round, drafted = rounds × draft count, and accepted = completion tokens − rounds. This is the same method as Section 5: re-running it on the N=3 log reproduces Section 5's 2.48 tokens per round overall and 2.37 / 2.55 / 2.56 per suite. SGLang logs snapshots every 2 seconds, so replies shorter than one interval have none. The fraction in the Acceptance column is how many of the 32 prompts had snapshots; decode throughput always covers all 32.
+
+### 9.5 TensorFold has no draft-depth setting
+
+TensorFold `v1.3.8` picks its MTP and DFlash2 draft depth adaptively, and neither build lets you fix it, so it cannot be swept:
+
+- **Metal (M5 Ultra):** `--mtp-drafts` is not listed in `serve --help`, but `tensorfold-native serve --mtp-drafts 2` starts without error and reports the default `drafts: MTP + copies` ([`results/tf_mtp_drafts_probe.txt`](results/tf_mtp_drafts_probe.txt)). The flag is accepted and has no effect.
+- **CUDA (DGX Spark):** the CUDA build refuses `--mtp-drafts` (`cuda_refusal.zig` in the TensorFold source). No Spark probe log is committed in `results/`.
+
+TensorFold's adaptive results from Section 4 are therefore reference lines on the comparison chart: Metal MTP 141.94 tok/s and DFlash2 119.76 tok/s, CUDA MTP 61.43 tok/s and DFlash2 73.38 tok/s. On DGX Spark, TensorFold's adaptive DFlash2 (73.38 tok/s) still edges out SGLang DFlash2's best block size (71.86 tok/s at B=8). On M5 Ultra, every oMLX depth from N=1 to N=4 beats TensorFold's adaptive MTP (141.94 tok/s).
+
+### 9.6 SpecBench sweep charts
+
+[`merveenoyan/specbench`](https://github.com/merveenoyan/specbench) (`speculation_benchmark.visualize.generate_visualizations`) renders the charts below from [`results/specbench_sweep_m5u_omlx.json`](results/specbench_sweep_m5u_omlx.json), [`results/specbench_sweep_spark_sglang_mtp.json`](results/specbench_sweep_spark_sglang_mtp.json), and [`results/specbench_sweep_spark_sglang_dflash2.json`](results/specbench_sweep_spark_sglang_dflash2.json), via [`scripts/export_specbench_sweeps.py`](scripts/export_specbench_sweeps.py). Each suite is its own series, with its own dashed N=0 baseline. When two suites have the same Plain mean (SGLang Coding and LiveCodeBench, both 32.34 tok/s), specbench draws a single baseline for both. Upstream's matrix cell text is split onto three lines, and its baseline tags are moved below the baselines so they do not cover the curves. The data and series are unchanged.
+
+**M5 Ultra, oMLX MTP depth** ([acceptance chart](charts/specbench_sweep_m5u_omlx_acceptance.png)):
+
+[![oMLX MTP decode throughput by suite vs depth N, rendered by merveenoyan/specbench](charts/specbench_sweep_m5u_omlx_throughput.png)](charts/specbench_sweep_m5u_omlx_throughput.png)
+
+[![oMLX MTP depth sweep dashboard rendered by merveenoyan/specbench](charts/specbench_sweep_m5u_omlx_dashboard.png)](charts/specbench_sweep_m5u_omlx_dashboard.png)
+
+**DGX Spark, SGLang NEXTN steps** ([acceptance chart](charts/specbench_sweep_spark_sglang_mtp_acceptance.png)):
+
+[![SGLang NEXTN decode throughput by suite vs steps N, rendered by merveenoyan/specbench](charts/specbench_sweep_spark_sglang_mtp_throughput.png)](charts/specbench_sweep_spark_sglang_mtp_throughput.png)
+
+[![SGLang NEXTN steps sweep dashboard rendered by merveenoyan/specbench](charts/specbench_sweep_spark_sglang_mtp_dashboard.png)](charts/specbench_sweep_spark_sglang_mtp_dashboard.png)
+
+**DGX Spark, SGLang DFlash2 block size** ([acceptance chart](charts/specbench_sweep_spark_sglang_dflash2_acceptance.png)):
+
+[![SGLang DFlash2 decode throughput by suite vs drafted tokens B-1, rendered by merveenoyan/specbench](charts/specbench_sweep_spark_sglang_dflash2_throughput.png)](charts/specbench_sweep_spark_sglang_dflash2_throughput.png)
+
+[![SGLang DFlash2 block-size sweep dashboard rendered by merveenoyan/specbench](charts/specbench_sweep_spark_sglang_dflash2_dashboard.png)](charts/specbench_sweep_spark_sglang_dflash2_dashboard.png)
+
+*(Charts rendered by `speculation_benchmark.visualize` from [`merveenoyan/specbench`](https://github.com/merveenoyan/specbench). Memory bars are loaded-weight footprints from the serve logs. For SGLang, the "Extra Speculator" bar is the draft model's own `mem usage` line, which varies between 1.12 GB and 4.23 GB for the same MTP head across runs, so treat it as approximate.)*
+
+---
+
+## 10. Reproducibility, Credit and Artifacts
 
 - **SpecBench credit:** Prompt suites (`coding`, `livecodebench`, `knowledge_work`), the official 4-panel dashboard [`charts/specbench_dashboard.png`](charts/specbench_dashboard.png), and its three standalone panels [`charts/specbench_throughput_speedup.png`](charts/specbench_throughput_speedup.png), [`charts/specbench_acceptance_rate.png`](charts/specbench_acceptance_rate.png), and [`charts/specbench_memory_overhead.png`](charts/specbench_memory_overhead.png) are sourced from and rendered using **[`merveenoyan/specbench`](https://github.com/merveenoyan/specbench)** (`speculation_benchmark.visualize.generate_visualizations`).
 - **Dataset freezing & frozen inputs:** [`scripts/freeze_specbench.py`](scripts/freeze_specbench.py) generated [`datasets/specbench_frozen.json`](datasets/specbench_frozen.json) from `merveenoyan/specbench`.
 - **Spark FP8 block-128 CUDA patch:** [`scripts/0008-flashnext-cuda-fp8-block128.patch`](scripts/0008-flashnext-cuda-fp8-block128.patch) adds `.fp8` (`"fp8-block128"`) expert/scale loading, `f32`/`bf16` scale-inverse probing, and memory-floor estimation on top of `tensorfold-native 1.3.8` (`-Dsm=121 -Dflashnext-shape=a3b`).
 - **Benchmark harness:** [`scripts/run_specbench_tf.py`](scripts/run_specbench_tf.py) drives `/v1/chat/completions` streaming with `seed=1234`, measuring decode throughput, TTFT, `cached_tokens`, ITL percentiles, speculative acceptance counters, concurrency `c=1/4/8`, and two-pass cold prefill.
-- **Summary tables & charts:** [`scripts/make_charts.py`](scripts/make_charts.py) and [`scripts/export_specbench_dashboard.py`](scripts/export_specbench_dashboard.py) regenerate [`results/summary_tables.json`](results/summary_tables.json), [`results/specbench_summary.json`](results/specbench_summary.json), and all 12 PNG charts from [`results/`](results/):
-  - From [`scripts/make_charts.py`](scripts/make_charts.py) (8): [`charts/headline.png`](charts/headline.png), [`charts/specbench_suites.png`](charts/specbench_suites.png), [`charts/specbench_prompt_distribution.png`](charts/specbench_prompt_distribution.png), [`charts/speculation_acceptance.png`](charts/speculation_acceptance.png), [`charts/latency_ttft_itl.png`](charts/latency_ttft_itl.png), [`charts/concurrency_scaling.png`](charts/concurrency_scaling.png), [`charts/prefill_and_ttft.png`](charts/prefill_and_ttft.png), [`charts/sampling_greedy_vs_card.png`](charts/sampling_greedy_vs_card.png).
+- **Summary tables & charts:** [`scripts/make_charts.py`](scripts/make_charts.py) and [`scripts/export_specbench_dashboard.py`](scripts/export_specbench_dashboard.py) regenerate [`results/summary_tables.json`](results/summary_tables.json), [`results/specbench_summary.json`](results/specbench_summary.json), and the PNG charts from [`results/`](results/). [`scripts/export_specbench_sweeps.py`](scripts/export_specbench_sweeps.py) writes the three `results/specbench_sweep_*.json` files and nine sweep charts from the `draft_sweeps` section of `summary_tables.json`:
+  - From [`scripts/make_charts.py`](scripts/make_charts.py) (9): [`charts/draft_token_sweep_comparison.png`](charts/draft_token_sweep_comparison.png), [`charts/headline.png`](charts/headline.png), [`charts/specbench_suites.png`](charts/specbench_suites.png), [`charts/specbench_prompt_distribution.png`](charts/specbench_prompt_distribution.png), [`charts/speculation_acceptance.png`](charts/speculation_acceptance.png), [`charts/latency_ttft_itl.png`](charts/latency_ttft_itl.png), [`charts/concurrency_scaling.png`](charts/concurrency_scaling.png), [`charts/prefill_and_ttft.png`](charts/prefill_and_ttft.png), [`charts/sampling_greedy_vs_card.png`](charts/sampling_greedy_vs_card.png).
   - From [`scripts/export_specbench_dashboard.py`](scripts/export_specbench_dashboard.py) via `merveenoyan/specbench` (4): [`charts/specbench_dashboard.png`](charts/specbench_dashboard.png), [`charts/specbench_throughput_speedup.png`](charts/specbench_throughput_speedup.png), [`charts/specbench_acceptance_rate.png`](charts/specbench_acceptance_rate.png), [`charts/specbench_memory_overhead.png`](charts/specbench_memory_overhead.png).
+  - From [`scripts/export_specbench_sweeps.py`](scripts/export_specbench_sweeps.py) via `merveenoyan/specbench` (9): `charts/specbench_sweep_{m5u_omlx,spark_sglang_mtp,spark_sglang_dflash2}_{throughput,acceptance,dashboard}.png`.
+- **Run order:** `uv run --project <specbench checkout> python scripts/make_charts.py`, then `scripts/export_specbench_dashboard.py` and `scripts/export_specbench_sweeps.py` with the same environment. Re-running `make_charts.py` on unchanged results reproduces `summary_tables.json` byte for byte.
