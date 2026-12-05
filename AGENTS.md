@@ -19,12 +19,12 @@ When a benchmark is added, update **both** the `## Latest` block and the `## All
 ## 2. Report structure (in this order)
 
 1. **H1**: `<Model> on <Hardware>: <Engine A> vs <Engine B>`. Plain text only: no versions, SHAs, or backticks.
-2. **Setup line**: one blockquote with model, hardware, engine versions/SHAs, and date:
+2. **Setup line**: one concise line (≤ 40 words) with model, hardware, engine short versions, and date:
    `> **Model** … · **Hardware** … · **Engines** … · **Measured** YYYY-MM-DD`
-   Do not use a table with an empty header row; it renders as a blank bar.
+   Never pack 40-char SHAs, OS build strings, or layer counts into this line; put pinned SHAs and full launch flags inside `<details>` in the setup section. Do not use a table with an empty header row; it renders as a blank bar.
 3. **`## TL;DR`**:
    - The headline chart, as a link to itself: `[![<takeaway as alt text>](charts/headline.png)](charts/headline.png)`
-   - 2–4 bullets in the form **Need X?** → config, the number that matters, and its cost.
+   - 2–4 one-sentence bullets (≤ 25 words each) in the form **Need X?** → config, the number that matters, and its cost. Include any tuned sweep winner (e.g., `N=2`) if it beats the default arm.
    - One at-a-glance table, at most 10 rows: `Dimension | Best | Measured | Runner-up`.
 4. **`## Contents`**: a numbered list of anchor links to the numbered sections.
 5. **Numbered sections** (`## 1. Bottom line`, `## 2. Environment and pinned artifacts`, …). Put setup and methodology in section 2, not above the TL;DR.
@@ -39,11 +39,22 @@ When a benchmark is added, update **both** the `## Latest` block and the `## All
 - **Every number traces to `results/`.** If a figure comes from a derived file, name the file next to the table.
 - **Quote the tool's own verdict label when one exists.** If a gate, scorer, or harness emits `pass` / `fail` / `undecided`, say so in the report, even when your reading differs. Never replace a tool's verdict with a softer word of your own.
 - **No duplicate tables.** The TL;DR table summarizes; the sections hold the full sweeps. Don't repeat a full table elsewhere.
+- **Keep prose tight.** Let tables and charts carry the numbers; keep commentary to 2–4 concise bullets (1–2 sentences each) explaining *why*, never narrating every table row.
+- **State caveats once.** Explain an engine quirk (e.g., SSE chunking, non-tunable draft depth) once in the section where it matters instead of repeating it.
+- **Tuck secondary detail into `<details>`.** Put full CLI flags, pinned 40-char SHAs, raw counting formulas, and secondary/duplicate chart panels inside `<details><summary>…</summary></details>` so the main scroll stays crisp.
+- **Match labels to the actual counter.** Never label loaded-weight memory as `RSS` (or vice versa); quote the exact log or API metric name.
 - **Links are relative** (`charts/x.png`, `results/y.json`, `../other-bench/REPORT.md`). Never use `file://`, absolute paths, or `github.com/.../blob/...` links to files in this repo. Pages rewrites `.md` → `.html` automatically.
 
 ## 4. Charts
 
-All charts come from one script, `scripts/make_charts.py`, reading only `results/` and writing `charts/*.png` plus `results/summary_tables.json`. Re-running it on unchanged results must reproduce `summary_tables.json` byte for byte.
+All charts come from `scripts/make_charts.py` (plus optional companion scripts such as `scripts/export_specbench_*.py` when rendering with `merveenoyan/specbench`), reading only `results/` and writing `charts/*.png` plus `results/summary_tables.json`. Re-running `make_charts.py` on unchanged results must reproduce `summary_tables.json` byte for byte; list any companion script's exact run order in the Reproducibility section.
+
+**Never stack duplicate charts inline.** Do not embed both a multi-panel dashboard and its constituent standalone panels back-to-back in the main flow; keep one primary view inline and place secondary views in `<details>`.
+
+### Speculative decoding & cross-host overlay charts
+
+- When engines expose a draft-token or block-size knob, run a multi-point sweep (e.g., `N = 0, 1, 2, 3, 4, 6`) so the true peak-and-falloff curve is visible; credit [`merveenoyan/specbench`](https://github.com/merveenoyan/specbench) whenever its suites or `speculation_benchmark.visualize` are used. Note: wrap upstream `_save_single_chart` with `bbox_inches="tight"` when wide legends clip the fixed canvas.
+- For cross-host or cross-engine sweep comparisons, generate a **single-panel overlay chart** on shared axes (reference: `qwen4-35b-a3b-spark-vs-m5u/scripts/export_specbench_sweeps.py`) using SpecBench's light card aesthetic (`#F4F6FA` canvas, `#FFFFFF` card, `#E2E8F0` border): color = suite, solid + filled circles vs dashed + hollow rings = host/engine (comparing each host's best swept speculator, plus matched-drafter if informative), dashed `N=0` baselines with repelled `base` tags, right-side endpoint `val (×)` labels, concentric rings on both peaks, and a vertical double-headed arrow with a callout pill (`Peak diff: +X tok/s (+Y% / Z×)`).
 
 **Required:** `charts/headline.png`. One figure with at most two panels that answers the benchmark's main question at a glance (for example, decode throughput at 1/4/8 streams beside the quality score). The TL;DR embeds it, and the index shows it.
 
@@ -87,9 +98,9 @@ Zero hits is the bar. Sanitizing must not change measurements or hashes: rewrite
 
 ## 6. Publishing checklist
 
-1. `python scripts/make_charts.py`, then open every PNG.
-2. Check that every relative link in `REPORT.md` resolves to an existing file.
-3. Run the sanitization grep: zero hits.
+1. `python scripts/make_charts.py` (and any companion `export_specbench_*.py`), then open every PNG to verify zero overlaps or clipping.
+2. Check that every relative link and `#N-plain-words` H2 anchor in `REPORT.md` resolves cleanly, with no backticks around plain numbers and no duplicate inline chart stacks.
+3. Run `jq empty` on every file in `results/*.json`, and run the sanitization grep: zero hits outside `AGENTS.md`.
 4. Update the root `README.md` (Latest + table row).
 5. Commit: one commit per benchmark, never `.venv/`, no files > 5 MB (raw logs > 5 MB get trimmed or summarized).
 6. Push, then confirm the Pages build is `built` for your commit:
