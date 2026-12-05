@@ -130,6 +130,15 @@ The arms above run at each engine's default draft depth. Here, depth is fixed an
 
 [![Mean decode vs draft tokens: oMLX MTP peaks at N=2 with 222.9 tok/s on M5 Ultra; on DGX Spark SGLang NEXTN peaks at N=2 with 48.7 tok/s and DFlash2 climbs to 71.9 tok/s at B=8](charts/draft_token_sweep_comparison.png)](charts/draft_token_sweep_comparison.png)
 
+**M5 Ultra vs DGX Spark, same axes.** Both overlays put the oMLX MTP sweep (solid, filled dots) beside one Spark sweep (dashed, hollow dots), one color per suite, rendered in merveenoyan/specbench's light theme and card layout by [`scripts/export_specbench_sweeps.py`](scripts/export_specbench_sweeps.py). Endpoint labels give decode and speedup vs N=0 at the deepest setting. The peak callout compares each host's best LiveCodeBench point:
+
+- **Each host's best swept speculator:** 233.4 tok/s (oMLX MTP, N=2) vs 96.3 tok/s (SGLang DFlash2, B=8), so +137.1 tok/s or 2.42× on LiveCodeBench.
+- **MTP vs MTP:** 233.4 tok/s (oMLX, N=2) vs 50.8 tok/s (SGLang NEXTN, N=2), so +182.6 tok/s or 4.60× on LiveCodeBench at N=2.
+
+[![M5 Ultra oMLX MTP vs DGX Spark SGLang DFlash2 decode by suite vs draft tokens: LiveCodeBench peak 233.4 tok/s at N=2 vs 96.3 tok/s at B=8 (2.42x)](charts/specbench_m5u_vs_spark_best.png)](charts/specbench_m5u_vs_spark_best.png)
+
+[![M5 Ultra oMLX MTP vs DGX Spark SGLang NEXTN decode by suite vs draft tokens: LiveCodeBench peaks at N=2 on both, 233.4 vs 50.8 tok/s (4.60x)](charts/specbench_m5u_vs_spark_mtp.png)](charts/specbench_m5u_vs_spark_mtp.png)
+
 TensorFold `v1.3.8` sets its MTP and DFlash2 depth adaptively and cannot be swept, so it appears only as dashed reference lines. On Metal, `tensorfold-native serve --mtp-drafts 2` starts but keeps the default `drafts: MTP + copies` ([`results/tf_mtp_drafts_probe.txt`](results/tf_mtp_drafts_probe.txt)). The CUDA build refuses `--mtp-drafts` (`cuda_refusal.zig`); no Spark probe log is committed.
 
 ### 3.1 M5 Ultra oMLX MTP depth
@@ -355,7 +364,7 @@ Four deterministic 256-token prompts (`temperature=0`, `seed=1234`), checked by 
 
 ## 9. Reproducibility and artifacts
 
-- **Credit:** prompt suites (coding, LiveCodeBench, knowledge work), the 4-panel dashboard, its three standalone panels, and the nine sweep charts are sourced from and rendered with [merveenoyan/specbench](https://github.com/merveenoyan/specbench) (`speculation_benchmark.visualize.generate_visualizations`).
+- **Credit:** prompt suites (coding, LiveCodeBench, knowledge work), the 4-panel dashboard, its three standalone panels, and the nine sweep charts are sourced from and rendered with [merveenoyan/specbench](https://github.com/merveenoyan/specbench) (`speculation_benchmark.visualize.generate_visualizations`); the two cross-host overlays reuse merveenoyan/specbench's light theme and card helpers.
 - **Frozen inputs:** [`scripts/freeze_specbench.py`](scripts/freeze_specbench.py) writes [`datasets/specbench_frozen.json`](datasets/specbench_frozen.json) from merveenoyan/specbench.
 - **Harness:** [`scripts/run_specbench_tf.py`](scripts/run_specbench_tf.py) streams `/v1/chat/completions` with `seed=1234` and records decode, TTFT, `cached_tokens`, ITL percentiles, speculative counters, c=1/4/8 concurrency, and two-pass cold prefill.
 - **Spark patch:** [`scripts/0008-flashnext-cuda-fp8-block128.patch`](scripts/0008-flashnext-cuda-fp8-block128.patch) adds `.fp8` (`"fp8-block128"`) expert and scale loading, `f32`/`bf16` scale-inverse probing, and memory-floor estimation to `tensorfold-native 1.3.8`.
@@ -363,5 +372,5 @@ Four deterministic 256-token prompts (`temperature=0`, `seed=1234`), checked by 
 - **Charts:** all in [`charts/`](charts/).
   - [`scripts/make_charts.py`](scripts/make_charts.py) writes `summary_tables.json` and 9 charts: headline, specbench_suites, specbench_prompt_distribution, draft_token_sweep_comparison, speculation_acceptance, latency_ttft_itl, concurrency_scaling, prefill_and_ttft, sampling_greedy_vs_card.
   - [`scripts/export_specbench_dashboard.py`](scripts/export_specbench_dashboard.py) writes `specbench_summary.json` and 4 charts: specbench_dashboard, specbench_throughput_speedup, specbench_acceptance_rate, specbench_memory_overhead.
-  - [`scripts/export_specbench_sweeps.py`](scripts/export_specbench_sweeps.py) reads `draft_sweeps` and writes the three sweep JSON files and 9 charts: `charts/specbench_sweep_{m5u_omlx,spark_sglang_mtp,spark_sglang_dflash2}_{throughput,acceptance,dashboard}.png`.
+  - [`scripts/export_specbench_sweeps.py`](scripts/export_specbench_sweeps.py) reads `draft_sweeps` and writes the three sweep JSON files and 9 charts: `charts/specbench_sweep_{m5u_omlx,spark_sglang_mtp,spark_sglang_dflash2}_{throughput,acceptance,dashboard}.png`. It also writes 2 cross-host overlays: [`charts/specbench_m5u_vs_spark_mtp.png`](charts/specbench_m5u_vs_spark_mtp.png) (oMLX MTP vs SGLang NEXTN) and [`charts/specbench_m5u_vs_spark_best.png`](charts/specbench_m5u_vs_spark_best.png) (oMLX MTP vs SGLang DFlash2).
 - **Run order:** `uv run --project <specbench checkout> python scripts/make_charts.py`, then `export_specbench_dashboard.py` and `export_specbench_sweeps.py` in the same environment. Re-running `make_charts.py` on unchanged results reproduces `summary_tables.json` byte for byte.
