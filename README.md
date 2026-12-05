@@ -6,14 +6,15 @@ Each benchmark ships with the scripts, frozen datasets, and raw JSON results beh
 
 ## Latest
 
-**[Inkling-2-Mini HI2 and LFM3 W8A8 on Jetson AGX Xavier: Stock CUDA, volta-forever, and nvdriver](lfm3-inkling2-xavier/REPORT.md)** · 2026-12-04
+**[Qwen4-35B-A3B True 8-Bit SpecBench: Apple M5 Ultra (oQ8e) vs NVIDIA DGX Spark (FP8)](qwen4-35b-a3b-spark-vs-m5u/REPORT.md)** · 2026-12-05
 
-[![Inkling-2-Mini HI2 and LFM3 W8A8 single-stream, vision, and concurrency performance across three CUDA stacks on 25W Jetson AGX Xavier](lfm3-inkling2-xavier/charts/headline.png)](lfm3-inkling2-xavier/REPORT.md)
+[![Qwen4-35B-A3B M5 Ultra oQ8e vs DGX Spark FP8 single-stream SpecBench and concurrency throughput](qwen4-35b-a3b-spark-vs-m5u/charts/headline.png)](qwen4-35b-a3b-spark-vs-m5u/REPORT.md)
 
 ## All benchmarks
 
 | Date | Model | Hardware | Engines | Headline | Report |
 |---|---|---|---|---|---|
+| 2026-12-05 | `Qwen4-35B-A3B` (`oQ8e` / `FP8`) | Apple M5 Ultra (256 GiB, Metal 4) vs 1× DGX Spark (`GB10`, 121.6 GiB, CUDA 13.0) | TensorFold `v1.3.8` (Plain vs MTP vs DFlash2) | M5 Ultra leads decode (`141.9 tok/s` MTP c=1, `218.9 tok/s` c=8); Spark leads prefill (`4.5K tok/s`) and flips to DFlash2 (`73.4 tok/s`, 2.35×) | [Read](qwen4-35b-a3b-spark-vs-m5u/REPORT.md) |
 | 2026-12-04 | `LFM3-1.7B`, `LFM3-Omni-2B`, `Inkling-2-Mini-HI2` | 1× Jetson AGX Xavier (`sm_72`, 30.4 GiB, 25W) | Stock CUDA `12.6` vs `volta-forever` `13.0` vs open `nvdriver` (`TensorFold` `v1.3.7`) | `LFM3-1.7B` 50.5 tok/s c=1 & 224.2 tok/s c=8 · `Omni-2B` 48.3 tok/s 4-img vision · `Inkling-2-Mini-HI2` 18.5 tok/s (`nvdriver` 100% SHA parity) | [Read](lfm3-inkling2-xavier/REPORT.md) |
 | 2026-12-04 | Qwen3.8-Flash-Next | 1× NVIDIA GB10 (DGX Spark), `TP=1` | TensorFold `v1.3.8` vs Hibana `1e8234f7` | Hibana Fast 328 tok/s at c=8 (2.3× TensorFold); TensorFold FP4 best accuracy, 45/60 | [Read](qwen38-flash-next-spark/REPORT.md) |
 

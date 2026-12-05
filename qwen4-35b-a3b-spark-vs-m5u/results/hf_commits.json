@@ -1,0 +1,18 @@
+{
+  "Qwen/Qwen4-35B-A3B-FP8": {
+    "sha": "4d35041fcd017a5608bd83bb65388757919d029c",
+    "lastModified": "2026-12-04T04:11:19.000Z"
+  },
+  "mlx-community/Qwen4-35B-A3B-oQ8e-mtp": {
+    "sha": "29cb24835d3c523ee1a1ebc70e29a33d450f61c0",
+    "lastModified": "2026-12-04T07:30:53.000Z"
+  },
+  "RadixArk/Qwen4-35B-A3B-Dflash2": {
+    "sha": "cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+    "lastModified": "2026-12-03T23:08:15.000Z"
+  },
+  "mlx-community/Qwen4-35B-A3B-6bit": {
+    "sha": "019909c5435af1b764de1d342cfd710d1e90fbcb",
+    "lastModified": "2026-12-04T02:10:17.000Z"
+  }
+}

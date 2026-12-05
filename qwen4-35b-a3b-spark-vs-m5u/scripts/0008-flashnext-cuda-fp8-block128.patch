@@ -1,0 +1,218 @@
+From 54475a1b2f45efe99e090cf941ac3d67e1aab67b Mon Sep 17 00:00:00 2001
+From: BlivionIaG <15323295+BlivionIaG@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 21:52:24 +0100
+Subject: [PATCH] flashnext cuda: load Qwen4-35B-A3B block-FP8 (F32 scale_inv,
+ BF16 trunk)
+
+---
+ zig/src/families/flashnext/cuda_config.zig    | 45 +++++++++++++++++--
+ .../flashnext/cuda_fp8_experts_load.zig       |  8 +++-
+ .../flashnext/cuda_fp8_experts_load_test.zig  | 24 +++++++++-
+ zig/src/families/flashnext/cuda_lanes.zig     |  2 +-
+ .../families/flashnext/cuda_lanes_bytes.zig   |  3 +-
+ .../families/flashnext/cuda_rank_memory.zig   | 13 ++++++
+ 6 files changed, 87 insertions(+), 8 deletions(-)
+
+diff --git a/zig/src/families/flashnext/cuda_config.zig b/zig/src/families/flashnext/cuda_config.zig
+index 4b5a3aff9..9410ada68 100644
+--- a/zig/src/families/flashnext/cuda_config.zig
++++ b/zig/src/families/flashnext/cuda_config.zig
+@@ -118,7 +118,17 @@ fn geometry(text: std.json.ObjectMap) ?[]const u8 {
+     return semantics(text);
+ }
+ 
+-pub const Mode = enum { affine, modelopt, tfq3 };
++pub const Mode = enum { affine, modelopt, tfq3, fp8 };
++
++fn fp8Mismatch(text: std.json.ObjectMap, quant: std.json.ObjectMap) ?[]const u8 {
++    if (!holds(quant.get("quant_method") orelse return "quantization_config.quant_method", .{ .word = "fp8" })) return "quantization_config.quant_method";
++    const blk = quant.get("weight_block_size") orelse return "quantization_config.weight_block_size";
++    if (blk != .array or blk.array.items.len != 2 or !holds(blk.array.items[0], .{ .int = 128 }) or !holds(blk.array.items[1], .{ .int = 128 })) {
++        return "quantization_config.weight_block_size";
++    }
++    if (given(quant, "kv_cache_quant_algo") != null) return "quantization_config.kv_cache_quant_algo";
++    return geometry(text);
++}
+ 
+ fn tfq3Mismatch(text: std.json.ObjectMap, quant: ?std.json.ObjectMap) ?[]const u8 {
+     if (quant) |q| {
+@@ -234,11 +244,14 @@ pub fn read(gpa: std.mem.Allocator, io: std.Io, dir: []const u8) !Checked {
+     const text = textOf(root);
+     const quant = if (root.get("quantization")) |v| (if (v == .object) v.object else null) else null;
+     const is_tfq3 = @import("cuda_tfq3.zig").isTfq3(gpa, io, dir);
+-    const selected: Mode = if (is_tfq3) .tfq3 else if (quant != null) .affine else .modelopt;
++    const qcfg = object(root, "quantization_config");
++    const is_fp8 = if (qcfg) |q| if (q.get("quant_method")) |m| holds(m, .{ .word = "fp8" }) else false else false;
++    const selected: Mode = if (is_tfq3) .tfq3 else if (quant != null) .affine else if (is_fp8) .fp8 else .modelopt;
+     var field = switch (selected) {
+         .tfq3 => tfq3Mismatch(text, quant),
+         .affine => mismatch(text, quant),
+-        .modelopt => if (object(root, "quantization_config")) |q| modeloptMismatch(text, q) else "quantization",
++        .fp8 => fp8Mismatch(text, qcfg.?),
++        .modelopt => if (qcfg) |q| modeloptMismatch(text, q) else "quantization",
+     };
+     if (field == null) if (given(root, "tie_word_embeddings")) |v| if (!holds(v, .{ .flag = false })) {
+         field = "tie_word_embeddings";
+@@ -582,6 +595,32 @@ fn addMxfp8(a: std.mem.Allocator, entries: *std.json.ObjectMap, layer: usize, pr
+     try entries.put(a, name, .{ .object = p });
+ }
+ 
++test "block-FP8 128x128 checkpoint config passes while other block sizes or kv_cache_quant_algo are refused" {
++    var arena: std.heap.ArenaAllocator = .init(std.testing.allocator);
++    defer arena.deinit();
++    const a = arena.allocator();
++    var text: std.json.ObjectMap = .empty;
++    var rope_params: std.json.ObjectMap = .empty;
++    var mtp: std.json.ObjectMap = .empty;
++    var kinds: std.json.Array = .init(a);
++    var ple: std.json.Array = .init(a);
++    try served(a, &text, &rope_params, &mtp, &kinds, &ple);
++    var blk: std.json.Array = .init(a);
++    try blk.append(.{ .integer = 128 });
++    try blk.append(.{ .integer = 128 });
++    var quant: std.json.ObjectMap = .empty;
++    try quant.put(a, "quant_method", .{ .string = "fp8" });
++    try quant.put(a, "weight_block_size", .{ .array = blk });
++    try std.testing.expect(fp8Mismatch(text, quant) == null);
++    blk.items[0] = .{ .integer = 64 };
++    try quant.put(a, "weight_block_size", .{ .array = blk });
++    try std.testing.expectEqualStrings("quantization_config.weight_block_size", fp8Mismatch(text, quant).?);
++    blk.items[0] = .{ .integer = 128 };
++    try quant.put(a, "weight_block_size", .{ .array = blk });
++    try quant.put(a, "kv_cache_quant_algo", .{ .string = "FP8" });
++    try std.testing.expectEqualStrings("quantization_config.kv_cache_quant_algo", fp8Mismatch(text, quant).?);
++}
++
+ test {
+     _ = @import("cuda_widths.zig");
+ }
+diff --git a/zig/src/families/flashnext/cuda_fp8_experts_load.zig b/zig/src/families/flashnext/cuda_fp8_experts_load.zig
+index 0c4a0cf94..f76545673 100644
+--- a/zig/src/families/flashnext/cuda_fp8_experts_load.zig
++++ b/zig/src/families/flashnext/cuda_fp8_experts_load.zig
+@@ -75,10 +75,14 @@ pub fn packExpert(a: std.mem.Allocator, store: anytype, prefix: []const u8, i: u
+     fx.packOne(out.down, try part(store, prefix, i, "down_proj", dims, width, out.down_scale), dims, width);
+ }
+ 
+-/// One projection's E4M3 weight [n, k]; its BF16 weight_scale_inv [n/128, k/128] widened (exactly) into `scale`.
++/// One projection's E4M3 weight [n, k]; its F32 or BF16 weight_scale_inv [n/128, k/128] widened (exactly) into `scale`.
+ fn part(store: anytype, prefix: []const u8, i: usize, name: []const u8, n: usize, k: usize, scale: []f32) ![]const u8 {
+     var buf: [512]u8 = undefined;
+-    const h = try core.quant.fp8.read(store, try std.fmt.bufPrint(&buf, "{s}.experts.{d}.{s}", .{ prefix, i, name }), n, k, .bf16, null);
++    const module = try std.fmt.bufPrint(&buf, "{s}.experts.{d}.{s}", .{ prefix, i, name });
++    var sbuf: [544]u8 = undefined;
++    const scale_t = try store.get(try std.fmt.bufPrint(&sbuf, "{s}.weight_scale_inv", .{module}));
++    const scale_dtype: core.safetensors.DType = if (scale_t.dtype == .f32) .f32 else .bf16;
++    const h = try core.quant.fp8.read(store, module, n, k, scale_dtype, null);
+     try core.quant.fp8.widen(h.scale_inv, scale, true);
+     return h.weight.bytes;
+ }
+diff --git a/zig/src/families/flashnext/cuda_fp8_experts_load_test.zig b/zig/src/families/flashnext/cuda_fp8_experts_load_test.zig
+index de735546a..f6d93cc45 100644
+--- a/zig/src/families/flashnext/cuda_fp8_experts_load_test.zig
++++ b/zig/src/families/flashnext/cuda_fp8_experts_load_test.zig
+@@ -23,11 +23,13 @@ const Set = struct {
+     codes: [count][3][width * dims]u8,
+     scales: [count][3][2]u16, // gate / up [1, 2], down [2, 1]
+     values: [count][3][2]f32, // the scales' values, built in f32 and exact in BF16
++    f32_scales: bool = false,
+     releases: usize = 0,
+ 
+     fn init(s: *Set, seed: u64) void {
+         var prng = std.Random.DefaultPrng.init(seed);
+         const r = prng.random();
++        s.f32_scales = false;
+         s.releases = 0;
+         for (0..count) |e| for (0..3) |p| {
+             r.bytes(&s.codes[e][p]);
+@@ -60,7 +62,7 @@ const Set = struct {
+             const rest = tail[dot + 1 ..];
+             if (!std.mem.startsWith(u8, rest, proj)) continue;
+             if (std.mem.eql(u8, rest[proj.len..], ".weight")) return tensor(.f8_e4m3, shape(p, false), &s.codes[e][p]);
+-            if (std.mem.eql(u8, rest[proj.len..], ".weight_scale_inv")) return tensor(.bf16, shape(p, true), std.mem.sliceAsBytes(&s.scales[e][p]));
++            if (std.mem.eql(u8, rest[proj.len..], ".weight_scale_inv")) return if (s.f32_scales) tensor(.f32, shape(p, true), std.mem.sliceAsBytes(&s.values[e][p])) else tensor(.bf16, shape(p, true), std.mem.sliceAsBytes(&s.scales[e][p]));
+         }
+         return error.MissingTensor;
+     }
+@@ -354,3 +356,23 @@ test "Flash Next expert loader: FP8 MTP experts: a failed upload wait drains the
+     try std.testing.expect(Waits.waits_at_free != std.math.maxInt(usize) and Waits.waits_at_free >= 1);
+     try std.testing.expectEqual(@as(usize, 0), Fake.live_device);
+ }
++
++test "Flash Next expert loader: F32 block scales pack identically to BF16 scales with exact f32 bit preservation" {
++    const s = try ta.create(Set);
++    defer ta.destroy(s);
++    s.init(77);
++    s.f32_scales = true;
++    const w = try Want.init(s);
++    defer w.deinit();
++    var up: [one.up]u32 = undefined;
++    var down: [one.down]u32 = undefined;
++    var us: [one.up_scale]f32 = undefined;
++    var ds: [one.down_scale]f32 = undefined;
++    for (0..count) |e| {
++        try fp8.packExpert(ta, s, "model.language_model.layers.0.mlp", e, dims, width, .{ .up = &up, .down = &down, .up_scale = &us, .down_scale = &ds });
++        try std.testing.expectEqualSlices(u32, w.up[e * one.up ..][0..one.up], &up);
++        try std.testing.expectEqualSlices(u32, w.down[e * one.down ..][0..one.down], &down);
++        try std.testing.expectEqualSlices(f32, w.up_scale[e * one.up_scale ..][0..one.up_scale], &us);
++        try std.testing.expectEqualSlices(f32, w.down_scale[e * one.down_scale ..][0..one.down_scale], &ds);
++    }
++}
+diff --git a/zig/src/families/flashnext/cuda_lanes.zig b/zig/src/families/flashnext/cuda_lanes.zig
+index d8206681b..132b169c4 100644
+--- a/zig/src/families/flashnext/cuda_lanes.zig
++++ b/zig/src/families/flashnext/cuda_lanes.zig
+@@ -25,7 +25,7 @@ pub const captured_head_entries = [_][]const u8{ "_rmsnorm", "_add_streams" };
+ pub fn Namespace(comptime Tri: type) type {
+     return struct {
+         pub const model_type = "qwen4_exp";
+-        pub const formats: []const []const u8 = &.{ "mlx-q4g32", "modelopt-mixed", "tfq3" };
++        pub const formats: []const []const u8 = &.{ "mlx-q4g32", "modelopt-mixed", "tfq3", "fp8-block128" };
+         // the model's window: past 2,048 keys the block indexer picks each row's 512 best blocks of 4 (cuda_batch.zig)
+         pub const default_context: i64 = @intCast(prompt.max_tokens);
+         // a prompt runs on the batched pass in chunks of this many rows, one a prefill_step: no staggered segments
+diff --git a/zig/src/families/flashnext/cuda_lanes_bytes.zig b/zig/src/families/flashnext/cuda_lanes_bytes.zig
+index 1cfbd819a..fbc9d1e60 100644
+--- a/zig/src/families/flashnext/cuda_lanes_bytes.zig
++++ b/zig/src/families/flashnext/cuda_lanes_bytes.zig
+@@ -18,7 +18,8 @@ pub fn placementWeightBytes(gpa: std.mem.Allocator, io: std.Io, dir: []const u8,
+     if (mode == .tfq3) {
+         return @import("cuda_tfq3.zig").deviceWeightBytesRank(gpa, io, dir, world, rank, drafts);
+     }
+-    if (mode == .modelopt) {
++    if (mode == .fp8 and world != 1) return error.UnsupportedQuantization;
++    if (mode == .modelopt or mode == .fp8) {
+         const main = try @import("cuda_rank_memory.zig").estimate(gpa, io, dir, world, rank);
+         // Dense draft projections and vocabulary rows exceed the affine head's estimate.
+         return main + if (drafts and rank == 0) mtp.headBytes(try headFp8(gpa, io, dir), try headShared(gpa, io, dir)) + (1 << 30) else @as(u64, 0);
+diff --git a/zig/src/families/flashnext/cuda_rank_memory.zig b/zig/src/families/flashnext/cuda_rank_memory.zig
+index bad76b127..d260e419a 100644
+--- a/zig/src/families/flashnext/cuda_rank_memory.zig
++++ b/zig/src/families/flashnext/cuda_rank_memory.zig
+@@ -40,6 +40,11 @@ fn tensorBytes(name: []const u8, e: Entry, world: usize, rank: usize, split: boo
+     if (std.mem.indexOf(u8, name, ".mlp.experts.") != null) {
+         if (std.mem.endsWith(u8, name, ".weight_scale_2")) return bytes;
+         if (!std.mem.endsWith(u8, name, ".weight")) return 0;
++        if (e.dtype == .f8_e4m3) {
++            if (world != 1 or e.rank != 2 or e.dim(0) == 0 or e.dim(1) == 0 or e.dim(0) % 128 != 0 or e.dim(1) % 128 != 0) return error.UnexpectedTensor;
++            const blocks = try std.math.mul(u64, e.dim(0) / 128, e.dim(1) / 128);
++            return try std.math.add(u64, bytes, try std.math.mul(u64, blocks, 4));
++        }
+         if (e.dtype != .u8 or e.rank != 2 or bytes % (8 * world) != 0) return error.UnexpectedTensor;
+         // NVFP4 device blocks hold 128 code words and 16 scale words; a rank's whole experts average bytes / world.
+         return try std.math.mul(u64, bytes / (8 * world), 9);
+@@ -135,3 +140,11 @@ test "shared output-row cuts include padded gate/up rows and full-input down row
+         try std.testing.expectEqual(@as(u64, 1280 * 640 * 2), try tensorBytes("model.language_model.layers.0.mlp.shared_expert.down_proj.weight", down, 2, rank, true));
+     }
+ }
++
++test "rank estimates price world-1 block-FP8 routed experts plus f32 block scales and skip scale_inv" {
++    const fp8_w: Entry = .{ .dtype = .f8_e4m3, .rank = 2, .shape = .{ 512, 2048, 1, 1, 1 }, .begin = 0, .end = 512 * 2048 };
++    const fp8_s: Entry = .{ .dtype = .f32, .rank = 2, .shape = .{ 4, 16, 1, 1, 1 }, .begin = 0, .end = 4 * 16 * 4 };
++    try std.testing.expectEqual(@as(u64, 512 * 2048 + 4 * 16 * 4), try tensorBytes("model.language_model.layers.0.mlp.experts.0.gate_proj.weight", fp8_w, 1, 0, false));
++    try std.testing.expectEqual(@as(u64, 0), try tensorBytes("model.language_model.layers.0.mlp.experts.0.gate_proj.weight_scale_inv", fp8_s, 1, 0, false));
++    try std.testing.expectError(error.UnexpectedTensor, tensorBytes("model.language_model.layers.0.mlp.experts.0.gate_proj.weight", fp8_w, 2, 0, false));
++}
+-- 
+2.43.0
+

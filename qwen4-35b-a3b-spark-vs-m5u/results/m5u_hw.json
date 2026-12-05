@@ -1,0 +1,10 @@
+{
+  "arch": "arm64",
+  "macos_version": "27.0",
+  "macos_build": "26A428",
+  "cpu_brand": "Apple M5 Ultra",
+  "mem_bytes": 274877906944,
+  "ncpu": 30,
+  "gpu_summary": "Chipset Model: Apple M5 Ultra\n      Total Number of Cores: 64\n      Metal Support: Metal 4",
+  "binary_version": "tensorfold-native 1.3.8"
+}
