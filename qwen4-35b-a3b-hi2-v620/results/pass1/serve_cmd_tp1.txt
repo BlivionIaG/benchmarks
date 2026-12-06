@@ -1,0 +1,1 @@
+bash tools/rdna/serve_rdna.sh RECIPE=qwen4-35b-hi2-tp1 MODEL=$MODEL VENV=$VENV HIP_VISIBLE_DEVICES=4 HOST=127.0.0.1 PORT=18120 EXTRA_ARGS=--tokenizer $MODEL/tokenizer-compat --enable-prompt-tokens-details
