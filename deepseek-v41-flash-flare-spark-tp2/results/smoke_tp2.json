@@ -1,0 +1,137 @@
+{
+  "text": {
+    "seconds": 0.703,
+    "text": "Paris",
+    "tool_calls": null,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 42,
+      "completion_tokens": 19,
+      "total_tokens": 61,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 16
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 41,
+      "prompt_ms": 240.604179,
+      "prompt_per_token_ms": 5.8683946097560975,
+      "prompt_per_second": 170.40435527929878,
+      "predicted_n": 19,
+      "predicted_ms": 411.233178,
+      "predicted_per_token_ms": 22.84628766666667,
+      "predicted_per_second": 43.770787385253236,
+      "draft_n": 22,
+      "draft_n_accepted": 11
+    }
+  },
+  "vision_448_red": {
+    "seconds": 0.735,
+    "text": "Red",
+    "tool_calls": null,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 227,
+      "completion_tokens": 17,
+      "total_tokens": 244,
+      "prompt_tokens_details": {
+        "cached_tokens": 1,
+        "multimodal_tokens": {
+          "image": 169
+        }
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 14
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 226,
+      "prompt_ms": 336.568533,
+      "prompt_per_token_ms": 1.489241296460177,
+      "prompt_per_second": 671.4828566579039,
+      "predicted_n": 17,
+      "predicted_ms": 356.559956,
+      "predicted_per_token_ms": 22.28499725,
+      "predicted_per_second": 44.87323865386611,
+      "draft_n": 18,
+      "draft_n_accepted": 10
+    }
+  },
+  "vision_512_blue": {
+    "seconds": 0.65,
+    "text": "Blue",
+    "tool_calls": null,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 227,
+      "completion_tokens": 23,
+      "total_tokens": 250,
+      "prompt_tokens_details": {
+        "cached_tokens": 1,
+        "multimodal_tokens": {
+          "image": 169
+        }
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 20
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 226,
+      "prompt_ms": 328.616178,
+      "prompt_per_token_ms": 1.4540538849557523,
+      "prompt_per_second": 687.7324219868445,
+      "predicted_n": 23,
+      "predicted_ms": 310.513072,
+      "predicted_per_token_ms": 14.114230545454546,
+      "predicted_per_second": 70.85047936403785,
+      "draft_n": 18,
+      "draft_n_accepted": 16
+    }
+  },
+  "tool_call": {
+    "seconds": 1.088,
+    "text": "I'll look that up for you.",
+    "tool_calls": [
+      {
+        "id": "call_77cfdb38e061725bcd2816f668dee4d1",
+        "type": "function",
+        "function": {
+          "name": "get_weather",
+          "arguments": "{\"city\": \"Paris\"}"
+        }
+      }
+    ],
+    "finish_reason": "tool_calls",
+    "usage": {
+      "prompt_tokens": 301,
+      "completion_tokens": 47,
+      "total_tokens": 348,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 1,
+      "prompt_n": 300,
+      "prompt_ms": 365.017862,
+      "prompt_per_token_ms": 1.2167262066666666,
+      "prompt_per_second": 821.8775880069124,
+      "predicted_n": 47,
+      "predicted_ms": 684.103336,
+      "predicted_per_token_ms": 14.871811652173914,
+      "predicted_per_second": 67.24130343957276,
+      "draft_n": 58,
+      "draft_n_accepted": 36
+    }
+  }
+}

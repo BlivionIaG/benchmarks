@@ -1,0 +1,52 @@
+
+  ███▄   ███╗  ███╗  ███▄   ▄███╗  ███╗  ███╗  █  █╗
+  █  █╗  █▄▄╝  █▄▄╝  █▄▄█╗  █▄▄▄╝  █▄▄╝  █▄▄╝  █▄█▀╝
+  █  █║  █▀▀   █▀▀   █▀▀▀╝    ▀█╗  █▀▀   █▀▀   █▀█▄
+  █▄▄█║  ███╗  ███╗  █║     ███▀╝  ███╗  ███╗  █  █╗
+  ╚═══╝  ╚══╝  ╚══╝  ╚╝     ╚══╝   ╚══╝  ╚══╝  ╚  ╚╝
+
+  █  █╗  █  █╗     ▄██╗     ███╗  █╗    ▄██▄   ▄███╗  █  █╗
+  █  █║  █▄▄█║      ██║     █▄▄╝  █║    █▀▀█╗  █▄▄▄╝  █▄▄█║
+  ▀▄▄▀╝  ▀▀▀█║      ██║     █▀▀   █║    █  █║    ▀█╗  █▀▀█║
+   ██╗      █║  ▄   ██║     █║    ███╗  █  █║  ███▀╝  █  █║
+   ╚═╝      ╚╝  ▀   ╚═╝     ╚╝    ╚══╝  ╚  ╚╝  ╚══╝   ╚  ╚╝
+
+╭─ Model ──────────────────────────────────────────────────────────────────────╮
+│   name                      DeepSeek-V4.1-Flash                              │
+│   publisher                 local-development (signatures verified)          │
+│   architecture              sm_121                                           │
+│   context                   1,048,576 tokens                                 │
+│   prefill chunk             8,192 tokens                                     │
+│   concurrency               16 requests · 2 ranks                            │
+│   default output limit      remaining context                                │
+│   vocabulary                129,280                                          │
+│   cache histories           continuation state, paged latent                 │
+│   speculation               widths 1, 2, 3, 4, 5, 6, 7, 8                    │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Sampling ───────────────────────────────────────────────────────────────────╮
+│   Parameter           Default  Request range                                 │
+│   temperature         1        fixed                                         │
+│   top p               1        fixed                                         │
+│   top k               -1       fixed                                         │
+│   min p               0        fixed                                         │
+│   repetition penalty  1        1 – 1.1                                       │
+│   presence penalty    0        fixed                                         │
+│   frequency penalty   0        fixed                                         │
+│   seed                0        request controlled                            │
+│   reproduction              ignition export ds41-lil235-extracted --ranks 2  │
+│                             --max-concurrency 16 --prefill-chunk-size 8192   │
+│                             --mtp-draft-tokens 7                             │
+│                             --speculative-token-capacity 128                 │
+│                             --speculative-graph-budget 64                    │
+│                             --image-concurrency 4 --expert-scale-compression │
+│                             csf --mla-compute-mode bf16 --autotune-effort    │
+│                             default                                          │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─ Rank resources ─────────────────────────────────────────────────────────────╮
+│   Rank  Device     Mapped host  Peer views  Graphs                           │
+│   0     88.27 GiB  432.5 MiB    0 B         112                              │
+│   1     88.27 GiB  432.5 MiB    0 B         112                              │
+│   Fixed allocations; serving chooses cache backing at load time.             │
+╰──────────────────────────────────────────────────────────────────────────────╯

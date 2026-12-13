@@ -1,0 +1,40 @@
+Journal file /var/log/journal/3304f6e6b882403cafb34f7f8fc55646/user-1000@00065f23d9e58d43-7ce3ccd3a853bed0.journal~ corrupted, ignoring file.
+Dec 13 19:04:36 spark-2 systemd[1]: Started spark-ds41f-flare-rank0.service - DeepSeek-V4.1-Flash-1017 LIL TrellisMX 2.35bpw SM121 FLARE TP=2 (Rank 0).
+Dec 13 19:04:36 spark-2 flare[354383]: [ PENDING  ] Verify core.  0.0s
+Dec 13 19:04:36 spark-2 flare[354383]: [    OK    ] Verify core.  4 signatures · gb10-tp2-cluster (resident)  0.2s
+Dec 13 19:04:36 spark-2 flare[354383]: [ PENDING  ] Verify stored data.  0.0s
+Dec 13 19:04:37 spark-2 flare[354383]: [    OK    ] Verify stored data.  847.1 MiB  0.6s
+Dec 13 19:04:37 spark-2 flare[354383]: [ PENDING  ] Wait for tensor-parallel hosts.  0.0s
+Dec 13 19:04:37 spark-2 flare[354383]: [    OK    ] Wait for tensor-parallel hosts.  1 peer ranks  0.1s
+Dec 13 19:04:37 spark-2 flare[354383]: [ PENDING  ] Distribute rank cores over CX7.  0.0s
+Dec 13 19:04:38 spark-2 flare[354383]: [    OK    ] Distribute rank cores over CX7.  all rank cores verified  0.7s
+Dec 13 19:04:38 spark-2 flare[354383]: [ PENDING  ] Prepare model.  0.0s
+Dec 13 19:04:38 spark-2 flare[354383]: [    OK    ] Prepare model.  1 rank  0.0s
+Dec 13 19:04:38 spark-2 flare[354383]: [ PENDING  ] Initialize GPU.  0.0s
+Dec 13 19:04:38 spark-2 flare[354383]: [    OK    ] Initialize GPU.  GPU 0 · SM121  0.3s
+Dec 13 19:04:38 spark-2 flare[354383]: [ PENDING  ] Allocate model memory.  0.0s
+Dec 13 19:04:41 spark-2 flare[354383]: [    OK    ] Allocate model memory.  88.3 GiB GPU · 0.4 GiB host (overlapping)  3.2s
+Dec 13 19:04:41 spark-2 flare[354383]: [ PENDING  ] Load weights.  0.0s
+Dec 13 19:04:51 spark-2 flare[354383]: [ PENDING  ] Load weights.  50.3 / 86.8 GiB  10.0s
+Dec 13 19:04:58 spark-2 flare[354383]: [    OK    ] Load weights.  86.8 GiB  17.2s
+Dec 13 19:04:58 spark-2 flare[354383]: [ PENDING  ] Prepare kernels.  0.0s
+Dec 13 19:04:59 spark-2 flare[354383]: [    OK    ] Prepare kernels.  8208 kernels · stack 320 B (max 304 B in kernel_cutlass_kernel_b12xattention_sharedcontiguousforwardContiguousAttentionForwardKernel_object_at__tensor000o6416111012_tensor000o6416111012_tensor000o6416111012_tensorptrbf16gmemalig_0, recorded 1024 B)  0.6s
+Dec 13 19:04:59 spark-2 flare[354383]: [ PENDING  ] Prepare execution.  0.0s
+Dec 13 19:05:00 spark-2 flare[354383]: [    OK    ] Prepare execution.  concurrency 16 · 112 graphs uploaded  1.2s
+Dec 13 19:05:00 spark-2 flare[354383]: [ PENDING  ] Prepare embedding tables.  0.0s
+Dec 13 19:05:00 spark-2 flare[354383]: [    OK    ] Prepare embedding tables.  disk · 1024 MiB row cache · lookahead prefetch  0.1s
+Dec 13 19:05:01 spark-2 flare[354383]: [ PENDING  ] Plan cache.  0.0s
+Dec 13 19:05:01 spark-2 flare[354383]: [    OK    ] Plan cache.  per GPU: 93.61 GiB loaded · 13.33 GiB cache budget · 125048 KV pages · 3788 shared snapshot slots · MemFree 20.45 GiB / MemAvailable 21.43 GiB / Cached 1.50 GiB  0.0s
+Dec 13 19:05:01 spark-2 flare[354383]: [ PENDING  ] Allocate cache.  0.0s
+Dec 13 19:05:02 spark-2 flare[354383]: [    OK    ] Allocate cache.  13.3 GiB · 16006144 KV tokens · 3788 shared snapshot slots · limited by memory  0.9s
+Dec 13 19:05:02 spark-2 flare[354383]: [ PENDING  ] Read model configuration.  0.0s
+Dec 13 19:05:02 spark-2 flare[354383]: [    OK    ] Read model configuration.  ds41-lil235-extracted  0.0s
+Dec 13 19:05:02 spark-2 flare[354383]: [ PENDING  ] Load tokenizer.  0.0s
+Dec 13 19:05:02 spark-2 flare[354383]: [ PENDING  ] Connect RoCE transport.  0.0s
+Dec 13 19:05:02 spark-2 flare[354383]: [    OK    ] Connect RoCE transport.  2 rails per peer: rank 1 rocep1s0f1,roceP2p1s0f1  0.1s
+Dec 13 19:05:02 spark-2 flare[354383]: [ PENDING  ] Join host prefix stores.  0.0s
+Dec 13 19:05:02 spark-2 flare[354383]: [    OK    ] Join host prefix stores.  none  0.0s
+Dec 13 19:05:02 spark-2 flare[354383]: [    OK    ] Load tokenizer.  129280 token vocabulary  0.3s
+Dec 13 19:05:02 spark-2 flare[354383]: [ PENDING  ] Start server.  0.0s
+Dec 13 19:05:03 spark-2 flare[354383]: [    OK    ] Start server.  http://0.0.0.0:8000 · 1048576 tokens/request  0.4s
+Dec 13 19:05:03 spark-2 flare[354383]: [    OK    ] Startup complete.  26.9s

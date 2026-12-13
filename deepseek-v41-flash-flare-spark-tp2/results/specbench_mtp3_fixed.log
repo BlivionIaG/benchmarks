@@ -1,0 +1,34 @@
+[warmup] ct=64 ttft=0.272s tps=46.88445297351232
+[specbench/coding] 1/12 id=6905333b74f22949d97ba99a pt=312 cached=0 ct=89 ttft=387ms tps=64.6 acc=81.6%
+[specbench/coding] 2/12 id=6905333b74f22949d97ba99d pt=265 cached=0 ct=60 ttft=363ms tps=67.4 acc=89.6%
+[specbench/coding] 3/12 id=6905333b74f22949d97ba9a3 pt=316 cached=0 ct=512 ttft=374ms tps=51.3 acc=54.1%
+[specbench/coding] 4/12 id=6905333b74f22949d97ba9a9 pt=275 cached=0 ct=512 ttft=361ms tps=48.7 acc=49.8%
+[specbench/coding] 5/12 id=6905333b74f22949d97ba9aa pt=271 cached=0 ct=512 ttft=359ms tps=49.7 acc=51.2%
+[specbench/coding] 6/12 id=6905333b74f22949d97ba9ab pt=322 cached=0 ct=512 ttft=367ms tps=48.7 acc=50.1%
+[specbench/coding] 7/12 id=6905333b74f22949d97ba9ae pt=319 cached=0 ct=512 ttft=380ms tps=50.1 acc=53.7%
+[specbench/coding] 8/12 id=6905333b74f22949d97ba9b1 pt=653 cached=0 ct=124 ttft=501ms tps=57.3 acc=67.5%
+[specbench/coding] 9/12 id=6905333b74f22949d97ba9b6 pt=271 cached=0 ct=512 ttft=363ms tps=53.8 acc=58.2%
+[specbench/coding] 10/12 id=6905333b74f22949d97ba9c2 pt=361 cached=0 ct=512 ttft=393ms tps=51.4 acc=53.1%
+[specbench/coding] 11/12 id=6905333b74f22949d97ba9c8 pt=397 cached=0 ct=512 ttft=397ms tps=49.3 acc=51.2%
+[specbench/coding] 12/12 id=6905333b74f22949d97ba9cf pt=344 cached=0 ct=512 ttft=433ms tps=48.8 acc=49.8%
+[specbench/livecodebench] 1/12 id=abc387_a pt=211 cached=0 ct=143 ttft=327ms tps=63.3 acc=76.7%
+[specbench/livecodebench] 2/12 id=abc387_b pt=357 cached=0 ct=257 ttft=361ms tps=59.3 acc=68.7%
+[specbench/livecodebench] 3/12 id=abc387_c pt=285 cached=0 ct=512 ttft=345ms tps=51.9 acc=54.5%
+[specbench/livecodebench] 4/12 id=abc387_f pt=387 cached=0 ct=512 ttft=349ms tps=53.5 acc=56.1%
+[specbench/livecodebench] 5/12 id=abc388_a pt=248 cached=0 ct=87 ttft=330ms tps=48.4 acc=52.0%
+[specbench/livecodebench] 6/12 id=abc388_b pt=439 cached=0 ct=350 ttft=370ms tps=64.9 acc=76.4%
+[specbench/livecodebench] 7/12 id=abc388_c pt=574 cached=0 ct=512 ttft=528ms tps=51.1 acc=52.9%
+[specbench/livecodebench] 8/12 id=abc388_d pt=583 cached=0 ct=512 ttft=419ms tps=53.6 acc=58.6%
+[specbench/livecodebench] 9/12 id=abc388_e pt=523 cached=0 ct=512 ttft=401ms tps=47.4 acc=46.9%
+[specbench/livecodebench] 10/12 id=abc388_f pt=522 cached=0 ct=512 ttft=417ms tps=54.9 acc=59.6%
+[specbench/livecodebench] 11/12 id=abc388_g pt=1023 cached=0 ct=512 ttft=450ms tps=50.6 acc=51.3%
+[specbench/livecodebench] 12/12 id=abc389_a pt=248 cached=0 ct=91 ttft=316ms tps=52.5 acc=58.6%
+[specbench/knowledge_work] 1/8 id=W1-T1-A-01 pt=2178 cached=0 ct=512 ttft=1115ms tps=56.5 acc=64.5%
+[specbench/knowledge_work] 2/8 id=W1-T1-A-03 pt=2788 cached=0 ct=512 ttft=964ms tps=48.5 acc=50.2%
+[specbench/knowledge_work] 3/8 id=W1-T1-A-04 pt=3048 cached=0 ct=512 ttft=1005ms tps=53.9 acc=60.4%
+[specbench/knowledge_work] 4/8 id=W1-T1-A-05 pt=2486 cached=0 ct=512 ttft=874ms tps=59.7 acc=71.0%
+[specbench/knowledge_work] 5/8 id=W1-T1-C-01 pt=2749 cached=0 ct=512 ttft=931ms tps=57.2 acc=66.5%
+[specbench/knowledge_work] 6/8 id=W1-T1-C-02 pt=2829 cached=0 ct=512 ttft=962ms tps=51.9 acc=56.3%
+[specbench/knowledge_work] 7/8 id=W1-T2-A-01 pt=2339 cached=0 ct=512 ttft=889ms tps=58.1 acc=67.8%
+[specbench/knowledge_work] 8/8 id=W1-T2-A-02 pt=2933 cached=0 ct=512 ttft=944ms tps=52.0 acc=56.2%
+Wrote /tmp/ds41-bench/raw/specbench_mtp3_fixed.json

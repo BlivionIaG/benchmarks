@@ -1,0 +1,10 @@
+ok    run_class    full run: 20 passes per category after 3 warmup
+ok    phases       single-stream, prefill and concurrency all measured
+FAIL  cold_cache   392 request(s) were served from the server's prefix cache; the timings include cache lookups
+ok    requests     every request completed
+warn  truncation   101 of 160 runs stopped at max_tokens
+ok    version      BetterBench 0.6.1
+ok    notes        engine "flare-sm121", hardware 2x-dgx-spark-gb10-cx7
+warn  sample_gate  17 percentile(s) rest on fewer samples than the n·tail ≥ 5 rule; the page marks them
+ok    provenance   the page was published from this unchanged file, by this machine
+not verifiable yet: fix the failed checks and publish a new run

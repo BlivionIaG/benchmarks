@@ -1,0 +1,29 @@
+[ PENDING  ] Verify core.  0.0s
+[    OK    ] Verify core.  3 signatures  0.0s
+[ PENDING  ] Verify stored data.  0.0s
+[    OK    ] Verify stored data.  426.7 MiB  0.5s
+[ PENDING  ] Prepare model.  0.0s
+[    OK    ] Prepare model.  1 rank  0.0s
+[ PENDING  ] Initialize GPU.  0.0s
+[    OK    ] Initialize GPU.  GPU 0 · SM121  0.3s
+[ PENDING  ] Allocate model memory.  0.0s
+[    OK    ] Allocate model memory.  88.3 GiB GPU · 0.4 GiB host (overlapping)  3.4s
+[ PENDING  ] Load weights.  0.0s
+[ PENDING  ] Load weights.  48.3 / 86.8 GiB  10.0s
+[    OK    ] Load weights.  86.8 GiB  17.9s
+[ PENDING  ] Prepare kernels.  0.0s
+[    OK    ] Prepare kernels.  1761 kernels · stack 320 B (max 304 B in kernel_cutlass_kernel_b12xattention_sharedcontiguousforwardContiguousAttentionForwardKernel_object_at__tensor000o6416111012_tensor000o6416111012_tensor000o6416111012_tensorptrbf16gmemalig_0, recorded 1024 B)  0.5s
+[ PENDING  ] Prepare execution.  0.0s
+[    OK    ] Prepare execution.  concurrency 1 · 28 graphs uploaded  0.2s
+[ PENDING  ] Prepare embedding tables.  0.0s
+[    OK    ] Prepare embedding tables.  disk · 1024 MiB row cache · lookahead prefetch  0.1s
+[ PENDING  ] Plan cache.  0.0s
+[    OK    ] Plan cache.  per GPU: 91.86 GiB loaded · 16.91 GiB cache budget · 141653 KV pages · 4288 shared snapshot slots · MemFree 23.59 GiB / MemAvailable 25.11 GiB / Cached 2.37 GiB  0.0s
+[ PENDING  ] Allocate cache.  0.0s
+[    OK    ] Allocate cache.  15.0 GiB · 18131584 KV tokens · 4288 shared snapshot slots · limited by memory  1.0s
+[ PENDING  ] Connect RoCE transport.  0.0s
+[    OK    ] Connect RoCE transport.  2 rails per peer: rank 0 rocep1s0f1,roceP2p1s0f1  0.1s
+[ PENDING  ] Join host prefix stores.  0.0s
+[    OK    ] Join host prefix stores.  none  0.0s
+[    OK    ] Startup complete.  25.8s
+Serving rank 1 of 2 for rank zero at <lan-ip>:29800
