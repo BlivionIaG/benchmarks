@@ -302,6 +302,17 @@ def main() -> None:
     serve_log = RESULTS / "serve_rank0.log"
     if serve_log.exists():
         summary["serve_facts"] = parse_serve_facts(serve_log)
+    lil_path = RESULTS / "lil_bench_standard.json"
+    if lil_path.exists():
+        ld = json.loads(lil_path.read_text())
+        summary["lil_bench_standard"] = {
+            "schema": ld.get("schema"),
+            "standard": ld.get("standard"),
+            "profile": ld.get("profile"),
+            "status": ld.get("status"),
+            "client_version": (ld.get("client") or {}).get("version"),
+            "summary": ld.get("summary"),
+        }
 
     (RESULTS / "summary_tables.json").write_text(json.dumps(round_tree(summary), indent=2, sort_keys=True) + "\n")
 
@@ -539,6 +550,54 @@ def main() -> None:
         h, l = a1.get_legend_handles_labels()
         fig.legend(h, l, loc="outside lower center", ncol=2, frameon=False)
         save(fig, "telemetry_and_footprint.png")
+
+    # ------------------------------------------------------------------
+    # Chart 6: lil_bench_matrix.png (LIL Bench standard/1 concurrency x context)
+    # ------------------------------------------------------------------
+    if "lil_bench_standard" in summary:
+        lsum = summary["lil_bench_standard"]["summary"]
+        dec = lsum["decode"]
+        ctxs = sorted({r["context"] for r in dec})
+        concs = sorted({r["concurrency"] for r in dec})
+        ctx_labels = ["0K" if c == 0 else f"{c // 1024}K" for c in ctxs]
+        by_key = {(r["concurrency"], r["context"]): r for r in dec}
+
+        fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.2, 4.7), layout="constrained")
+        x = np.arange(len(ctxs))
+        wd = 0.25
+        c_colors = {1: "#2F6DB5", 8: "#E07B00", 16: "#2E9E5B"}
+        for i, c in enumerate(concs):
+            vals = [by_key[(c, ctx)]["tok_s"] for ctx in ctxs]
+            bars = a1.bar(x + (i - (len(concs) - 1) / 2) * wd, vals, wd, color=c_colors.get(c, "#7C3AED"), label=f"C={c}")
+            for b in bars:
+                h = b.get_height()
+                a1.annotate(f"{h:.1f}", (b.get_x() + b.get_width() / 2, h), xytext=(0, 3),
+                            textcoords="offset points", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+        a1.set_xticks(x, ctx_labels)
+        a1.set_xlabel("Context length (prompt tokens)")
+        a1.set_ylabel("Sustained aggregate decode (tok/s, higher is better)")
+        a1.set_title("LIL Bench sustained aggregate decode (30 s/cell)")
+        a1.margins(y=0.16)
+
+        for i, c in enumerate(concs):
+            pu = [by_key[(c, ctx)]["per_user_tok_s"] for ctx in ctxs]
+            ac = [by_key[(c, ctx)]["spec_accept_length"] for ctx in ctxs]
+            a2.plot(x, pu, "-o", color=c_colors.get(c, "#7C3AED"), lw=2.2, ms=6.5, label=f"C={c}")
+            for xi, yv, av in zip(x, pu, ac):
+                dy = 8 if c != 16 else -15
+                a2.annotate(f"{yv:.1f} ({av:.2f}t/s)", (xi, yv), xytext=(0, dy),
+                            textcoords="offset points", ha="center", fontsize=8, color=c_colors.get(c, "#7C3AED"))
+        a2.set_xticks(x, ctx_labels)
+        a2.set_xlim(-0.35, len(ctxs) - 0.65)
+        a2.set_xlabel("Context length (prompt tokens)")
+        a2.set_ylabel("Per-user decode (tok/s, higher is better)")
+        a2.set_title("Per-user speed & accepted tokens/step (t/s)")
+        a2.margins(y=0.22)
+
+        h, l = a1.get_legend_handles_labels()
+        fig.legend(h, l, loc="outside lower center", ncol=len(concs), frameon=False)
+        fig.suptitle("LIL Bench standard/1: Concurrency × Context Sustained Decode Matrix")
+        save(fig, "lil_bench_matrix.png")
 
     print(f"Wrote {RESULTS / 'summary_tables.json'} and charts in {CHARTS}")
 

@@ -16,6 +16,14 @@ This repo publishes inference benchmarks that must read well in **two places fro
 
 When a benchmark is added, update **both** the `## Latest` block and the `## All benchmarks` table in the root `README.md`. Latest shows the new benchmark's `headline.png`, linked to its report.
 
+### Standard benchmark harnesses
+
+New serving benchmarks should run all three standard harnesses on loopback (`127.0.0.1`) against the quiet target server, unless an engine lacks support (state why if skipped):
+
+1. **L80 BetterBench** (`L80 betterbench` / pinned `GGZ14/BetterBench`): 8-category single-stream decode (3 warmup + 20 passes), `c=1..8` concurrency (48 req/level), and `2K..64K` cold prefill. Publish to Launch80 and report the exact `L80 verify check` verdict verbatim.
+2. **SpecBench** ([`merveenoyan/specbench`](https://github.com/merveenoyan/specbench) frozen `coding`, `livecodebench`, `knowledge_work` suites): single-stream speculative decoding draft-depth sweep (all engine-supported `N` plus adaptive/default), reporting decode tok/s and acceptance rate per suite.
+3. **LIL Bench** ([`local-inference-lab/llm-inference-bench`](https://github.com/local-inference-lab/llm-inference-bench), `python3 -m lil_bench run --profile standard --no-upload`): sustained `concurrency × context` throughput matrix (`c = 1, 8, 16` × `0K, 64K, 128K`, 30 s/cell, loop guard on), `32K`/`128K` sustained cold prefill with server Prometheus validation, and NVML clock/throttle telemetry.
+
 ## 2. Report structure (in this order)
 
 1. **H1**: `<Model> on <Hardware>: <Engine A> vs <Engine B>`. Plain text only: no versions, SHAs, or backticks.
@@ -41,7 +49,7 @@ When a benchmark is added, update **both** the `## Latest` block and the `## All
 - **No duplicate tables.** The TL;DR table summarizes; the sections hold the full sweeps. Don't repeat a full table elsewhere.
 - **Keep prose tight.** Let tables and charts carry the numbers; keep commentary to 2–4 concise bullets (1–2 sentences each) explaining *why*, never narrating every table row.
 - **State caveats once.** Explain an engine quirk (e.g., SSE chunking, non-tunable draft depth) once in the section where it matters instead of repeating it.
-- **Tuck secondary detail into `<details>`.** Put full CLI flags, pinned 40-char SHAs, raw counting formulas, and secondary/duplicate chart panels inside `<details><summary>…</summary></details>` so the main scroll stays crisp.
+- **Tuck secondary detail into `<details markdown="1">`.** Put full CLI flags, pinned 40-char SHAs, raw counting formulas, and secondary/duplicate chart panels inside `<details markdown="1"><summary>…</summary></details>` so the main scroll stays crisp. Never leave unescaped `<placeholder>` angle brackets inside `<details>` (Kramdown treats them as unclosed HTML tags and swallows everything after `</details>`).
 - **Match labels to the actual counter.** Never label loaded-weight memory as `RSS` (or vice versa); quote the exact log or API metric name.
 - **Links are relative** (`charts/x.png`, `results/y.json`, `../other-bench/REPORT.md`). Never use `file://`, absolute paths, or `github.com/.../blob/...` links to files in this repo. Pages rewrites `.md` → `.html` automatically.
 

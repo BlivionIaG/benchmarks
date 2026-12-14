@@ -1,0 +1,54 @@
+Installed 14 packages in 7ms
+lil-bench 1.7.1 · standard/1 (standard)
+▶ Serving process
+  ✓ Flare process 1159102 · http://127.0.0.1:8000
+  ✓ model deepseek-ai/DeepSeek-V4.1-Flash-1017 · max_model_len 1048576 · max concurrency 16 (package) · KV 15,990,784 tokens
+  ! the Flare image is unknown (no container): pass --container, or run lil-bench with Docker access
+  ✓ package /srv/bench/.cache/flare/cores/models/ds41-lil235-extracted/gb10-tp2-202612131739 · signed by Local development signer (local-development)
+  package file model.safetensors · 11,610,137 bytes · sha256 486a38aab584a959…
+  package commit not named by the server or its download; the site matches the file hash with published revisions
+  startup collectives not reported: no startup collective tuning in the log: the package fixed its collectives at export
+  ✓ GPUs 0 of this machine (NVML processes); only these are recorded
+  ! no running Flare container publishes port 8000
+  ! the log has no completed server start
+  ! container code not verified: no container: the server's image and binary are unknown
+▶ Plan: 11 measurements, about 10:18 (finishes ≈01:48)
+▶ [1/13] Hardware and PCIe topology
+  ✓ 1 × NVIDIA GB10 · Cortex-A725 · 119 GiB RAM
+  GPU 0 000f:01:00.0: integrated, 119 GiB memory shared with the CPU
+▶ [2/13] p2pmark (GPU-to-GPU bandwidth and latency)
+▶ [3/13] prefill 32k — elapsed 0:07, ~8:41 left (≈01:47)
+  ✓ prefill ctx=32k 5,964 tok/s
+▶ [4/13] prefill 128k — elapsed 0:32, ~8:16 left (≈01:47)
+  ✓ prefill ctx=128k 6,034 tok/s
+  decode warmup …
+▶ [5/13] decode C1 @ ctx 0 — elapsed 1:28, ~7:20 left (≈01:47)
+  ✓ C1 @ 0: 40.3 tok/s
+▶ [6/13] decode C1 @ ctx 64k — elapsed 2:07, ~6:41 left (≈01:47)
+  ✓ C1 @ 64k: 43.7 tok/s
+▶ [7/13] decode C1 @ ctx 128k — elapsed 2:55, ~5:53 left (≈01:47)
+  ✓ C1 @ 128k: 44.8 tok/s
+▶ [8/13] decode C8 @ ctx 0 — elapsed 3:54, ~4:54 left (≈01:47)
+  ✓ C8 @ 0: 149.6 tok/s
+▶ [9/13] decode C16 @ ctx 0 — elapsed 4:36, ~4:12 left (≈01:47)
+  ✓ C16 @ 0: 221.1 tok/s
+▶ [10/13] decode C8 @ ctx 64k — elapsed 5:16, ~3:32 left (≈01:47)
+  ✓ C8 @ 64k: 155.3 tok/s
+▶ [11/13] decode C16 @ ctx 64k — elapsed 5:54, ~2:54 left (≈01:47)
+  ✓ C16 @ 64k: 232.8 tok/s
+▶ [12/13] decode C8 @ ctx 128k — elapsed 6:34, ~2:14 left (≈01:47)
+  ✓ C8 @ 128k: 155.1 tok/s
+▶ [13/13] decode C16 @ ctx 128k — elapsed 7:12, ~1:35 left (≈01:47)
+  ✓ C16 @ 128k: 225.9 tok/s
+
+Results
+  prefill   32k: 5,964 tok/s, TTFT 5.494 s
+  prefill  128k: 6,034 tok/s, TTFT 21.722 s
+  decode tok/s          C1        C8       C16
+  ctx        0        40.3     149.6     221.1
+  ctx      64k        43.7     155.3     232.8
+  ctx     128k        44.8     155.1     225.9
+  ✓ GPU clocks during the run: ok
+  ✓ PCIe links: no replays, errors or retraining under load
+
+  ✓ saved /srv/bench/.cache/lil-bench/43895a45-1895-4642-87e9-bcfc48f0d459.json.gz (44 kB)

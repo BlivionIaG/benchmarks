@@ -44,7 +44,7 @@ def main() -> None:
     for src in sorted(a.raw_dir.iterdir()):
         if not src.is_file():
             continue
-        if src.name.startswith("payload_") or src.suffix == ".html":
+        if src.name.startswith("payload_") or src.suffix in (".html", ".gz"):
             continue
         dst = a.out_dir / src.name
         if src.suffix == ".json" and src.name.startswith("betterbench_"):
@@ -52,6 +52,16 @@ def main() -> None:
             env = d.get("env", {})
             env.pop("host", None)
             env.pop("endpoint", None)
+            dst.write_text(clean_text(json.dumps(d, indent=1, sort_keys=True), subs) + "\n")
+        elif src.suffix == ".json" and src.name.startswith("lil_bench_"):
+            d = json.loads(src.read_text())
+            if isinstance(d.get("server"), dict):
+                d["server"].pop("environment", None)
+            for g in (d.get("hardware") or {}).get("gpus") or []:
+                if isinstance(g, dict) and "uuid_hash" in g:
+                    g["uuid_hash"] = "redacted"
+            if isinstance(d.get("client"), dict):
+                d["client"].pop("hostname", None)
             dst.write_text(clean_text(json.dumps(d, indent=1, sort_keys=True), subs) + "\n")
         elif src.suffix == ".json":
             d = json.loads(src.read_text())
