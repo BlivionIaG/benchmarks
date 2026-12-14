@@ -1,25 +1,25 @@
 # DeepSeek-V4.1-Flash TrellisMX 2.35 bpw on Two DGX Sparks with FLARE TP2
 
-> **Model** `DeepSeek-V4.1-Flash-1017` LIL TrellisMX 2.35 bpw (QAD-v5) · **Hardware** 2× NVIDIA DGX Spark (GB10, 128 GiB, dual-200GbE ConnectX-7 RoCE) · **Engine** FLARE SM121 TP=2 · **Harnesses** BetterBench 0.6.1, SpecBench, LIL Bench 1.7.1 · **Measured** 2026-12-13
+> **Model** `DeepSeek-V4.1-Flash-1017` LIL TrellisMX 2.35 bpw (QAD-v5) · **Hardware** 2× NVIDIA DGX Spark (GB10, 128 GiB, dual-200GbE ConnectX-7 RoCE) · **Engine** FLARE SM121 TP=2 · **Harnesses** BetterBench 0.6.1, SpecBench, LIL Bench 1.7.1 · **Measured** 2026-12-13 (baseline) / 2026-12-14 (optimized core)
 
 ## TL;DR
 
 [![DeepSeek-V4.1-Flash TrellisMX 2.35 bpw on 2x DGX Spark: 54.2 tok/s BetterBench combined decode, 125.0 tok/s at c=8, 150.3 tok/s at c=16](charts/headline.png)](charts/headline.png)
 
-- **Need fastest single-stream decode?** Tune `--mtp-draft-tokens 4 --no-mtp-adaptive-verification --max-concurrency 1`: 55.2 tok/s SpecBench mean (+33.4% over N=1; LiveCodeBench 56.0 tok/s), sacrificing multi-stream concurrency.
-- **Need multi-user serving with 1M context?** Keep default MTP N=7 adaptive (`max-concurrency=16`): 54.2 tok/s BetterBench combined, 232.8 tok/s LIL Bench sustained at c=16 (64K ctx), and 16.0M shared KV tokens.
-- **Need long-document prefill?** Cold prefill peaks at 6,096 tok/s at 125K tokens and sustains 5,539 tok/s at 945K tokens (170.6 s TTFT) with 7/7 needle recall.
+- **Optimized SM121 core (2026-12-14, section 10):** Applying `hyperflare-recipes` PR #406 (fused FP8 MoE + MLA absorb GEMM + shared-memory persistent kernels), `flashinfer` PR #497 (SM121 Marlin/MLA fixes), and `--embedding-table-resident-scales` (`4 GiB` row cache, `4.19M` KV tokens) raises **SpecBench N=7 adaptive to 58.3 tok/s (+11.4%)**, **LIL Bench C=16 @ 128K to 260.0 tok/s (+15.1%)**, and **128K prefill to 6,411 tok/s (+6.2%)**, while cutting C=8 @ 0K TTFT p50 from 2,083 ms to 219 ms (-89.5%) and keeping 10–13 GiB free RAM.
+- **Baseline multi-user serving (2026-12-13):** Default MTP N=7 adaptive (`max-concurrency=16`, 16.0M KV tokens) delivers 54.2 tok/s BetterBench combined, 232.8 tok/s LIL Bench sustained at c=16 (64K ctx), and 55.2 tok/s single-stream SpecBench at fixed MTP N=4.
+- **Need long-document prefill?** Cold prefill peaks at 6,411 tok/s at 128K (optimized LIL Bench) / 6,096 tok/s at 125K (baseline) and sustains 5,539 tok/s at 945K tokens (170.6 s TTFT) with 7/7 needle recall.
 - **Need multimodal or tool use?** Native vision passes 4/4 synthetic checks (0.67–2.54 s wall) and OpenAI tool calling returns structured `tool_calls` in 1.09 s.
 
-| Dimension | Best | Measured | Runner-up |
+| Dimension | Configuration | Measured | Comparison |
 |---|---|---|---|
-| BetterBench single-stream combined | MTP N=7 adaptive | 54.2 tok/s | Peak cat: math 65.8, json 65.7 |
-| SpecBench single-stream mean (3 suites) | MTP N=4 fixed | 55.2 tok/s (1.33× N=1) | N=7 fixed: 54.2; N=7 adaptive: 52.3 |
-| Concurrency aggregate, c=8 (BetterBench / LIL) | MTP N=7 adaptive | 155.3 tok/s (LIL 64K) | BetterBench c=8: 125.0; LIL 128K: 155.1 |
-| Concurrency aggregate, c=16 (LIL Bench 30 s) | MTP N=7 adaptive | 232.8 tok/s (64K, 14.6/user) | 128K: 225.9; 0K: 221.1; burst coding: 150.3 |
-| Cold prefill, 32K / 128K (LIL Bench) | MTP N=7 adaptive | 5,964 / 6,034 tok/s | BetterBench 47.2K: 5,632 tok/s (8.37 s) |
-| Cold prefill + needle, 945K tokens | MTP N=7 adaptive | 5,539 tok/s (170.6 s, 7/7 pass) | Peak at 125K: 6,096 tok/s (20.5 s) |
-| Shared KV cache capacity | TP=2 memory-limited | 16,006,144 tokens (125,048 pages) | 13.33 GiB per GPU |
+| SpecBench single-stream mean (3 suites) | Optimized core, MTP N=7 adaptive | **58.3 tok/s** (+11.4% vs baseline N=7) | Baseline N=4 fixed: 55.2; N=7 adaptive: 52.3 |
+| BetterBench single-stream combined | Baseline core, MTP N=7 adaptive | 54.2 tok/s | Peak cat: math 65.8, json 65.7 |
+| Concurrency aggregate, c=8 (LIL Bench) | Optimized core, MTP N=7 adaptive | **175.0 tok/s** (128K, 21.9/user) | Baseline 128K: 155.1 (+12.8%); C8 @ 0K TTFT -89.5% |
+| Concurrency aggregate, c=16 (LIL Bench 30 s) | Optimized core, MTP N=7 adaptive | **260.0 tok/s** (128K, 16.2/user) | Baseline 128K: 225.9 (+15.1%); 64K: 256.0; 0K: 246.5 |
+| Cold prefill, 32K / 128K (LIL Bench) | Optimized core, MTP N=7 adaptive | **6,321 / 6,411 tok/s** (+6.0% / +6.2%) | Baseline: 5,964 / 6,034 tok/s |
+| Cold prefill + needle, 945K tokens | Baseline core, MTP N=7 adaptive | 5,539 tok/s (170.6 s, 7/7 pass) | Peak at 125K: 6,096 tok/s (20.5 s) |
+| Shared KV cache capacity | Optimized / Baseline | 4.19M tokens (3.5 GiB, 10–13 GiB RAM free) | Baseline: 16.0M tokens (13.3 GiB) |
 | Launch80 verification check | Self-reported page | `FAIL cold_cache` (1 BOS token) | All other gates `ok` |
 
 ---
@@ -35,7 +35,8 @@
 7. [Cold prefill and long context needle recall](#7-cold-prefill-and-long-context-needle-recall)
 8. [Dual Spark telemetry and memory footprint](#8-dual-spark-telemetry-and-memory-footprint)
 9. [Launch80 page and verification](#9-launch80-page-and-verification)
-10. [Reproducibility](#10-reproducibility)
+10. [SM121 core optimization A/B](#10-sm121-core-optimization-ab)
+11. [Reproducibility](#11-reproducibility)
 
 ---
 
@@ -219,14 +220,44 @@ Published with `L80 1.4.1` directly from the unmodified BetterBench JSON ([`resu
 - **Warned (`warn`):** `truncation` (101 of 160 runs stopped at `max_tokens`) and `sample_gate` (17 percentiles marked `†`).
 - **Failed (`FAIL`):** `cold_cache` — `392 request(s) were served from the server's prefix cache; the timings include cache lookups`. Inspecting `results/betterbench_tp2_mtp7_adaptive.json` shows `cached_tokens` is **identically `1` (min=1, max=1)** on all 392 requests: FLARE's token-level prefix tree reuses the single leading shared prefix token (`<|begin_of_sentence|>` / `[bb:` before BetterBench's hex nonce, 1 of 47,158 tokens = 0.002% at 64K), and FLARE currently has no flag to disable GPU prefix matching for token 0. Because the gate emitted `FAIL`, verification was not requested and this report keeps the page as self-reported.
 
-## 10. Reproducibility
+## 10. SM121 core optimization A/B
 
-- **Build & deploy stack:** [`BlivionIaG/flare-ds41-trellismx-gb10`](https://github.com/BlivionIaG/flare-ds41-trellismx-gb10) (`scripts/spark-flare.sh` + `scripts/extract.py`).
+On 2026-12-14, the SM121 TP=2 core was re-exported (`gb10-tp2-202612140320`, 102.03 GiB loaded / GPU) with three upstream/local optimizations over the 2026-12-13 baseline:
+
+1. **`local-inference-lab/hyperflare-recipes` PR #406** (`patches/hyperflare-recipes-pr406.patch`): fused FP8 MoE grouped GEMM (`fp8_moe_grouped_gemm_sm120`), fused MLA absorb Q GEMM, and reduced host synchronization.
+2. **`local-inference-lab/flashinfer` PR #497** (`patches/flashinfer-pr497.patch`): SM120/SM121 Marlin and MLA kernel fixes.
+3. **Runtime memory/Engram tuning:** `--embedding-table-resident-scales` (`2.9 GiB` pinned RAM scales), `--embedding-table-cache-size 4GiB`, and `--kv-cache-limit 4194304` (`3.5 GiB` KV cache, `992` snapshot slots) — leaving `10–13 GiB` free unified RAM per Spark under sustained load (preventing swap pressure and PCIe/SMMU DMA contention).
+
+[![SM121 Core Optimization A/B: LIL Bench sustained decode and SpecBench MTP N=7 adaptive](charts/optimization_ab.png)](charts/optimization_ab.png)
+
+| Benchmark | Cell | Baseline (2026-12-13) | Optimized (2026-12-14) | Speedup | TTFT p50 (Base → Opt) |
+|---|---|---:|---:|---:|---|
+| LIL Bench Prefill | 32K | 5,964 tok/s | **6,321 tok/s** | **+6.0%** | 5.49 s → **5.18 s** |
+| LIL Bench Prefill | 128K | 6,034 tok/s | **6,411 tok/s** | **+6.2%** | 21.72 s → **20.44 s** |
+| LIL Bench Decode | C=1 @ 0K | 40.3 tok/s | **46.0 tok/s** | **+14.2%** | 273 ms → 274 ms |
+| LIL Bench Decode | C=1 @ 64K | 43.7 tok/s | **45.6 tok/s** | **+4.1%** | 92 ms → **87 ms** |
+| LIL Bench Decode | C=1 @ 128K | 44.8 tok/s | **46.7 tok/s** | **+4.2%** | 104 ms → **100 ms** |
+| LIL Bench Decode | C=8 @ 0K | 149.6 tok/s (18.7/u) | **170.5 tok/s** (21.3/u) | **+14.0%** | 2,083 ms → **219 ms (-89.5%)** |
+| LIL Bench Decode | C=8 @ 64K | 155.3 tok/s (19.4/u) | **171.1 tok/s** (21.4/u) | **+10.2%** | 456 ms → **450 ms** |
+| LIL Bench Decode | C=8 @ 128K | 155.1 tok/s (19.4/u) | **175.0 tok/s** (21.9/u) | **+12.8%** | 722 ms → **653 ms** |
+| LIL Bench Decode | C=16 @ 0K | 221.1 tok/s (13.8/u) | **246.5 tok/s** (15.4/u) | **+11.5%** | 830 ms → **234 ms (-71.8%)** |
+| LIL Bench Decode | C=16 @ 64K | 232.8 tok/s (14.6/u) | **256.0 tok/s** (16.0/u) | **+10.0%** | 876 ms → **422 ms (-51.8%)** |
+| LIL Bench Decode | C=16 @ 128K | 225.9 tok/s (14.1/u) | **260.0 tok/s** (16.2/u) | **+15.1%** | 1,076 ms → **683 ms (-36.5%)** |
+| SpecBench N=7 adaptive | Coding (12) | 50.5 tok/s | **58.0 tok/s** | **+15.0%** | 375 ms → **354 ms** |
+| SpecBench N=7 adaptive | LiveCodeBench (12) | 54.1 tok/s | **59.0 tok/s** | **+9.0%** | 359 ms → **342 ms** |
+| SpecBench N=7 adaptive | Knowledge Work (8) | 52.4 tok/s | **57.5 tok/s** | **+9.6%** | 967 ms → **877 ms** |
+| SpecBench N=7 adaptive | **Overall Mean (32)** | **52.3 tok/s** | **58.3 tok/s** | **+11.4%** | — |
+
+Sources: [`results/lil_bench_standard_opt.json`](results/lil_bench_standard_opt.json) (`throttle_verdict: ok`, 0 PCIe replays, 0 failed cells) and [`results/specbench_opt_n7.json`](results/specbench_opt_n7.json).
+
+## 11. Reproducibility
+
+- **Build & deploy stack:** [`BlivionIaG/flare-ds41-trellismx-gb10`](https://github.com/BlivionIaG/flare-ds41-trellismx-gb10) (`scripts/spark-flare.sh`, `scripts/extract.py`, `patches/hyperflare-recipes-pr406.patch`, `patches/flashinfer-pr497.patch`).
 - **Run benchmarks:**
   1. [`scripts/smoke.py`](scripts/smoke.py) for text/vision/tool-call smoke proof.
   2. `uvx --from git+https://github.com/GGZ14/BetterBench@f72bb9011a83 betterbench run --endpoint http://127.0.0.1:8000/v1 --model deepseek-ai/DeepSeek-V4.1-Flash-1017 --max-model-len 1048576` alongside [`scripts/gpu_sampler.py`](scripts/gpu_sampler.py) on both nodes.
   3. [`scripts/run_mtp_sweep.sh`](scripts/run_mtp_sweep.sh) invoking [`scripts/bench_flare_specbench.py`](scripts/bench_flare_specbench.py) against [`datasets/specbench_frozen.json`](datasets/specbench_frozen.json) for the default `mtp7_adaptive` + extended suite and fixed `N=1,2,3,4,5,7` arms.
   4. `python3 -m lil_bench run --profile standard --url http://127.0.0.1:8000 --server-log <startup.log> --no-upload --no-p2pmark` from [`local-inference-lab/llm-inference-bench`](https://github.com/local-inference-lab/llm-inference-bench) (`13ffdf5`, `lil-bench 1.7.1`).
 - **Sanitize raw outputs:** [`scripts/sanitize_results.py`](scripts/sanitize_results.py) strips `env.host`, `env.endpoint`, `server.environment`, and GPU `uuid_hash`, and rewrites hostnames, usernames, home paths, and LAN/CX-7 IPs without altering measurements.
-- **Regenerate tables and charts:** `uv run --with matplotlib --with numpy python scripts/make_charts.py` reads only [`results/`](results/summary_tables.json) and deterministically reproduces [`results/summary_tables.json`](results/summary_tables.json) and all six PNGs under [`charts/`](charts/headline.png).
+- **Regenerate tables and charts:** `uv run --with matplotlib --with numpy python scripts/make_charts.py` reads only [`results/`](results/summary_tables.json) and deterministically reproduces [`results/summary_tables.json`](results/summary_tables.json) and all seven PNGs under [`charts/`](charts/headline.png).
 - **Licensing:** scripts MIT, reports, datasets, charts, and raw results CC BY 4.0, per the [repository index](../README.md). SpecBench prompt suites credited to [`merveenoyan/specbench`](https://github.com/merveenoyan/specbench); LIL Bench credited to [`local-inference-lab/llm-inference-bench`](https://github.com/local-inference-lab/llm-inference-bench).

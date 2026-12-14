@@ -313,6 +313,20 @@ def main() -> None:
             "client_version": (ld.get("client") or {}).get("version"),
             "summary": ld.get("summary"),
         }
+    lil_opt_path = RESULTS / "lil_bench_standard_opt.json"
+    if lil_opt_path.exists():
+        ldo = json.loads(lil_opt_path.read_text())
+        summary["lil_bench_standard_opt"] = {
+            "schema": ldo.get("schema"),
+            "standard": ldo.get("standard"),
+            "profile": ldo.get("profile"),
+            "status": ldo.get("status"),
+            "client_version": (ldo.get("client") or {}).get("version"),
+            "summary": ldo.get("summary"),
+        }
+    sb_opt_path = RESULTS / "specbench_opt_n7.json"
+    if sb_opt_path.exists():
+        summary["specbench_opt_n7"] = summarize_specbench_arm(sb_opt_path, 7, "adaptive")
 
     (RESULTS / "summary_tables.json").write_text(json.dumps(round_tree(summary), indent=2, sort_keys=True) + "\n")
 
@@ -598,6 +612,64 @@ def main() -> None:
         fig.legend(h, l, loc="outside lower center", ncol=len(concs), frameon=False)
         fig.suptitle("LIL Bench standard/1: Concurrency × Context Sustained Decode Matrix")
         save(fig, "lil_bench_matrix.png")
+
+    # ------------------------------------------------------------------
+    # Chart 7: optimization_ab.png (Baseline vs Optimized SM121 Core A/B)
+    # ------------------------------------------------------------------
+    if "lil_bench_standard" in summary and "lil_bench_standard_opt" in summary and "specbench_opt_n7" in summary:
+        b_lil = summary["lil_bench_standard"]["summary"]
+        o_lil = summary["lil_bench_standard_opt"]["summary"]
+        b_map = {(r["concurrency"], r["context"]): r for r in b_lil["decode"]}
+        o_map = {(r["concurrency"], r["context"]): r for r in o_lil["decode"]}
+
+        fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.6, 4.9), layout="constrained", gridspec_kw={"width_ratios": [1.35, 1]})
+        cells = [
+            ("C1\n0K", (1, 0)),
+            ("C1\n128K", (1, 131072)),
+            ("C8\n0K", (8, 0)),
+            ("C8\n128K", (8, 131072)),
+            ("C16\n0K", (16, 0)),
+            ("C16\n64K", (16, 65536)),
+            ("C16\n128K", (16, 131072)),
+        ]
+        x = np.arange(len(cells))
+        wd = 0.36
+        b_vals = [b_map[k]["tok_s"] for _, k in cells]
+        o_vals = [o_map[k]["tok_s"] for _, k in cells]
+        a1.bar(x - wd / 2, b_vals, wd, color="#94A3B8", label="Baseline SM121 core")
+        bars_o = a1.bar(x + wd / 2, o_vals, wd, color="#2E9E5B", label="Optimized SM121 core (PR #406 + #497)")
+        for bi, bv, ov in zip(bars_o, b_vals, o_vals):
+            pct = (ov - bv) / bv * 100.0
+            a1.annotate(f"{ov:.1f}\n(+{pct:.1f}%)", (bi.get_x() + bi.get_width() / 2, ov),
+                        xytext=(0, 3), textcoords="offset points", ha="center", va="bottom",
+                        fontsize=7.8, fontweight="bold", color="#1E6B3E")
+        a1.set_xticks(x, [lbl for lbl, _ in cells])
+        a1.set_ylabel("LIL Bench sustained decode (tok/s, higher is better)")
+        a1.set_title("LIL Bench standard/1 sustained decode A/B")
+        a1.margins(y=0.22)
+
+        b_sb = summary["specbench_mtp_sweep"]["adaptive_default"]
+        o_sb = summary["specbench_opt_n7"]
+        sb_labels = ["Coding", "LiveCode", "Knowledge", "Overall"]
+        b_sb_vals = [b_sb["by_suite"][s]["mean_decode_tok_s"] for s in SUITES] + [b_sb["overall_mean_tok_s"]]
+        o_sb_vals = [o_sb["by_suite"][s]["mean_decode_tok_s"] for s in SUITES] + [o_sb["overall_mean_tok_s"]]
+        x2 = np.arange(len(sb_labels))
+        a2.bar(x2 - wd / 2, b_sb_vals, wd, color="#94A3B8", label="Baseline SM121 core")
+        bars_s = a2.bar(x2 + wd / 2, o_sb_vals, wd, color="#2E9E5B", label="Optimized SM121 core (PR #406 + #497)")
+        for bi, bv, ov in zip(bars_s, b_sb_vals, o_sb_vals):
+            pct = (ov - bv) / bv * 100.0
+            a2.annotate(f"{ov:.1f}\n(+{pct:.1f}%)", (bi.get_x() + bi.get_width() / 2, ov),
+                        xytext=(0, 3), textcoords="offset points", ha="center", va="bottom",
+                        fontsize=8.0, fontweight="bold", color="#1E6B3E")
+        a2.set_xticks(x2, sb_labels)
+        a2.set_ylabel("SpecBench N=7 adaptive mean decode (tok/s)")
+        a2.set_title("SpecBench MTP N=7 adaptive single-stream A/B")
+        a2.margins(y=0.22)
+
+        h, l = a1.get_legend_handles_labels()
+        fig.legend(h, l, loc="outside lower center", ncol=2, frameon=False)
+        fig.suptitle("SM121 Core Optimization A/B: PR #406 (Fused FP8 MoE/MLA) + FlashInfer PR #497 + Resident Engram Scales")
+        save(fig, "optimization_ab.png")
 
     print(f"Wrote {RESULTS / 'summary_tables.json'} and charts in {CHARTS}")
 
