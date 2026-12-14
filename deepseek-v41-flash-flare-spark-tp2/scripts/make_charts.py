@@ -668,7 +668,7 @@ def main() -> None:
 
         h, l = a1.get_legend_handles_labels()
         fig.legend(h, l, loc="outside lower center", ncol=2, frameon=False)
-        fig.suptitle("SM121 Core Optimization A/B: PR #406 (Fused FP8 MoE/MLA) + FlashInfer PR #497 + Resident Engram Scales")
+        fig.suptitle("SM121 Core Optimization A/B: PR #406 (Compressed Sparse MLA) + FlashInfer PR #497 (b12x MLA/mHC) + Resident Engram Scales")
         save(fig, "optimization_ab.png")
 
     print(f"Wrote {RESULTS / 'summary_tables.json'} and charts in {CHARTS}")

@@ -6,7 +6,7 @@
 
 [![DeepSeek-V4.1-Flash TrellisMX 2.35 bpw on 2x DGX Spark: 54.2 tok/s BetterBench combined decode, 125.0 tok/s at c=8, 150.3 tok/s at c=16](charts/headline.png)](charts/headline.png)
 
-- **Optimized SM121 core (2026-12-14, section 10):** Applying `hyperflare-recipes` PR #406 (fused FP8 MoE + MLA absorb GEMM + shared-memory persistent kernels), `flashinfer` PR #497 (SM121 Marlin/MLA fixes), and `--embedding-table-resident-scales` (`4 GiB` row cache, `4.19M` KV tokens) raises **SpecBench N=7 adaptive to 58.3 tok/s (+11.4%)**, **LIL Bench C=16 @ 128K to 260.0 tok/s (+15.1%)**, and **128K prefill to 6,411 tok/s (+6.2%)**, while cutting C=8 @ 0K TTFT p50 from 2,083 ms to 219 ms (-89.5%) and keeping 10–13 GiB free RAM.
+- **Optimized SM121 core (2026-12-14, section 10):** Applying `hyperflare-recipes` PR #406 (compressed sparse MLA `extend` verify/decode mode + fused MXFP8 WO epilogue), `flashinfer` PR #497 (`b12x` compressed sparse MLA planning + split-lagged mHC norm), and `--embedding-table-resident-scales` (`4 GiB` row cache, `4.19M` KV tokens) raises **SpecBench N=7 adaptive to 58.3 tok/s (+11.4%)**, **LIL Bench C=16 @ 128K to 260.0 tok/s (+15.1%)**, and **128K prefill to 6,411 tok/s (+6.2%)**, while cutting C=8 @ 0K TTFT p50 from 2,083 ms to 219 ms (-89.5%) and keeping 10–13 GiB free RAM.
 - **Baseline multi-user serving (2026-12-13):** Default MTP N=7 adaptive (`max-concurrency=16`, 16.0M KV tokens) delivers 54.2 tok/s BetterBench combined, 232.8 tok/s LIL Bench sustained at c=16 (64K ctx), and 55.2 tok/s single-stream SpecBench at fixed MTP N=4.
 - **Need long-document prefill?** Cold prefill peaks at 6,411 tok/s at 128K (optimized LIL Bench) / 6,096 tok/s at 125K (baseline) and sustains 5,539 tok/s at 945K tokens (170.6 s TTFT) with 7/7 needle recall.
 - **Need multimodal or tool use?** Native vision passes 4/4 synthetic checks (0.67–2.54 s wall) and OpenAI tool calling returns structured `tool_calls` in 1.09 s.
@@ -224,8 +224,8 @@ Published with `L80 1.4.1` directly from the unmodified BetterBench JSON ([`resu
 
 On 2026-12-14, the SM121 TP=2 core was re-exported (`gb10-tp2-202612140320`, 102.03 GiB loaded / GPU) with three upstream/local optimizations over the 2026-12-13 baseline:
 
-1. **`local-inference-lab/hyperflare-recipes` PR #406** (`patches/hyperflare-recipes-pr406.patch`): fused FP8 MoE grouped GEMM (`fp8_moe_grouped_gemm_sm120`), fused MLA absorb Q GEMM, and reduced host synchronization.
-2. **`local-inference-lab/flashinfer` PR #497** (`patches/flashinfer-pr497.patch`): SM120/SM121 Marlin and MLA kernel fixes.
+1. **`local-inference-lab/hyperflare-recipes` PR #406** (`patches/hyperflare-recipes-pr406.patch`): compressed sparse MLA mode selection (`extend` for verify/decode) and fused MXFP8 `WO` epilogue in `deepseek41/attention.py`.
+2. **`local-inference-lab/flashinfer` PR #497** (`patches/flashinfer-pr497.patch`): `b12x` compressed sparse MLA prefill/extend planning (`planned_q_rows`) and split-lagged mHC norm (`_split_lagged.py`).
 3. **Runtime memory/Engram tuning:** `--embedding-table-resident-scales` (`2.9 GiB` pinned RAM scales), `--embedding-table-cache-size 4GiB`, and `--kv-cache-limit 4194304` (`3.5 GiB` KV cache, `992` snapshot slots) — leaving `10–13 GiB` free unified RAM per Spark under sustained load (preventing swap pressure and PCIe/SMMU DMA contention).
 
 [![SM121 Core Optimization A/B: LIL Bench sustained decode and SpecBench MTP N=7 adaptive](charts/optimization_ab.png)](charts/optimization_ab.png)
