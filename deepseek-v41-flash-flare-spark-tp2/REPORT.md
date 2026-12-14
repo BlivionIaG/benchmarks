@@ -64,7 +64,7 @@ LocalInferenceLab's `DeepSeek-V4.1-Flash-1017` TrellisMX 2.35 bpw (`QAD-v5`, ori
 - **No non-speculative (`N=0`) decode graphs.** Passing `--mtp-draft-tokens 0` exits during core verification (`does not include non-speculative decode graphs (re-export with --include-no-mtp)`). Fixed-N single-stream sweeps therefore baseline against `N=1` fixed (`--max-concurrency 1 --mtp-draft-tokens N --no-mtp-adaptive-verification`).
 - **Update gap vs ITL.** Because FLARE commits multiple speculated tokens per forward step, BetterBench reports stream `update p99` (66.8 ms overall) rather than per-token ITL; 14 of 160 single-stream runs triggered `chunk_token_mismatch`.
 
-<details><summary>Pinned commits, OS/driver versions, full launch lines, and smoke receipt</summary>
+<details markdown="1"><summary>Pinned commits, OS/driver versions, full launch lines, and smoke receipt</summary>
 
 - **Recipe repo:** [`BlivionIaG/flare-ds41-trellismx-gb10`](https://github.com/BlivionIaG/flare-ds41-trellismx-gb10) (`a7ef7b1`).
 - **Runtime & driver:** Ubuntu 24.04.4 LTS, Linux `6.17.0-1032-nvidia`, NVIDIA driver `580.173.02`, FLARE SM121 TP=2 (`hyperflare-inference` fork with SM121 + CSF TrellisMX support).
@@ -80,11 +80,11 @@ ignition export ds41-lil235-extracted --ranks 2 \
 - **Production serve commands** (rank 0 on `spark-2`, rank 1 on `spark-1`):
 ```bash
 # Rank 0 (spark-2)
-flare run <core> --rank 0 --rendezvous <cx7-ip>:29800 --host 0.0.0.0 --port 8000 \
+flare run "$CORE" --rank 0 --rendezvous "$CX7_IP:29800" --host 0.0.0.0 --port 8000 \
   --no-advertise --served-model-name deepseek-ai/DeepSeek-V4.1-Flash-1017 \
   --embedding-table-storage disk --embedding-table-workers 8 --kv-cache-limit memory
 # Rank 1 (spark-1)
-flare run --rank 1 --rendezvous <cx7-ip>:29800 \
+flare run --rank 1 --rendezvous "$CX7_IP:29800" \
   --embedding-table-storage disk --embedding-table-workers 8 --kv-cache-limit memory
 ```
 - **Pre-run smoke test** ([`results/smoke_tp2.json`](results/smoke_tp2.json)): text `"Paris"` (0.703 s), vision 448×448 `"Red"` (0.735 s), vision 512×512 `"Blue"` (0.650 s), tool call `get_weather` (`finish_reason=tool_calls`, 1.088 s).
@@ -155,7 +155,7 @@ Two concurrency sweeps ran on default MTP N=7 adaptive: BetterBench's 48-request
 
 [![Cold prefill throughput and TTFT from 1.5K to 945K actual prompt tokens](charts/prefill_and_longctx.png)](charts/prefill_and_longctx.png)
 
-BetterBench measures 8 runs per target depth from 2K to 64K (actual prompt tokens 1,528 to 47,158). The extended sweep continues with cold unique filler + mid-context needle recall (`NEEDLE-<target>-BRAVO-7391`) from 3,960 to 944,757 actual tokens. Source: [`results/summary_tables.json`](results/summary_tables.json).
+BetterBench measures 8 runs per target depth from 2K to 64K (actual prompt tokens 1,528 to 47,158). The extended sweep continues with cold unique filler + mid-context needle recall (`NEEDLE-${target}-BRAVO-7391`) from 3,960 to 944,757 actual tokens. Source: [`results/summary_tables.json`](results/summary_tables.json).
 
 | Actual prompt tokens | Suite | Cold prefill (tok/s, higher is better) | Cold TTFT (s, lower is better) | Needle recall |
 |---|---|---|---|---|
