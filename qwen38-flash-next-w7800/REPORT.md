@@ -106,6 +106,8 @@ Four slots were then tested directly, twice, and they do not fit this card. With
 | chat c=1 / c=2 / c=4 | 73.0 / 69.1 / 0.4 | 73.0 / 36.9 / 0.1 | 0.66 s / 0.58 s / 23.1 s |
 | code c=1 / c=2 / c=4 | 68.9 / 71.4 / 0.3 | 68.9 / 38.5 / 0.1 | 0.66 s / 0.53 s / 23.0 s |
 
+![one slot versus four slots](charts/batching_slots.png)
+
 The mechanism is in the engine's own flags: each batch slot keeps "VRAM like the main one" and `--batch-mtp` needs VRAM per slot for its verify window, while a 262,144-cell context with `--kv-resident` at the maximum is explicitly not streamed. Grow mode moves the K/V cost to request time, and two of its c=1 cells show the bill: 22.1 s and 22.0 s TTFT where the single-slot engine answers in 0.5 s. Two slots do batch honestly (per-stream halves, aggregate holds at about 70 tok/s), but that is latency isolation, not more throughput. One slot stays the right serving shape for this card, and the flat curve above is a memory-budget fact rather than a configuration oversight.
 
 ## 4. Cold prefill scaling

@@ -1,1 +1,46 @@
-{}
+{
+  "tuned": {
+    "decode": {
+      "c1": {
+        "agg_decode_tps": 83.76,
+        "ttft_ms": 463.84,
+        "itl_p95_ms": 34.24
+      },
+      "c2": {
+        "agg_decode_tps": 78.73,
+        "ttft_ms": 1840.37,
+        "itl_p95_ms": 33.74
+      },
+      "c4": {
+        "agg_decode_tps": 74.25,
+        "ttft_ms": 5007.35,
+        "itl_p95_ms": 33.86
+      }
+    },
+    "cold_prefill_tps": {
+      "2048": 1052.2,
+      "8192": 1939.8,
+      "32768": 2070.8,
+      "65536": 2079.7,
+      "131072": 2024.9
+    },
+    "tasks": {
+      "passed": 44,
+      "total": 60
+    }
+  },
+  "grow4": {
+    "c1": {
+      "agg_decode_tps": 72.97,
+      "ttft_ms": 22118.45
+    },
+    "c2": {
+      "agg_decode_tps": 69.06,
+      "ttft_ms": 579.71
+    },
+    "c4": {
+      "agg_decode_tps": 0.43,
+      "ttft_ms": 23115.23
+    }
+  }
+}
