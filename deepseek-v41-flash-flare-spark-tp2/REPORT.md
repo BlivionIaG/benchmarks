@@ -206,6 +206,10 @@ On 2026-12-14 we re-exported the SM121 TP=2 core (`gb10-tp2-202612140320`) with 
 
 Every measured cell improved on the tuned core, with zero PCIe replays, zero failed cells, and `throttle_verdict: ok`. Multi-user TTFT p50 at 0K dropped from 2,083 ms to 219 ms at C=8 and from 830 ms to 234 ms at C=16.
 
+### Follow-up experiments not adopted (2026-12-15)
+
+A re-export with `hyperflare-recipes` PR #414, FlashInfer `9c1dd0ac`, and default autotune effort scored 57.3 tok/s on SpecBench N=7 adaptive against 58.3 on the 2026-12-14 core. Its LIL Bench prefill dropped to 5,968 and 5,942 tok/s from 6,321 and 6,411, and decode was mixed. Passing `--mtp-adaptive-verification-alpha 0.7` on the 2026-12-14 core lifted SpecBench to 61.0 tok/s, but LIL Bench requests using the 8,192-token prefill chunk failed twice with `tensor-parallel graph completion deadline expired` and forced a service restart. Both changes were reverted; the 2026-12-14 core remains deployed.
+
 ## 7. Gates, caveats, and dual Spark telemetry
 
 The unmodified BetterBench run was published to Launch80 ([launch80.com/a/01215c38-6b3b-450e-8f72-f7044c99d799](https://launch80.com/a/01215c38-6b3b-450e-8f72-f7044c99d799)) using `L80 1.4.1`. `L80 verify check` returned `not verifiable yet: fix the failed checks and publish a new run` ([`results/l80_verify_check.log`](results/l80_verify_check.log)).
