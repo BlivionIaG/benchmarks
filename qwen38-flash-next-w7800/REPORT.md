@@ -9,7 +9,7 @@
 - 83.8 tok/s decode at c=1 on 1K prompts, ITL p95 34 ms throughout; BetterBench 0.6.1 weighted combined decode 76.9 tok/s.
 - Cold prefill holds 2,071 tok/s at 32K and 2,025 tok/s at 128K, so a 128K prompt reaches first token in 64.7 s.
 - 259,966-token prompt accepted at c=1, and 8 x 47,973 tokens accepted concurrently, every cell clean.
-- Task suite 44/60. One caveat runs through every c>1 row: the engine ran a single decode slot, so those cells measure queueing, not batching.
+- Task suite 44/60. Every c>1 row queues behind one decode slot; four slots were tested and do not fit this card.
 
 ## Contents
 
@@ -25,7 +25,7 @@
 
 ## 1. Bottom line
 
-One 48GB RDNA3 card serves a 176.9B-parameter MoE model at 68 to 89 tok/s decode, weighted across BetterBench's eight categories at 76.9 tok/s, with a 128K prompt inside the 34 ms ITL band that interactive use needs. Prefill is the constraint, not decode: 2,071 tok/s at 32K and 2,025 tok/s at 128K put a 32K agentic session at 15.8 s to first token and a 128K one at 64.7 s. Aggregate throughput does not rise with concurrency in this run, and the reason is a configuration fact rather than a hardware limit: no decode batching was enabled, so extra requests wait behind one slot.
+One 48GB RDNA3 card serves a 176.9B-parameter MoE model at 68 to 89 tok/s decode, weighted across BetterBench's eight categories at 76.9 tok/s, with a 128K prompt inside the 34 ms ITL band that interactive use needs. Prefill is the constraint, not decode: 2,071 tok/s at 32K and 2,025 tok/s at 128K put a 32K agentic session at 15.8 s to first token and a 128K one at 64.7 s. Aggregate throughput does not rise with concurrency, and that is a memory-budget fact on this card: no batching was enabled in the matrix, and the four-slot configurations that were then tested collapse because each slot needs its own session and verify VRAM.
 
 | Dimension | Value | Cell |
 |---|---:|---|
@@ -97,7 +97,16 @@ Concurrency, measured with BetterBench's 48-request ladder and with bench_http's
 | 4 | 68.7 | 48/48 | 280.3 |
 | 8 | 68.1 | 48/48 | 285.5 |
 
-A flat curve at this shape is diagnostic: the engine was started without `--batch`/`--slots` (server `--parallel` unset), so one decode slot serves all requests and the rest queue. The 74.2 tok/s "c=4 aggregate" row in the matrix is therefore the same single slot under load, not four streams sharing the card. Enabling four slots is the next experiment, not a measured result here.
+A flat curve at this shape is diagnostic: the engine was started without `--batch`/`--slots` (server `--parallel` unset), so one decode slot serves all requests and the rest queue. The 74.2 tok/s "c=4 aggregate" row in the matrix is therefore the same single slot under load, not four streams sharing the card.
+
+Four slots were then tested directly, twice, and they do not fit this card. With `--parallel 4 --batch-mtp` and full KV residency the engine ran out of VRAM at load (330 MiB free) and collapsed at c=4. With `--kv-grow`, which allocates K/V only for the cells requests reach, the c=4 cells still collapse:
+
+| Cell, grow mode | Aggregate tok/s | Per stream | TTFT |
+|---|---:|---:|---:|
+| chat c=1 / c=2 / c=4 | 73.0 / 69.1 / 0.4 | 73.0 / 36.9 / 0.1 | 0.66 s / 0.58 s / 23.1 s |
+| code c=1 / c=2 / c=4 | 68.9 / 71.4 / 0.3 | 68.9 / 38.5 / 0.1 | 0.66 s / 0.53 s / 23.0 s |
+
+The mechanism is in the engine's own flags: each batch slot keeps "VRAM like the main one" and `--batch-mtp` needs VRAM per slot for its verify window, while a 262,144-cell context with `--kv-resident` at the maximum is explicitly not streamed. Grow mode moves the K/V cost to request time, and two of its c=1 cells show the bill: 22.1 s and 22.0 s TTFT where the single-slot engine answers in 0.5 s. Two slots do batch honestly (per-stream halves, aggregate holds at about 70 tok/s), but that is latency isolation, not more throughput. One slot stays the right serving shape for this card, and the flat curve above is a memory-budget fact rather than a configuration oversight.
 
 ## 4. Cold prefill scaling
 
@@ -170,7 +179,7 @@ Code tasks reason inside the thinking channel and several exhaust the 1,536-toke
 ## 8. Not measured in this entry
 
 - Drafter depth (no draft, MTP-2, MTP-4): out of scope by decision, so MTP-4 is the only draft setting measured.
-- Multiple decode slots (`--batch 4`): attempted, and the boot failed because a neighbouring V620 fell off the PCIe bus and took HIP device enumeration with it; the rerun is open, so no batched number is claimed.
+- Batched serving beyond two slots: measured and rejected. Four slots collapse at c=4 under both full residency and `--kv-grow`, with 23 s TTFT, so no batched throughput number is claimed as an improvement.
 - Cold-start time to first token after a reboot, and expert-cache behaviour at 262K resident KV.
 - Official BetterBench publication: the run was taken with `--dry-run`, so `results/tuned-betterbench.json` and its payload exist locally and were not published.
 

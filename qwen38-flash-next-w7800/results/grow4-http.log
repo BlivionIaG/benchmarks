@@ -1,0 +1,13 @@
+[perf] code_T0.0_c1: agg_dec=68.87 tok/s, stream=68.87, ttft=663.6 ms, itl_p95=42.09 ms
+[perf] code_T0.0_c2: agg_dec=71.39 tok/s, stream=38.54, ttft=528.8 ms, itl_p95=48.29 ms
+[perf] code_T0.0_c4: agg_dec=0.3 tok/s, stream=0.05, ttft=23032.78 ms, itl_p95=819.92 ms
+[perf] code_T0.7_c1: agg_dec=63.62 tok/s, stream=63.62, ttft=22040.28 ms, itl_p95=41.6 ms
+[perf] code_T0.7_c2: agg_dec=70.77 tok/s, stream=36.62, ttft=758.85 ms, itl_p95=50.94 ms
+[perf] code_T0.7_c4: agg_dec=0.33 tok/s, stream=0.05, ttft=23037.97 ms, itl_p95=785.75 ms
+[perf] chat_T0.0_c1: agg_dec=72.97 tok/s, stream=72.97, ttft=22118.45 ms, itl_p95=41.7 ms
+[perf] chat_T0.0_c2: agg_dec=69.06 tok/s, stream=36.89, ttft=579.71 ms, itl_p95=48.5 ms
+[perf] chat_T0.0_c4: agg_dec=0.43 tok/s, stream=0.1, ttft=23115.23 ms, itl_p95=934.75 ms
+[perf] chat_T0.7_c1: agg_dec=63.8 tok/s, stream=63.8, ttft=22278.09 ms, itl_p95=42.16 ms
+[perf] chat_T0.7_c2: agg_dec=71.19 tok/s, stream=37.69, ttft=722.57 ms, itl_p95=49.55 ms
+[perf] chat_T0.7_c4: agg_dec=0.4 tok/s, stream=0.1, ttft=23262.45 ms, itl_p95=781.4 ms
+Wrote /home/chenco_adm/bench-w7800/results/grow4-http.json
