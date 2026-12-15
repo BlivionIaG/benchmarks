@@ -47,7 +47,13 @@ New serving benchmarks should run all three standard harnesses on loopback (`127
 - **Every number traces to `results/`.** If a figure comes from a derived file, name the file next to the table.
 - **Quote the tool's own verdict label when one exists.** If a gate, scorer, or harness emits `pass` / `fail` / `undecided`, say so in the report, even when your reading differs. Never replace a tool's verdict with a softer word of your own.
 - **No duplicate tables.** The TL;DR table summarizes; the sections hold the full sweeps. Don't repeat a full table elsewhere.
-- **Keep prose tight.** Let tables and charts carry the numbers; keep commentary to 2–4 concise bullets (1–2 sentences each) explaining *why*, never narrating every table row.
+- **Keep prose tight (enforced by `scripts/lint_report.py`).** Let tables and charts carry the numbers; write plain paragraphs instead of bold-label bullet walls.
+  - TL;DR bullets: ≤ 25 words, one sentence, one primary number.
+  - Body bullets: ≤ 35 words; use bullets for recommendations and caveats only (≤ 4 bold-label bullets outside TL;DR). If deleting a bullet loses no recommendation, caveat, or mechanism, cut it — never echo table rows.
+  - No bold numbers in prose (`58.3 tok/s`, not `**58.3 tok/s**`), no em dashes (` — `), no nested parentheses, no semicolons inside table cells, and at most one bold winner per table column.
+  - Never mix incomparable metric families (e.g. prefill %, decode %, TTFT %) in one delta column; split A/B tables by metric family.
+  - Ban filler/verdict words (`proving`, `highlighting`, `underscoring`, `cleanly`, `seamless`, `robust`, `dramatic`, `not just X, but Y`).
+  - **Separate observed fact from hypothesis.** State mechanisms as `may` or `[INFERENCE]` unless a profiler or controlled ablation proved them.
 - **State caveats once.** Explain an engine quirk (e.g., SSE chunking, non-tunable draft depth) once in the section where it matters instead of repeating it.
 - **Tuck secondary detail into `<details markdown="1">`.** Put full CLI flags, pinned 40-char SHAs, raw counting formulas, and secondary/duplicate chart panels inside `<details markdown="1"><summary>…</summary></details>` so the main scroll stays crisp. Never leave unescaped `<placeholder>` angle brackets inside `<details>` (Kramdown treats them as unclosed HTML tags and swallows everything after `</details>`).
 - **Match labels to the actual counter.** Never label loaded-weight memory as `RSS` (or vice versa); quote the exact log or API metric name.
@@ -107,7 +113,7 @@ Zero hits is the bar. Sanitizing must not change measurements or hashes: rewrite
 ## 6. Publishing checklist
 
 1. `python scripts/make_charts.py` (and any companion `export_specbench_*.py`), then open every PNG to verify zero overlaps or clipping.
-2. Check that every relative link and `#N-plain-words` H2 anchor in `REPORT.md` resolves cleanly, with no backticks around plain numbers and no duplicate inline chart stacks.
+2. Run `python3 scripts/lint_report.py <slug>/REPORT.md` (zero issues) and check that every relative link and `#N-plain-words` H2 anchor in `REPORT.md` resolves cleanly, with no backticks around plain numbers and no duplicate inline chart stacks.
 3. Run `jq empty` on every file in `results/*.json`, and run the sanitization grep: zero hits outside `AGENTS.md`.
 4. Update the root `README.md` (Latest + table row).
 5. Commit: one commit per benchmark, never `.venv/`, no files > 5 MB (raw logs > 5 MB get trimmed or summarized).
