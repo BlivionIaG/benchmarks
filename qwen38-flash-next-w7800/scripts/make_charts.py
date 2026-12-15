@@ -149,6 +149,7 @@ def decode_chart():
         return
     fig, ax = plt.subplots(figsize=(9.2, 4.6), layout="constrained")
     concs = [1, 2, 4, 8]
+    used = set()
     for arm in arms:
         d = http_arm(arm)
         xs, ys = [], []
@@ -157,14 +158,35 @@ def decode_chart():
             if k:
                 xs.append(c)
                 ys.append(k.get("agg_decode_tps_med") or 0)
+                used.add(c)
         if xs:
             ax.plot(xs, ys, "-o", color=COLOR[arm], label=LABEL[arm], markersize=6.5,
                     linewidth=2.4, markeredgecolor="white", markeredgewidth=1.1)
             ax.annotate(f"{ys[-1]:,.0f}", (xs[-1], ys[-1]), fontsize=8.5, color=COLOR[arm],
                         xytext=(7, 0), textcoords="offset points", va="center")
+    grow = load("grow4-http.json")
+    if grow:
+        xs, ys = [], []
+        for c in concs:
+            k = perf_key(grow, c) or perf_key(grow, c, workload="code")
+            if k:
+                xs.append(c)
+                ys.append(k.get("agg_decode_tps_med") or 0)
+                used.add(c)
+        if xs:
+            ax.plot(xs, ys, "-o", color="#DC2626", label="4 slots (--kv-grow)", markersize=6.5,
+                    linewidth=2.4, markeredgecolor="white", markeredgewidth=1.1)
+            ax.annotate(f"{ys[-1]:,.2f}", (xs[-1], ys[-1]), fontsize=8.5, color="#B91C1C",
+                        xytext=(7, 0), textcoords="offset points", va="center")
+            ax.annotate("23 s TTFT at c=4", xy=(xs[-1] * 0.93, ys[-1] + 1), xytext=(xs[1] * 1.06, 26),
+                        fontsize=8.5, color="#B91C1C", ha="left",
+                        arrowprops={"arrowstyle": "->", "color": "#B91C1C", "linewidth": 1.1,
+                                    "connectionstyle": "arc3,rad=-0.18"})
+    ticks = [c for c in concs if c in used]
     ax.set_xscale("log", base=2)
-    ax.set_xticks(concs)
-    ax.set_xticklabels([f"c={c}" for c in concs])
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([f"c={c}" for c in ticks])
+    ax.set_xlim(ticks[0] * 0.75, ticks[-1] * 1.35)
     ax.set_xlabel("concurrent streams")
     ax.set_ylabel("aggregate decode (tok/s)")
     ax.set_title("Decode throughput versus concurrency")
