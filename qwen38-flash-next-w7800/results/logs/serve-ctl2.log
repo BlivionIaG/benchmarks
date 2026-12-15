@@ -1,0 +1,23 @@
+[strata] GPU HIP 8 (gfx1100)
+[strata] sampling defaults from the config: temperature=0.6, top_p=0.95, top_k=20, presence_penalty=0.0
+loading the vision encoder ...
+loading the model (the first start takes a minute or two) ...
+[strata] starting the engine: reading the model's weights ...
+Traceback (most recent call last):
+  File "/home/chenco_adm/strata/Strata-rdna3/serve/server.py", line 8892, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/chenco_adm/strata/Strata-rdna3/serve/server.py", line 8586, in main
+    engine = StrataEngine(exe, engine_args(cfg) + (effort_end or []), cwd=cfg.get("cwd"), log=cfg.get("log"),
+                          env=env, lazy=lazy)
+  File "/home/chenco_adm/strata/Strata-rdna3/serve/server.py", line 1145, in __init__
+    raise EngineDied(why + (f" (see {log})" if log else "") + note +
+                     start_failure_hint(log, log_start) + tail)
+EngineDied: the engine exited before it was ready (see /home/chenco_adm/strata/logs/engine-p4.log)
+the engine process ended: exit code 1
+the engine log's last lines:
+  [strata] 2026-12-15 21:56:45 engine started: /home/chenco_adm/strata/Strata-rdna3/engine/strata --serve --pack /home/chenco_adm/strata/Strata-data/packs/unsloth-ud-q4_k_xl --native /home/chenco_adm/strata/Strata-data/models/unsloth-UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf --expert-profile /home/chenco_adm/strata/Strata-rdna3/data/expert-profile.bin --spec 4 --spec-min-p 0.5 --mtp /home/chenco_adm/strata/Strata-data/mtp/rt --max-context 262144 --kv int8 --ple-io ram --stats --expert-cache auto --vision --ple-row-cache 1048576 --conversation-cache-mib 8192 --conversation-cache-slots 8 --mtp-draft-vocab /home/chenco_adm/strata/Strata-rdna3/rdna3/draft_vocab_zh60k.bin --kv-resident 262144 --pcie-frac 0 --vram-reserve-mib 512 --pool-workers 12 --mtp-q4 all --prefill auto:32768 --mtp-window 4096 --adapt-every 1 --adapt-swaps 48
+  strata l3 prefetch: off (no l3_pf row in the planner table)
+  strata generate: memory guard: limit 503.5 GiB (source: meminfo), current 50.4 GiB, reclaimable cache credited 0.0 GiB; available 453.1 GiB (MemAvailable 453.1 GiB), floor 2560 MiB
+  strata generate: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+  strata generate: native embedding: cannot pin 644 MiB: no ROCm-capable device is detected, nor place it in VRAM

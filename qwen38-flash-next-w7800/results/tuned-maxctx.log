@@ -1,0 +1,8 @@
+[maxctx] tuned c=1 target=131072: ok=1/1 avg_toks=131038.0 agg=131038 ram_used=153843MiB
+[maxctx] tuned c=1 target=200000: ok=1/1 avg_toks=199966.0 agg=199966 ram_used=157243MiB
+[maxctx] tuned c=1 target=260000: ok=1/1 avg_toks=259966.0 agg=259966 ram_used=160405MiB
+[maxctx] tuned c=4 target=65536: ok=4/4 avg_toks=65505.0 agg=262020 ram_used=160419MiB
+[maxctx] tuned c=4 target=100000: ok=4/4 avg_toks=99970.0 agg=399880 ram_used=161506MiB
+[maxctx] tuned c=8 target=32768: ok=8/8 avg_toks=32733.0 agg=261864 ram_used=161464MiB
+[maxctx] tuned c=8 target=48000: ok=8/8 avg_toks=47973.0 agg=383784 ram_used=162499MiB
+Wrote /home/chenco_adm/bench-w7800/results/tuned-maxctx.json

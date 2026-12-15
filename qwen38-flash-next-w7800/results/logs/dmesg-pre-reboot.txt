@@ -1,0 +1,400 @@
+[Tue Dec 15 22:00:23 2026] amdgpu 0000:d2:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:23 2026] amdgpu 0000:d2:00.0: device lost from bus!
+[Tue Dec 15 22:00:23 2026] amdgpu 0000:d2:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:23 2026] in params:00000005
+[Tue Dec 15 22:00:23 2026] amdgpu 0000:d2:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:23 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:23 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:23 2026] in params:00000005
+[Tue Dec 15 22:00:23 2026] amdgpu 0000:dd:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:23 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:23 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:23 2026] in params:00000005
+[Tue Dec 15 22:00:23 2026] amdgpu 0000:dd:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:25 2026] amdgpu 0000:dd:00.0: Dumping IP State
+[Tue Dec 15 22:00:25 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:25 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:25 2026] in params:00000000
+[Tue Dec 15 22:00:25 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:25 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:25 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:25 2026] in params:00000000
+[Tue Dec 15 22:00:25 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:25 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:25 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:25 2026] in params:00000000
+[Tue Dec 15 22:00:25 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:25 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:25 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:25 2026] in params:00000000
+[Tue Dec 15 22:00:25 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:25 2026] amdgpu 0000:dd:00.0: Dumping IP State Completed
+[Tue Dec 15 22:00:25 2026] amdgpu 0000:dd:00.0: [drm] AMDGPU device coredump file has been created
+[Tue Dec 15 22:00:25 2026] amdgpu 0000:dd:00.0: [drm] Check your /sys/class/drm/card5/device/devcoredump/data
+[Tue Dec 15 22:00:25 2026] amdgpu 0000:dd:00.0: ring sdma3 timeout, signaled seq=113, emitted seq=116
+[Tue Dec 15 22:00:25 2026] amdgpu 0000:dd:00.0: Starting sdma3 ring reset
+[Tue Dec 15 22:00:26 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:26 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:26 2026] in params:00000000
+[Tue Dec 15 22:00:26 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:26 2026] amdgpu 0000:dd:00.0: [drm:amdgpu_ring_test_helper [amdgpu]] *ERROR* ring sdma3 test failed (-110)
+[Tue Dec 15 22:00:26 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:26 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:26 2026] in params:00000000
+[Tue Dec 15 22:00:26 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:26 2026] amdgpu 0000:dd:00.0: Ring sdma3 reset failed
+[Tue Dec 15 22:00:26 2026] amdgpu 0000:dd:00.0: GPU reset begin!. Source:  1
+[Tue Dec 15 22:00:26 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:26 2026] amdgpu 0000:dd:00.0: GPU reset end with ret = -19
+[Tue Dec 15 22:00:26 2026] amdgpu 0000:dd:00.0: GPU Recovery Failed: -19
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d2:00.0: qcm fence wait loop timeout expired
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d5:00.0: qcm fence wait loop timeout expired
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d5:00.0: The cp might be in an unrecoverable state due to an unsuccessful queues preemption
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d2:00.0: The cp might be in an unrecoverable state due to an unsuccessful queues preemption
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d5:00.0: device lost from bus!
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d5:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d2:00.0: device lost from bus!
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d2:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:27 2026] in params:00000000
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d5:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:27 2026] in params:00000000
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d2:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d8:00.0: qcm fence wait loop timeout expired
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d8:00.0: The cp might be in an unrecoverable state due to an unsuccessful queues preemption
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d8:00.0: device lost from bus!
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d8:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:27 2026] in params:00000000
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d8:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d5:00.0: Ring sdma0 reset failed
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d5:00.0: GPU reset begin!. Source:  1
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d5:00.0: device lost from bus!
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d5:00.0: GPU reset end with ret = -19
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d5:00.0: GPU Recovery Failed: -19
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d5:00.0: GPU reset begin!. Source:  4
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d5:00.0: device lost from bus!
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d5:00.0: GPU reset end with ret = -19
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d2:00.0: Ring sdma0 reset failed
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d2:00.0: GPU reset begin!. Source:  1
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d2:00.0: device lost from bus!
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d2:00.0: GPU reset end with ret = -19
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d2:00.0: GPU Recovery Failed: -19
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d2:00.0: GPU reset begin!. Source:  4
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d2:00.0: device lost from bus!
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d2:00.0: GPU reset end with ret = -19
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d8:00.0: Ring sdma0 reset failed
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d8:00.0: GPU reset begin!. Source:  1
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d8:00.0: device lost from bus!
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d8:00.0: GPU reset end with ret = -19
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d8:00.0: GPU Recovery Failed: -19
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d8:00.0: GPU reset begin!. Source:  4
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d8:00.0: device lost from bus!
+[Tue Dec 15 22:00:27 2026] amdgpu 0000:d8:00.0: GPU reset end with ret = -19
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: Dumping IP State
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000000
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000000
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000000
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000000
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: Dumping IP State Completed
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: [drm] AMDGPU device coredump file has been created
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: [drm] Check your /sys/class/drm/card5/device/devcoredump/data
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: ring sdma3 timeout, signaled seq=113, emitted seq=116
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: Starting sdma3 ring reset
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:e3:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:e3:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000005
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:e3:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:e3:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:e3:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000005
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:e3:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:e6:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:e6:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000005
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:e6:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:e6:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:e6:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000005
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:e6:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:d5:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:d5:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000005
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:d5:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:d5:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:d5:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000005
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:d5:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:d8:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:d8:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000005
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:d8:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:d8:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:d8:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000005
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:d8:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:cf:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:cf:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000005
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:cf:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:cf:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:cf:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000005
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:cf:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:e0:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:e0:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000005
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:e0:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:e0:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:e0:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000005
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:e0:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:d2:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:d2:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000005
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:d2:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:d2:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:d2:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000005
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:d2:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000005
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000005
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000000
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: [drm:amdgpu_ring_test_helper [amdgpu]] *ERROR* ring sdma3 test failed (-110)
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:28 2026] in params:00000000
+[Tue Dec 15 22:00:28 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:dd:00.0: Ring sdma3 reset failed
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:dd:00.0: GPU reset begin!. Source:  1
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:dd:00.0: GPU reset end with ret = -19
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:dd:00.0: GPU Recovery Failed: -19
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d5:00.0: Dumping IP State
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d5:00.0: device lost from bus!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d5:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:29 2026] in params:00000000
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d5:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d2:00.0: Dumping IP State
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d2:00.0: device lost from bus!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d2:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:29 2026] in params:00000000
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d2:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d8:00.0: Dumping IP State
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d8:00.0: device lost from bus!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d5:00.0: device lost from bus!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d8:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d5:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:29 2026] in params:00000000
+[Tue Dec 15 22:00:29 2026] in params:00000000
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d8:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d5:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d2:00.0: device lost from bus!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d2:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:29 2026] in params:00000000
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d2:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d8:00.0: device lost from bus!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d8:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:29 2026] in params:00000000
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d8:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d5:00.0: device lost from bus!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d5:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:29 2026] in params:00000000
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d5:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d2:00.0: device lost from bus!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d2:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:29 2026] in params:00000000
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d2:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d8:00.0: device lost from bus!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d8:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:29 2026] in params:00000000
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d8:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d5:00.0: device lost from bus!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d5:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:29 2026] in params:00000000
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d5:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d2:00.0: device lost from bus!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d2:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:29 2026] in params:00000000
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d2:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d8:00.0: device lost from bus!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d8:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:29 2026] in params:00000000
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d8:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d5:00.0: Dumping IP State Completed
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d2:00.0: Dumping IP State Completed
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d8:00.0: Dumping IP State Completed
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d5:00.0: [drm] AMDGPU device coredump file has been created
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d5:00.0: [drm] Check your /sys/class/drm/card3/device/devcoredump/data
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d5:00.0: ring sdma0 timeout, signaled seq=95721, emitted seq=95725
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d5:00.0: Starting sdma0 ring reset
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d8:00.0: [drm] AMDGPU device coredump file has been created
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d8:00.0: [drm] Check your /sys/class/drm/card4/device/devcoredump/data
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d8:00.0: ring sdma0 timeout, signaled seq=73911, emitted seq=73915
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d8:00.0: Starting sdma0 ring reset
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d2:00.0: [drm] AMDGPU device coredump file has been created
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d2:00.0: [drm] Check your /sys/class/drm/card2/device/devcoredump/data
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d2:00.0: ring sdma0 timeout, signaled seq=80349, emitted seq=80353
+[Tue Dec 15 22:00:29 2026] amdgpu 0000:d2:00.0: Starting sdma0 ring reset
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: Dumping IP State
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:31 2026] in params:00000000
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:31 2026] in params:00000000
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:31 2026] in params:00000000
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:31 2026] in params:00000000
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: Dumping IP State Completed
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: [drm] AMDGPU device coredump file has been created
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: [drm] Check your /sys/class/drm/card5/device/devcoredump/data
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: ring sdma3 timeout, signaled seq=113, emitted seq=116
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: Starting sdma3 ring reset
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:31 2026] in params:00000000
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: [drm:amdgpu_ring_test_helper [amdgpu]] *ERROR* ring sdma3 test failed (-110)
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:31 2026] in params:00000000
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: Ring sdma3 reset failed
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: GPU reset begin!. Source:  1
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: GPU reset end with ret = -19
+[Tue Dec 15 22:00:31 2026] amdgpu 0000:dd:00.0: GPU Recovery Failed: -19
+[Tue Dec 15 22:00:32 2026] amdgpu 0000:cf:00.0: qcm fence wait loop timeout expired
+[Tue Dec 15 22:00:32 2026] amdgpu 0000:cf:00.0: The cp might be in an unrecoverable state due to an unsuccessful queues preemption
+[Tue Dec 15 22:00:32 2026] amdgpu 0000:cf:00.0: device lost from bus!
+[Tue Dec 15 22:00:32 2026] amdgpu 0000:cf:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:32 2026] in params:00000000
+[Tue Dec 15 22:00:32 2026] amdgpu 0000:cf:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:32 2026] amdgpu 0000:cf:00.0: [drm:amdgpu_ring_test_helper [amdgpu]] *ERROR* ring sdma3 test failed (-110)
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:e3:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:e3:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000005
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:e3:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:e3:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:e3:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000005
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:e3:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:e6:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:e6:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000005
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:e6:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:e6:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:e6:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000005
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:e6:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:d5:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:d5:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000005
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:d5:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:d5:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:d5:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000005
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:d5:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:d8:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:d8:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000005
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:d8:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:d8:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:d8:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000005
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:d8:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:cf:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:cf:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000005
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:cf:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:cf:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:cf:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000005
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:cf:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:e0:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:e0:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000005
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:e0:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:e0:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:e0:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000005
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:e0:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:d2:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:d2:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000005
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:d2:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:d2:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:d2:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000005
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:d2:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000005
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: TransferTableSmu2Dram(18) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000005
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: Failed to export SMU metrics table!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: Dumping IP State
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000000
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000000
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000000
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:33 2026] in params:00000000
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: Dumping IP State Completed
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: [drm] AMDGPU device coredump file has been created
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: [drm] Check your /sys/class/drm/card5/device/devcoredump/data
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: ring sdma3 timeout, signaled seq=113, emitted seq=116
+[Tue Dec 15 22:00:33 2026] amdgpu 0000:dd:00.0: Starting sdma3 ring reset
+[Tue Dec 15 22:00:34 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:34 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:34 2026] in params:00000000
+[Tue Dec 15 22:00:34 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:34 2026] amdgpu 0000:dd:00.0: [drm:amdgpu_ring_test_helper [amdgpu]] *ERROR* ring sdma3 test failed (-110)
+[Tue Dec 15 22:00:34 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:34 2026] amdgpu 0000:dd:00.0: SMU: bus error for message: DisallowGfxOff(41) response:0xFFFFFFFF 
+[Tue Dec 15 22:00:34 2026] in params:00000000
+[Tue Dec 15 22:00:34 2026] amdgpu 0000:dd:00.0: Failed to disable gfxoff!
+[Tue Dec 15 22:00:34 2026] amdgpu 0000:dd:00.0: Ring sdma3 reset failed
+[Tue Dec 15 22:00:34 2026] amdgpu 0000:dd:00.0: GPU reset begin!. Source:  1
+[Tue Dec 15 22:00:34 2026] amdgpu 0000:dd:00.0: device lost from bus!
+[Tue Dec 15 22:00:34 2026] amdgpu 0000:dd:00.0: GPU reset end with ret = -19
+[Tue Dec 15 22:00:34 2026] amdgpu 0000:dd:00.0: GPU Recovery Failed: -19

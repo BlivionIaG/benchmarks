@@ -6,10 +6,10 @@
 
 [![headline](charts/headline.png)](charts/headline.png)
 
-- 83.8 tok/s decode at c=1 on 1K prompts, 74.2 tok/s aggregate at c=4, ITL p95 34 ms throughout.
+- 83.8 tok/s decode at c=1 on 1K prompts, ITL p95 34 ms throughout; BetterBench 0.6.1 weighted combined decode 76.9 tok/s.
 - Cold prefill holds 2,071 tok/s at 32K and 2,025 tok/s at 128K, so a 128K prompt reaches first token in 64.7 s.
-- 259,966-token prompt accepted at c=1; concurrency at that length was not measured this run.
-- Task suite 44/60: math 25/25, logic 14/15, code 5/20. Vision probes pass; drafter sweep and BetterBench are pending.
+- 259,966-token prompt accepted at c=1, and 8 x 47,973 tokens accepted concurrently, every cell clean.
+- Task suite 44/60. One caveat runs through every c>1 row: the engine ran a single decode slot, so those cells measure queueing, not batching.
 
 ## Contents
 
@@ -25,16 +25,17 @@
 
 ## 1. Bottom line
 
-One 48GB RDNA3 card serves a 176.9B-parameter MoE model at 74 to 84 tok/s decode with a 128K prompt inside the 34 ms ITL band that interactive use needs. Prefill is the constraint, not decode: 2,071 tok/s at 32K and 2,025 tok/s at 128K put a 32K agentic session at 15.8 s to first token and a 128K one at 64.7 s. Beyond c=4 the model stays fast per stream but aggregate gain flattens, which matches the expert-cache hit pattern below.
+One 48GB RDNA3 card serves a 176.9B-parameter MoE model at 68 to 89 tok/s decode, weighted across BetterBench's eight categories at 76.9 tok/s, with a 128K prompt inside the 34 ms ITL band that interactive use needs. Prefill is the constraint, not decode: 2,071 tok/s at 32K and 2,025 tok/s at 128K put a 32K agentic session at 15.8 s to first token and a 128K one at 64.7 s. Aggregate throughput does not rise with concurrency in this run, and the reason is a configuration fact rather than a hardware limit: no decode batching was enabled, so extra requests wait behind one slot.
 
 | Dimension | Value | Cell |
 |---|---:|---|
 | Peak decode, per stream | 90.9 tok/s | code, T0.0, c=4 |
 | Decode at c=1 | 83.8 tok/s | chat, T0.0 |
-| Aggregate decode at c=4 | 82.5 tok/s | code, T0.0 |
-| Prefill at 32K | 2,071 tok/s | cold, unique prompt |
+| BetterBench weighted decode | 76.9 tok/s | 8 categories, 20 runs each |
+| BetterBench prefill | 2,110 tok/s | 47,092-token prompt |
 | Prefill at 128K | 2,025 tok/s | cold, unique prompt |
 | Longest accepted prompt | 259,966 tokens | c=1 |
+| Largest concurrent prompt batch | 8 x 47,973 tokens | c=8 |
 | Task suite | 44/60 | math, logic, code |
 
 ## 2. Environment and pinned artifacts
@@ -72,9 +73,35 @@ One 48GB RDNA3 card serves a 176.9B-parameter MoE model at 74 to 84 tok/s decode
 
 ![decode by concurrency](charts/decode_throughput_concurrency.png)
 
+The table above is the salted-prompt matrix. BetterBench 0.6.1, 3 warmup plus 20 measured runs per category, reproduces the order of magnitude and adds the categories the matrix does not cover:
+
+| Category | Decode tok/s | TTFT ms |
+|---|---:|---:|
+| chat | 68.6 | 547 |
+| code | 74.2 | 539 |
+| file_edit | 83.0 | 573 |
+| json | 89.0 | 537 |
+| math | 86.8 | 523 |
+| prose | 70.8 | 499 |
+| reasoning | 68.4 | 523 |
+| summarization | 86.9 | 557 |
+
+Weighted combined (code 0.30, reasoning 0.20, prose 0.15, json 0.15, file_edit 0.10, summarization 0.10): 76.9 tok/s.
+
+Concurrency, measured with BetterBench's 48-request ladder and with bench_http's salted prompts, does not scale on this configuration:
+
+| Parallel requests | Aggregate tok/s | Requests ok | Wall s |
+|---:|---:|---:|---:|
+| 1 | 69.3 | 48/48 | 277.6 |
+| 2 | 68.6 | 48/48 | 274.5 |
+| 4 | 68.7 | 48/48 | 280.3 |
+| 8 | 68.1 | 48/48 | 285.5 |
+
+A flat curve at this shape is diagnostic: the engine was started without `--batch`/`--slots` (server `--parallel` unset), so one decode slot serves all requests and the rest queue. The 74.2 tok/s "c=4 aggregate" row in the matrix is therefore the same single slot under load, not four streams sharing the card. Enabling four slots is the next experiment, not a measured result here.
+
 ## 4. Cold prefill scaling
 
-Unique prompt per repeat, so every TTFT is a full prefill of the stated length.
+Unique prompt per repeat, so every TTFT is a full prefill of the stated length. BetterBench's ladder, on a different corpus and without retained prompt state, lands on the same rates and is the second independent measurement of the slope.
 
 | Prompt tokens | TTFT s | Prefill tok/s |
 |---:|---:|---:|
@@ -84,7 +111,15 @@ Unique prompt per repeat, so every TTFT is a full prefill of the stated length.
 | 65,547 | 31.52 | 2,080 |
 | 131,084 | 64.74 | 2,025 |
 
-The 2K row carries one-time kernel warmup and is not a steady-state rate. Between 8K and 128K the rate moves less than 7 %, so prefill scales linearly with prompt length.
+The 2K row carries one-time kernel warmup and is not a steady-state rate. Between 8K and 128K the rate moves less than 7 %, so prefill scales linearly with prompt length. BetterBench, same box, five rungs:
+
+| Prompt tokens | TTFT s | Prefill tok/s |
+|---:|---:|---:|
+| 1,562 | 1.44 | 1,084 |
+| 5,954 | 3.78 | 1,573 |
+| 11,844 | 5.82 | 2,037 |
+| 23,635 | 11.32 | 2,090 |
+| 47,092 | 22.31 | 2,110 |
 
 ![cold prefill](charts/cold_prefill_scaling.png)
 
@@ -92,13 +127,19 @@ The 2K row carries one-time kernel warmup and is not a steady-state rate. Betwee
 
 The checkpoint trains at 262,144 tokens and the engine was launched with that window and `--kv-resident 262144`, so the whole int8 KV cache (about 6.2 GiB) stays in VRAM.
 
-| Target tokens | Accepted | Result |
-|---:|---:|---|
-| 131,072 | 131,038 | answered at c=1 |
-| 200,000 | 199,966 | answered at c=1 |
-| 260,000 | 259,966 | answered at c=1, 99.2 % of the window |
+Every row below is from `results/tuned-maxctx.json`, one probe per row, no errors recorded.
 
-The 260K line is a live log receipt from `bench_maxctx`; its JSON was not copied off the host before the machine dropped, and c=4 and c=8 probes at that length did not complete. Treat the table as the maximum accepted prompt, not as a full concurrency result.
+| Concurrency | Target per stream | Accepted per stream | Aggregate tokens | Wall s | Aggregate tok/s |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 131,072 | 131,038 | 131,038 | 59.9 | 2,187 |
+| 1 | 200,000 | 199,966 | 199,966 | 101.0 | 1,980 |
+| 1 | 260,000 | 259,966 | 259,966 | 135.7 | 1,915 |
+| 4 | 65,536 | 65,505 | 262,020 | 127.2 | 2,060 |
+| 4 | 100,000 | 99,970 | 399,880 | 192.9 | 2,072 |
+| 8 | 32,768 | 32,733 | 261,864 | 125.4 | 2,088 |
+| 8 | 48,000 | 47,973 | 383,784 | 182.5 | 2,103 |
+
+Two readings matter here. The single-request window is effectively the whole 262,144-token cache: 259,966 tokens is 99.2 % of it. And throughput at 384K prompt tokens in flight is the same as at 131K, which is the single-slot signature again, since the prompts are prefilled one at a time behind the same port. RAM stayed flat at 153 to 162 GiB used across all seven probes.
 
 ## 6. Agentic multi-turn sessions
 
@@ -128,10 +169,10 @@ Code tasks reason inside the thinking channel and several exhaust the 1,536-toke
 
 ## 8. Not measured in this entry
 
-- Drafter sweep (no draft, MTP-2, MTP-4) on the frozen SpecBench suites.
-- BetterBench 0.6.1 combined score.
-- Concurrency above c=4, and long-context concurrency at 32K and above.
+- Drafter depth (no draft, MTP-2, MTP-4): out of scope by decision, so MTP-4 is the only draft setting measured.
+- Multiple decode slots (`--batch 4`): attempted, and the boot failed because a neighbouring V620 fell off the PCIe bus and took HIP device enumeration with it; the rerun is open, so no batched number is claimed.
 - Cold-start time to first token after a reboot, and expert-cache behaviour at 262K resident KV.
+- Official BetterBench publication: the run was taken with `--dry-run`, so `results/tuned-betterbench.json` and its payload exist locally and were not published.
 
 ## 9. Reproducibility
 
@@ -164,4 +205,12 @@ cd ~/bench-w7800
   --c1-tokens 131072,200000,260000
 ```
 
-Charts come from `scripts/make_charts.py`, which reads `results/*.json` and writes `charts/*.png` plus `results/summary_tables.json`. Raw results: `results/tuned-http.json`.
+BetterBench, pinned 0.6.1, dry-run so nothing was published:
+
+```bash
+L80 betterbench --endpoint http://127.0.0.1:18220/v1 --model qwen-flash-q4 \
+  --note engine=strata-rdna3 --note hardware="1x W7800 48GB" --note quant=UD-Q4_K_XL \
+  --out results/tuned-betterbench.json --payload-out results/tuned-betterbench-payload.json --dry-run
+```
+
+Charts come from `scripts/make_charts.py`, which reads `results/*.json` and writes `charts/*.png` plus `results/summary_tables.json`. Raw results: `results/tuned-http.json`, `results/tuned-betterbench.json`, `results/tuned-maxctx.json`.

@@ -1,0 +1,33 @@
+load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+strata-vision: model files loaded in 1.3 s
+strata-vision: on the CPU, 16 threads, no warm-up
+[strata] 2026-12-15 21:56:21 engine started: /home/chenco_adm/strata/Strata-rdna3/engine/strata --serve --pack /home/chenco_adm/strata/Strata-data/packs/unsloth-ud-q4_k_xl --native /home/chenco_adm/strata/Strata-data/models/unsloth-UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf --expert-profile /home/chenco_adm/strata/Strata-rdna3/data/expert-profile.bin --spec 4 --spec-min-p 0.5 --mtp /home/chenco_adm/strata/Strata-data/mtp/rt --max-context 262144 --kv int8 --ple-io ram --stats --expert-cache auto --vision --ple-row-cache 1048576 --conversation-cache-mib 8192 --conversation-cache-slots 8 --mtp-draft-vocab /home/chenco_adm/strata/Strata-rdna3/rdna3/draft_vocab_zh60k.bin --kv-resident 262144 --pcie-frac 0 --vram-reserve-mib 512 --pool-workers 12 --mtp-q4 all --prefill auto:32768 --mtp-window 4096 --adapt-every 1 --adapt-swaps 48 --batch 4
+strata l3 prefetch: off (no l3_pf row in the planner table)
+strata generate: memory guard: limit 503.5 GiB (source: meminfo), current 49.7 GiB, reclaimable cache credited 0.0 GiB; available 453.8 GiB (MemAvailable 453.8 GiB), floor 2560 MiB
+strata generate: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+strata generate: native embedding: cannot pin 644 MiB: no ROCm-capable device is detected, nor place it in VRAM
+load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+strata-vision: model files loaded in 1.3 s
+strata-vision: on the CPU, 16 threads, no warm-up
+[strata] 2026-12-15 21:56:31 engine started: /home/chenco_adm/strata/Strata-rdna3/engine/strata --serve --pack /home/chenco_adm/strata/Strata-data/packs/unsloth-ud-q4_k_xl --native /home/chenco_adm/strata/Strata-data/models/unsloth-UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf --expert-profile /home/chenco_adm/strata/Strata-rdna3/data/expert-profile.bin --spec 4 --spec-min-p 0.5 --mtp /home/chenco_adm/strata/Strata-data/mtp/rt --max-context 262144 --kv int8 --ple-io ram --stats --expert-cache auto --vision --ple-row-cache 1048576 --conversation-cache-mib 8192 --conversation-cache-slots 8 --mtp-draft-vocab /home/chenco_adm/strata/Strata-rdna3/rdna3/draft_vocab_zh60k.bin --kv-resident 262144 --pcie-frac 0 --vram-reserve-mib 512 --pool-workers 12 --mtp-q4 all --prefill auto:32768 --mtp-window 4096 --adapt-every 1 --adapt-swaps 48
+strata l3 prefetch: off (no l3_pf row in the planner table)
+strata generate: memory guard: limit 503.5 GiB (source: meminfo), current 50.1 GiB, reclaimable cache credited 0.0 GiB; available 453.4 GiB (MemAvailable 453.4 GiB), floor 2560 MiB
+strata generate: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+strata generate: native embedding: cannot pin 644 MiB: no ROCm-capable device is detected, nor place it in VRAM
+load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+strata-vision: model files loaded in 1.3 s
+strata-vision: on the CPU, 16 threads, no warm-up
+[strata] 2026-12-15 21:56:45 engine started: /home/chenco_adm/strata/Strata-rdna3/engine/strata --serve --pack /home/chenco_adm/strata/Strata-data/packs/unsloth-ud-q4_k_xl --native /home/chenco_adm/strata/Strata-data/models/unsloth-UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf --expert-profile /home/chenco_adm/strata/Strata-rdna3/data/expert-profile.bin --spec 4 --spec-min-p 0.5 --mtp /home/chenco_adm/strata/Strata-data/mtp/rt --max-context 262144 --kv int8 --ple-io ram --stats --expert-cache auto --vision --ple-row-cache 1048576 --conversation-cache-mib 8192 --conversation-cache-slots 8 --mtp-draft-vocab /home/chenco_adm/strata/Strata-rdna3/rdna3/draft_vocab_zh60k.bin --kv-resident 262144 --pcie-frac 0 --vram-reserve-mib 512 --pool-workers 12 --mtp-q4 all --prefill auto:32768 --mtp-window 4096 --adapt-every 1 --adapt-swaps 48
+strata l3 prefetch: off (no l3_pf row in the planner table)
+strata generate: memory guard: limit 503.5 GiB (source: meminfo), current 50.4 GiB, reclaimable cache credited 0.0 GiB; available 453.1 GiB (MemAvailable 453.1 GiB), floor 2560 MiB
+strata generate: this CPU has no AVX-512: the expert kernels run on AVX-2 (multi-token for the i-quant gate/up rows)
+strata generate: native embedding: cannot pin 644 MiB: no ROCm-capable device is detected, nor place it in VRAM

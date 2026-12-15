@@ -1,0 +1,40 @@
+== tuned-spec0: --engine strata --config /home/chenco_adm/strata/tune/cfg-tuned-spec0.json --port 18220
+   boot 0s
+   in=16000   c=1 ttft=7.483s dec=73.7 agg=73.7
+   spec suite -> /home/chenco_adm/bench-w7800/results/tuned-spec0-spec.json
+usage: bench_spec_strata.py [-h] [--url URL] --arm ARM
+                            [--max-tokens MAX_TOKENS] [--suites SUITES]
+                            --out OUT
+bench_spec_strata.py: error: the following arguments are required: --arm
+== tuned-spec2: --engine strata --config /home/chenco_adm/strata/tune/cfg-tuned-spec2.json --port 18220
+   boot 0s
+   in=16000   c=1 ttft=0.147s dec=82.0 agg=82.0
+   spec suite -> /home/chenco_adm/bench-w7800/results/tuned-spec2-spec.json
+usage: bench_spec_strata.py [-h] [--url URL] --arm ARM
+                            [--max-tokens MAX_TOKENS] [--suites SUITES]
+                            --out OUT
+bench_spec_strata.py: error: the following arguments are required: --arm
+[
+ {
+  "variant": "tuned-spec0",
+  "boot_s": 0.011536359786987305,
+  "cells": [
+   {
+    "in": 16000,
+    "ttft": 7.482935428619385,
+    "dec": 73.66796873062815
+   }
+  ]
+ },
+ {
+  "variant": "tuned-spec2",
+  "boot_s": 0.0017893314361572266,
+  "cells": [
+   {
+    "in": 16000,
+    "ttft": 0.14725017547607422,
+    "dec": 81.96765751288146
+   }
+  ]
+ }
+]

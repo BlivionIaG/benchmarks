@@ -1,0 +1,108 @@
+{
+  "arm": "tuned",
+  "idle_ram": {
+    "total_mib": 515613,
+    "used_mib": 153588,
+    "avail_mib": 362025
+  },
+  "probes": [
+    {
+      "c": 1,
+      "target_per_stream": 131072,
+      "ok_count": 1,
+      "wall_s": 59.92,
+      "prompt_tokens_avg": 131038.0,
+      "aggregate_tokens": 131038,
+      "errors": [],
+      "ram_after": {
+        "total_mib": 515613,
+        "used_mib": 153843,
+        "avail_mib": 361770
+      }
+    },
+    {
+      "c": 1,
+      "target_per_stream": 200000,
+      "ok_count": 1,
+      "wall_s": 100.97,
+      "prompt_tokens_avg": 199966.0,
+      "aggregate_tokens": 199966,
+      "errors": [],
+      "ram_after": {
+        "total_mib": 515613,
+        "used_mib": 157243,
+        "avail_mib": 358369
+      }
+    },
+    {
+      "c": 1,
+      "target_per_stream": 260000,
+      "ok_count": 1,
+      "wall_s": 135.73,
+      "prompt_tokens_avg": 259966.0,
+      "aggregate_tokens": 259966,
+      "errors": [],
+      "ram_after": {
+        "total_mib": 515613,
+        "used_mib": 160405,
+        "avail_mib": 355207
+      }
+    },
+    {
+      "c": 4,
+      "target_per_stream": 65536,
+      "ok_count": 4,
+      "wall_s": 127.2,
+      "prompt_tokens_avg": 65505.0,
+      "aggregate_tokens": 262020,
+      "errors": [],
+      "ram_after": {
+        "total_mib": 515613,
+        "used_mib": 160419,
+        "avail_mib": 355193
+      }
+    },
+    {
+      "c": 4,
+      "target_per_stream": 100000,
+      "ok_count": 4,
+      "wall_s": 192.94,
+      "prompt_tokens_avg": 99970.0,
+      "aggregate_tokens": 399880,
+      "errors": [],
+      "ram_after": {
+        "total_mib": 515613,
+        "used_mib": 161506,
+        "avail_mib": 354106
+      }
+    },
+    {
+      "c": 8,
+      "target_per_stream": 32768,
+      "ok_count": 8,
+      "wall_s": 125.39,
+      "prompt_tokens_avg": 32733.0,
+      "aggregate_tokens": 261864,
+      "errors": [],
+      "ram_after": {
+        "total_mib": 515613,
+        "used_mib": 161464,
+        "avail_mib": 354148
+      }
+    },
+    {
+      "c": 8,
+      "target_per_stream": 48000,
+      "ok_count": 8,
+      "wall_s": 182.54,
+      "prompt_tokens_avg": 47973.0,
+      "aggregate_tokens": 383784,
+      "errors": [],
+      "ram_after": {
+        "total_mib": 515613,
+        "used_mib": 162499,
+        "avail_mib": 353114
+      }
+    }
+  ]
+}

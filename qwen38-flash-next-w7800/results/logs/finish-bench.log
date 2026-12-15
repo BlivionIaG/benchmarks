@@ -1,0 +1,14 @@
+=== 2026-12-14T18:07:36+01:00 finish-bench start
+GATE: no W7800 visible
+=== 2026-12-15T20:41:05+01:00 finish-bench start
+GATE: no W7800 visible
+=== 2026-12-15T20:41:35+01:00 finish-bench start
+GATE: no gfx11 in KFD topology
+=== 2026-12-15T20:42:04+01:00 finish-bench start
+/home/chenco_adm/bench-w7800/scripts/finish_box.sh: line 20: syntax error near unexpected token `}'
+/home/chenco_adm/bench-w7800/scripts/finish_box.sh: line 20: `[ "$n11" -ge 1 ] || { echo "GATE: no gfx11 in KFD topology"; exit 4; }; }'
+=== 2026-12-15T20:42:39+01:00 finish-bench start
+W7800 at HIP 8
+server ready 2026-12-15T20:52:52+01:00
+L80 rc=2 (see tuned-betterbench.log)
+=== 2026-12-15T21:08:42+01:00 finish-bench done

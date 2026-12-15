@@ -12,7 +12,12 @@ echo "=== $(date -Is) finish-bench start"
 
 # --- gates -------------------------------------------------------------------
 ls "$H" >/dev/null 2>&1 || { echo "GATE: root filesystem not healthy"; exit 3; }
-rocm-smi --showproductname 2>/dev/null | grep -q "W7800" || { echo "GATE: no W7800 visible"; exit 4; }
+n11=0
+for f in /sys/class/kfd/kfd/topology/nodes/*/properties; do
+    v=$(grep -m1 "^gfx_target_version" "$f" 2>/dev/null | tr -dc "0-9")
+    if [ -n "$v" ] && [ "$v" -ge 110000 ] && [ "$v" -lt 111000 ]; then n11=$((n11 + 1)); fi
+done
+[ "$n11" -ge 1 ] || { echo "GATE: no gfx11 in KFD topology"; exit 4; }
 HIP=$("$H/strata/Strata-rdna3/.venv/bin/python" - <<'PY'
 import glob
 idx = 0

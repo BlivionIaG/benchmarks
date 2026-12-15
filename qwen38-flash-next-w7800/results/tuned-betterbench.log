@@ -1,0 +1,102 @@
+  running BetterBench via uvx (pinned f72bb9011a83)
+  /home/chenco_adm/.local/bin/uvx --from 'betterbench @ git+https://github.com/GGZ14/BetterBench@f72bb9011a830fd98e82ab89d01e549efa76e9c5' betterbench run --endpoint http://127.0.0.1:18220/v1 --model qwen-flash-q4 --out /home/chenco_adm/bench-w7800/results/tuned-betterbench.json --note engine=strata-rdna3 --note 'hardware=1x W7800 48GB' --note quant=UD-Q4_K_XL --note draft=mtp4
+BetterBench 0.6.1 · corpus v1.0 · 29 prompts in 8 categories
+phases: decode, prefill, concurrency
+3 warmup + 20 measured passes per category
+model max context: unknown — will skip any depth the server rejects (pass --max-model-len to skip up front)
+output: /home/chenco_adm/bench-w7800/results/tuned-betterbench.json
+[single] chat: warmup 3 + 20 runs
+[single] code: warmup 3 + 20 runs
+[single] file_edit: warmup 3 + 20 runs
+[single] json: warmup 3 + 20 runs
+[single] math: warmup 3 + 20 runs
+[single] prose: warmup 3 + 20 runs
+[single] reasoning: warmup 3 + 20 runs
+[single] summarization: warmup 3 + 20 runs
+[prefill] depth ~2000 tok: warmup 2 + 8
+[prefill] depth ~8000 tok: warmup 2 + 8
+[prefill] depth ~16000 tok: warmup 2 + 8
+[prefill] depth ~32000 tok: warmup 2 + 8
+[prefill] depth ~64000 tok: warmup 2 + 8
+[concurrency] level 1: 48 requests
+[concurrency] level 2: 48 requests
+[concurrency] level 4: 48 requests
+[concurrency] level 8: 48 requests
+
+wrote /home/chenco_adm/bench-w7800/results/tuned-betterbench.json
+# BetterBench report
+
+- **endpoint**: `http://127.0.0.1:18220/v1`  ·  **model**: `qwen-flash-q4`  ·  **host**: par1-cs25
+- **corpus**: v1.0  ·  **sampling**: temp 0.7  ·  **passes/cat**: 20  ·  prefix-cache: cold (nonce)
+- **notes**: `engine=strata-rdna3`  ·  `hardware=1x W7800 48GB`  ·  `quant=UD-Q4_K_XL`  ·  `draft=mtp4`
+- **gpu**: amd ['card6,AMD Radeon Pro V620,0x73a1,Advanced Micro Devices Inc. [AMD/ATI],D6030500,0x0e34,0x00,6,26211,gfx1030', 'card7,AMD Radeon Pro V620,0x73a1,Advanced Micro Devices Inc. [AMD/ATI],D6030500,0x0e34,0x00,7,38691,gfx1030', 'card8,AMD Radeon Pro V620,0x73a1,Advanced Micro Devices Inc. [AMD/ATI],D6030500,0x0e34,0x00,8,50400,gfx1030']
+
+## Single-stream (batch = 1)
+
+This server packs several tokens into one stream update (speculative decoding), so there is no per-token latency to report — the tokens in an update arrive together. **update p50/p99** is the measured wall-clock gap between updates (p99 is the stutter); **tok/update** is how many tokens land per update. TTFT in ms; decode = per-run tok/s.
+
+| category | passes | TTFT p50 | TTFT p99 | update p50 (ms) | update p99 (ms) | tok/update | decode t/s (med) | ±IQR | CV |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| chat | 20 | 547.1 | 605.4† | 20.3 | 41.4 | 1.02 | 68.6 | 5.5 | 7.1% |
+| code | 20 | 538.9 | 582.2† | 0.1 | 47.3 | 1.02 | 74.2 | 10.6 | 8.4% |
+| file_edit | 20 | 572.7 | 2278.7† | 0.1 | 46.6 | 1.01 | 83.0 | 8.7 | 6.6% |
+| json | 20 | 536.7 | 567.6† | 0.1 | 46.2 | 1.07 | 89.0 | 10.3 | 7.0% |
+| math | 20 | 523.0 | 579.0† | 0.1 | 44.0 | 1.04 | 86.8 | 6.2 | 5.2% |
+| prose | 20 | 499.3 | 525.3† | 20.3 | 43.5 | 1.00 | 70.8 | 4.8 | 10.6% |
+| reasoning | 20 | 523.4 | 574.7† | 20.3 | 44.0 | 1.00 | 68.4 | 7.6 | 7.4% |
+| summarization | 20 | 556.6 | 654.0† | 0.1 | 45.1 | 1.03 | 86.9 | 8.4 | 7.2% |
+
+**Combined (weighted code:0.3, reasoning:0.2, prose:0.15, json:0.15, file_edit:0.1, summarization:0.1)** — decode t/s median ≈ **76.9**, update p99 ≈ **45.6 ms**, TTFT p50 ≈ **535 ms**
+
+*68 of 160 runs streamed several tokens per update (`chunk_token_mismatch`). Per-token ITL is not reported for them — see METHODOLOGY.md §chunk-token.*
+
+## Reasoning / answer split
+
+A per-token rate cannot see how much of a run was spent thinking. Two configs with identical decode t/s can take very different times to reach an answer. **TTFA** is time to the first *answer* token — the wait a reader actually feels.
+
+| category | runs w/ split | reasoning share (est) | TTFA p50 (ms) | never reached answer |
+|---|--:|--:|--:|--:|
+| chat | 20/20 | 85% | 2269.3 | 10/20 |
+| code | 20/20 | 86% | 3831.4 | 8/20 |
+| file_edit | 20/20 | 97% | 2095.3 | 11/20 |
+| json | 20/20 | 59% | 1694.0 | 5/20 |
+| math | 20/20 | 66% | 1898.6 | 7/20 |
+| prose | 20/20 | 98% | 2444.1 | 15/20 |
+| reasoning | 20/20 | 93% | — | 16/20 |
+| summarization | 20/20 | 51% | 1253.3 | 3/20 |
+
+*A `—` means too few runs reached an answer to say (fewer than 5, or under half the passes). Runs cut off before any answer began are counted, not folded in: crediting their output as an answer would flatter the result. Token counts are apportioned by character count, so the share is an estimate — punctuation-dense answers (json, code) are under-counted.*
+
+*Stopped at `max_tokens`: **109/160** runs (68%). On a thinking model a truncated run measures the thinking phase, not a complete answer.*
+
+## Concurrency sweep
+
+| level | ok/req | aggregate t/s | TTFT p50 | TTFT p99 | per-req decode t/s (med) |
+|--:|--:|--:|--:|--:|--:|
+| 1 | 48/48 | 69.3 | 543.3 | 694.8† | 81.2 |
+| 2 | 48/48 | 68.6 | 5140.8 | 14923.7† | 79.9 |
+| 4 | 48/48 | 68.7 | 12591.0 | 40383.7† | 77.9 |
+| 8 | 48/48 | 68.1 | 28220.5 | 131548.6† | 77.9 |
+
+## Prompt processing (prefill) sweep
+
+Prefill throughput = prompt tokens ÷ TTFT, at increasing input depth (tiny decode, cold prefix cache). PP t/s columns: 1% low / median / 99% high.
+
+| target depth | prompt tokens (med) | TTFT p50 (ms) | PP t/s 1% low | PP t/s median | PP t/s 99% high |
+|--:|--:|--:|--:|--:|--:|
+| 2000 | 1562 | 1442.4 | 1071.0† | 1084.1 | 1095.5† |
+| 8000 | 5954 | 3781.5 | 1555.7† | 1573.4 | 1580.6† |
+| 16000 | 11844 | 5815.2 | 2028.5† | 2037.0 | 2039.6† |
+| 32000 | 23635 | 11317.4 | 2083.6† | 2090.3 | 2092.5† |
+| 64000 | 47092 | 22310.0 | 2107.9† | 2110.5 | 2117.7† |
+
+---
+*† this percentile rests on fewer samples than `n · tail ≥ 5` requires — a p99 needs 500 observations, and 20 passes give 20. Read it as "roughly the worst observed", not as a percentile. The full list is under `sample_gate` in `results.json`.*
+
+*Generated by BetterBench. See METHODOLOGY.md §sample-size.*
+
+wrote /home/chenco_adm/bench-w7800/results/tuned-betterbench.html  —  open it in a browser for the charted report:
+    file:///home/chenco_adm/bench-w7800/results/tuned-betterbench.html
+results written to /home/chenco_adm/bench-w7800/results/tuned-betterbench.json
+  payload written to /home/chenco_adm/bench-w7800/results/tuned-betterbench-payload.json
+dry run: would publish /home/chenco_adm/bench-w7800/results/tuned-betterbench.json as bench.betterbench.v1 (1256227 bytes)
