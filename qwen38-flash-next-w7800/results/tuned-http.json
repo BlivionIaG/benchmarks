@@ -1,0 +1,1834 @@
+{
+  "arm": "tuned",
+  "url": "http://127.0.0.1:18220",
+  "server_info": {
+    "/health": {
+      "status": "ok",
+      "max_context": 262144,
+      "model": "qwen-flash-q4",
+      "images": true,
+      "api_key": false,
+      "image_generation": false,
+      "loaded": true,
+      "service": "strata"
+    },
+    "/v1/models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "qwen-flash-q4",
+          "object": "model",
+          "status": {
+            "value": "loaded"
+          },
+          "meta": {
+            "n_ctx": 262144
+          },
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "output_modalities": [
+              "text"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "ram_initial": {
+    "total_mib": 515613,
+    "used_mib": 186395,
+    "avail_mib": 329218
+  },
+  "perf": {
+    "code_T0.0_c1": {
+      "key": "code_T0.0_c1",
+      "workload": "code",
+      "temperature": 0.0,
+      "concurrency": 1,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 3.6592,
+          "total_completion_tokens": 256,
+          "agg_decode_tps": 80.93,
+          "agg_e2e_tps": 69.96,
+          "stream_decode_tps_median": 80.93,
+          "ttft_ms_median": 507.55,
+          "ttft_ms_max": 507.55,
+          "itl_p50_ms": 0.26,
+          "itl_p95_ms": 34.73,
+          "itl_p99_ms": 37.59
+        },
+        {
+          "ok": true,
+          "wall_s": 3.4675,
+          "total_completion_tokens": 256,
+          "agg_decode_tps": 83.28,
+          "agg_e2e_tps": 73.83,
+          "stream_decode_tps_median": 83.28,
+          "ttft_ms_median": 405.14,
+          "ttft_ms_max": 405.14,
+          "itl_p50_ms": 0.17,
+          "itl_p95_ms": 33.32,
+          "itl_p99_ms": 38.17
+        },
+        {
+          "ok": true,
+          "wall_s": 3.4903,
+          "total_completion_tokens": 256,
+          "agg_decode_tps": 82.52,
+          "agg_e2e_tps": 73.35,
+          "stream_decode_tps_median": 82.52,
+          "ttft_ms_median": 399.42,
+          "ttft_ms_max": 399.42,
+          "itl_p50_ms": 0.27,
+          "itl_p95_ms": 33.35,
+          "itl_p99_ms": 36.16
+        }
+      ],
+      "agg_decode_tps_med": 82.52,
+      "agg_e2e_tps_med": 73.35,
+      "stream_decode_tps_med": 82.52,
+      "ttft_ms_med": 405.14,
+      "itl_p50_ms_med": 0.26,
+      "itl_p95_ms_med": 33.35,
+      "itl_p99_ms_med": 37.59
+    },
+    "code_T0.0_c2": {
+      "key": "code_T0.0_c2",
+      "workload": "code",
+      "temperature": 0.0,
+      "concurrency": 2,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 6.4982,
+          "total_completion_tokens": 512,
+          "agg_decode_tps": 80.04,
+          "agg_e2e_tps": 78.79,
+          "stream_decode_tps_median": 84.85,
+          "ttft_ms_median": 1864.54,
+          "ttft_ms_max": 3603.22,
+          "itl_p50_ms": 0.26,
+          "itl_p95_ms": 34.49,
+          "itl_p99_ms": 36.58
+        },
+        {
+          "ok": true,
+          "wall_s": 6.5351,
+          "total_completion_tokens": 512,
+          "agg_decode_tps": 79.58,
+          "agg_e2e_tps": 78.35,
+          "stream_decode_tps_median": 84.76,
+          "ttft_ms_median": 1933.95,
+          "ttft_ms_max": 3742.23,
+          "itl_p50_ms": 0.27,
+          "itl_p95_ms": 33.59,
+          "itl_p99_ms": 35.52
+        },
+        {
+          "ok": true,
+          "wall_s": 6.4056,
+          "total_completion_tokens": 512,
+          "agg_decode_tps": 81.24,
+          "agg_e2e_tps": 79.93,
+          "stream_decode_tps_median": 86.17,
+          "ttft_ms_median": 1815.66,
+          "ttft_ms_max": 3504.23,
+          "itl_p50_ms": 0.25,
+          "itl_p95_ms": 34.2,
+          "itl_p99_ms": 35.77
+        }
+      ],
+      "agg_decode_tps_med": 80.04,
+      "agg_e2e_tps_med": 78.79,
+      "stream_decode_tps_med": 84.85,
+      "ttft_ms_med": 1864.54,
+      "itl_p50_ms_med": 0.26,
+      "itl_p95_ms_med": 34.2,
+      "itl_p99_ms_med": 35.77
+    },
+    "code_T0.0_c4": {
+      "key": "code_T0.0_c4",
+      "workload": "code",
+      "temperature": 0.0,
+      "concurrency": 4,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 12.3853,
+          "total_completion_tokens": 1024,
+          "agg_decode_tps": 83.22,
+          "agg_e2e_tps": 82.68,
+          "stream_decode_tps_median": 90.92,
+          "ttft_ms_median": 4922.22,
+          "ttft_ms_max": 9726.78,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 34.85,
+          "itl_p99_ms": 37.83
+        },
+        {
+          "ok": true,
+          "wall_s": 12.4997,
+          "total_completion_tokens": 1024,
+          "agg_decode_tps": 82.46,
+          "agg_e2e_tps": 81.92,
+          "stream_decode_tps_median": 92.14,
+          "ttft_ms_median": 5105.54,
+          "ttft_ms_max": 9881.14,
+          "itl_p50_ms": 0.16,
+          "itl_p95_ms": 34.69,
+          "itl_p99_ms": 36.84
+        },
+        {
+          "ok": true,
+          "wall_s": 12.9907,
+          "total_completion_tokens": 1024,
+          "agg_decode_tps": 81.33,
+          "agg_e2e_tps": 78.83,
+          "stream_decode_tps_median": 90.47,
+          "ttft_ms_median": 5046.1,
+          "ttft_ms_max": 9877.3,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 34.69,
+          "itl_p99_ms": 37.45
+        }
+      ],
+      "agg_decode_tps_med": 82.46,
+      "agg_e2e_tps_med": 81.92,
+      "stream_decode_tps_med": 90.92,
+      "ttft_ms_med": 5046.1,
+      "itl_p50_ms_med": 0.15,
+      "itl_p95_ms_med": 34.69,
+      "itl_p99_ms_med": 37.45
+    },
+    "code_T0.7_c1": {
+      "key": "code_T0.7_c1",
+      "workload": "code",
+      "temperature": 0.7,
+      "concurrency": 1,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 3.9328,
+          "total_completion_tokens": 256,
+          "agg_decode_tps": 72.76,
+          "agg_e2e_tps": 65.09,
+          "stream_decode_tps_median": 72.76,
+          "ttft_ms_median": 427.52,
+          "ttft_ms_max": 427.52,
+          "itl_p50_ms": 20.24,
+          "itl_p95_ms": 34.07,
+          "itl_p99_ms": 36.76
+        },
+        {
+          "ok": true,
+          "wall_s": 3.5068,
+          "total_completion_tokens": 256,
+          "agg_decode_tps": 75.39,
+          "agg_e2e_tps": 73.0,
+          "stream_decode_tps_median": 75.39,
+          "ttft_ms_median": 124.08,
+          "ttft_ms_max": 124.08,
+          "itl_p50_ms": 0.16,
+          "itl_p95_ms": 34.03,
+          "itl_p99_ms": 57.85
+        },
+        {
+          "ok": true,
+          "wall_s": 3.3229,
+          "total_completion_tokens": 256,
+          "agg_decode_tps": 79.71,
+          "agg_e2e_tps": 77.04,
+          "stream_decode_tps_median": 79.71,
+          "ttft_ms_median": 123.29,
+          "ttft_ms_max": 123.29,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 34.43,
+          "itl_p99_ms": 36.16
+        }
+      ],
+      "agg_decode_tps_med": 75.39,
+      "agg_e2e_tps_med": 73.0,
+      "stream_decode_tps_med": 75.39,
+      "ttft_ms_med": 124.08,
+      "itl_p50_ms_med": 0.16,
+      "itl_p95_ms_med": 34.07,
+      "itl_p99_ms_med": 36.76
+    },
+    "code_T0.7_c2": {
+      "key": "code_T0.7_c2",
+      "workload": "code",
+      "temperature": 0.7,
+      "concurrency": 2,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 7.0404,
+          "total_completion_tokens": 512,
+          "agg_decode_tps": 73.78,
+          "agg_e2e_tps": 72.72,
+          "stream_decode_tps_median": 78.14,
+          "ttft_ms_median": 1974.0,
+          "ttft_ms_max": 3820.88,
+          "itl_p50_ms": 0.16,
+          "itl_p95_ms": 34.38,
+          "itl_p99_ms": 38.05
+        },
+        {
+          "ok": true,
+          "wall_s": 6.6318,
+          "total_completion_tokens": 512,
+          "agg_decode_tps": 78.4,
+          "agg_e2e_tps": 77.2,
+          "stream_decode_tps_median": 83.37,
+          "ttft_ms_median": 1902.62,
+          "ttft_ms_max": 3679.24,
+          "itl_p50_ms": 0.16,
+          "itl_p95_ms": 33.99,
+          "itl_p99_ms": 35.88
+        },
+        {
+          "ok": true,
+          "wall_s": 6.6135,
+          "total_completion_tokens": 512,
+          "agg_decode_tps": 78.57,
+          "agg_e2e_tps": 77.42,
+          "stream_decode_tps_median": 80.08,
+          "ttft_ms_median": 1769.48,
+          "ttft_ms_max": 3417.19,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 34.08,
+          "itl_p99_ms": 37.17
+        }
+      ],
+      "agg_decode_tps_med": 78.4,
+      "agg_e2e_tps_med": 77.2,
+      "stream_decode_tps_med": 80.08,
+      "ttft_ms_med": 1902.62,
+      "itl_p50_ms_med": 0.16,
+      "itl_p95_ms_med": 34.08,
+      "itl_p99_ms_med": 37.17
+    },
+    "code_T0.7_c4": {
+      "key": "code_T0.7_c4",
+      "workload": "code",
+      "temperature": 0.7,
+      "concurrency": 4,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 12.7288,
+          "total_completion_tokens": 1024,
+          "agg_decode_tps": 80.96,
+          "agg_e2e_tps": 80.45,
+          "stream_decode_tps_median": 89.17,
+          "ttft_ms_median": 5118.77,
+          "ttft_ms_max": 10012.23,
+          "itl_p50_ms": 0.19,
+          "itl_p95_ms": 34.67,
+          "itl_p99_ms": 37.94
+        },
+        {
+          "ok": true,
+          "wall_s": 13.0746,
+          "total_completion_tokens": 1024,
+          "agg_decode_tps": 78.79,
+          "agg_e2e_tps": 78.32,
+          "stream_decode_tps_median": 88.24,
+          "ttft_ms_median": 5407.74,
+          "ttft_ms_max": 10272.32,
+          "itl_p50_ms": 0.17,
+          "itl_p95_ms": 35.94,
+          "itl_p99_ms": 41.63
+        },
+        {
+          "ok": true,
+          "wall_s": 13.7165,
+          "total_completion_tokens": 1024,
+          "agg_decode_tps": 76.52,
+          "agg_e2e_tps": 74.65,
+          "stream_decode_tps_median": 84.19,
+          "ttft_ms_median": 5642.41,
+          "ttft_ms_max": 10479.82,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 35.08,
+          "itl_p99_ms": 37.68
+        }
+      ],
+      "agg_decode_tps_med": 78.79,
+      "agg_e2e_tps_med": 78.32,
+      "stream_decode_tps_med": 88.24,
+      "ttft_ms_med": 5407.74,
+      "itl_p50_ms_med": 0.17,
+      "itl_p95_ms_med": 35.08,
+      "itl_p99_ms_med": 37.94
+    },
+    "chat_T0.0_c1": {
+      "key": "chat_T0.0_c1",
+      "workload": "chat",
+      "temperature": 0.0,
+      "concurrency": 1,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 3.6213,
+          "total_completion_tokens": 256,
+          "agg_decode_tps": 81.3,
+          "agg_e2e_tps": 70.69,
+          "stream_decode_tps_median": 81.3,
+          "ttft_ms_median": 484.31,
+          "ttft_ms_max": 484.31,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 34.92,
+          "itl_p99_ms": 37.39
+        },
+        {
+          "ok": true,
+          "wall_s": 3.5088,
+          "total_completion_tokens": 256,
+          "agg_decode_tps": 83.76,
+          "agg_e2e_tps": 72.96,
+          "stream_decode_tps_median": 83.76,
+          "ttft_ms_median": 463.84,
+          "ttft_ms_max": 463.84,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 34.24,
+          "itl_p99_ms": 39.49
+        },
+        {
+          "ok": true,
+          "wall_s": 3.4558,
+          "total_completion_tokens": 256,
+          "agg_decode_tps": 85.17,
+          "agg_e2e_tps": 74.08,
+          "stream_decode_tps_median": 85.17,
+          "ttft_ms_median": 461.47,
+          "ttft_ms_max": 461.47,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 33.8,
+          "itl_p99_ms": 36.5
+        }
+      ],
+      "agg_decode_tps_med": 83.76,
+      "agg_e2e_tps_med": 72.96,
+      "stream_decode_tps_med": 83.76,
+      "ttft_ms_med": 463.84,
+      "itl_p50_ms_med": 0.15,
+      "itl_p95_ms_med": 34.24,
+      "itl_p99_ms_med": 37.39
+    },
+    "chat_T0.0_c2": {
+      "key": "chat_T0.0_c2",
+      "workload": "chat",
+      "temperature": 0.0,
+      "concurrency": 2,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 6.5703,
+          "total_completion_tokens": 512,
+          "agg_decode_tps": 79.13,
+          "agg_e2e_tps": 77.93,
+          "stream_decode_tps_median": 85.45,
+          "ttft_ms_median": 1840.37,
+          "ttft_ms_max": 3555.79,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 33.74,
+          "itl_p99_ms": 34.21
+        },
+        {
+          "ok": true,
+          "wall_s": 6.6946,
+          "total_completion_tokens": 512,
+          "agg_decode_tps": 77.66,
+          "agg_e2e_tps": 76.48,
+          "stream_decode_tps_median": 83.7,
+          "ttft_ms_median": 1865.07,
+          "ttft_ms_max": 3602.84,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 34.02,
+          "itl_p99_ms": 37.47
+        },
+        {
+          "ok": true,
+          "wall_s": 6.6031,
+          "total_completion_tokens": 512,
+          "agg_decode_tps": 78.73,
+          "agg_e2e_tps": 77.54,
+          "stream_decode_tps_median": 84.99,
+          "ttft_ms_median": 1831.44,
+          "ttft_ms_max": 3538.11,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 33.74,
+          "itl_p99_ms": 36.37
+        }
+      ],
+      "agg_decode_tps_med": 78.73,
+      "agg_e2e_tps_med": 77.54,
+      "stream_decode_tps_med": 84.99,
+      "ttft_ms_med": 1840.37,
+      "itl_p50_ms_med": 0.15,
+      "itl_p95_ms_med": 33.74,
+      "itl_p99_ms_med": 36.37
+    },
+    "chat_T0.0_c4": {
+      "key": "chat_T0.0_c4",
+      "workload": "chat",
+      "temperature": 0.0,
+      "concurrency": 4,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 13.8684,
+          "total_completion_tokens": 1024,
+          "agg_decode_tps": 74.25,
+          "agg_e2e_tps": 73.84,
+          "stream_decode_tps_median": 81.5,
+          "ttft_ms_median": 4936.56,
+          "ttft_ms_max": 10304.78,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 33.72,
+          "itl_p99_ms": 34.89
+        },
+        {
+          "ok": true,
+          "wall_s": 13.7301,
+          "total_completion_tokens": 1024,
+          "agg_decode_tps": 74.98,
+          "agg_e2e_tps": 74.58,
+          "stream_decode_tps_median": 82.67,
+          "ttft_ms_median": 5007.35,
+          "ttft_ms_max": 10589.71,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 33.86,
+          "itl_p99_ms": 38.02
+        },
+        {
+          "ok": true,
+          "wall_s": 14.4595,
+          "total_completion_tokens": 1024,
+          "agg_decode_tps": 72.7,
+          "agg_e2e_tps": 70.82,
+          "stream_decode_tps_median": 79.97,
+          "ttft_ms_median": 6018.51,
+          "ttft_ms_max": 11470.36,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 34.13,
+          "itl_p99_ms": 36.12
+        }
+      ],
+      "agg_decode_tps_med": 74.25,
+      "agg_e2e_tps_med": 73.84,
+      "stream_decode_tps_med": 81.5,
+      "ttft_ms_med": 5007.35,
+      "itl_p50_ms_med": 0.15,
+      "itl_p95_ms_med": 33.86,
+      "itl_p99_ms_med": 36.12
+    },
+    "chat_T0.7_c1": {
+      "key": "chat_T0.7_c1",
+      "workload": "chat",
+      "temperature": 0.7,
+      "concurrency": 1,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 3.4984,
+          "total_completion_tokens": 256,
+          "agg_decode_tps": 84.11,
+          "agg_e2e_tps": 73.18,
+          "stream_decode_tps_median": 84.11,
+          "ttft_ms_median": 466.12,
+          "ttft_ms_max": 466.12,
+          "itl_p50_ms": 0.16,
+          "itl_p95_ms": 34.07,
+          "itl_p99_ms": 35.56
+        },
+        {
+          "ok": true,
+          "wall_s": 3.3151,
+          "total_completion_tokens": 256,
+          "agg_decode_tps": 79.95,
+          "agg_e2e_tps": 77.22,
+          "stream_decode_tps_median": 79.95,
+          "ttft_ms_median": 125.3,
+          "ttft_ms_max": 125.3,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 33.86,
+          "itl_p99_ms": 35.55
+        },
+        {
+          "ok": true,
+          "wall_s": 3.3167,
+          "total_completion_tokens": 256,
+          "agg_decode_tps": 79.91,
+          "agg_e2e_tps": 77.19,
+          "stream_decode_tps_median": 79.91,
+          "ttft_ms_median": 124.95,
+          "ttft_ms_max": 124.95,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 34.02,
+          "itl_p99_ms": 36.51
+        }
+      ],
+      "agg_decode_tps_med": 79.95,
+      "agg_e2e_tps_med": 77.19,
+      "stream_decode_tps_med": 79.95,
+      "ttft_ms_med": 125.3,
+      "itl_p50_ms_med": 0.15,
+      "itl_p95_ms_med": 34.02,
+      "itl_p99_ms_med": 35.56
+    },
+    "chat_T0.7_c2": {
+      "key": "chat_T0.7_c2",
+      "workload": "chat",
+      "temperature": 0.7,
+      "concurrency": 2,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 6.7071,
+          "total_completion_tokens": 512,
+          "agg_decode_tps": 77.54,
+          "agg_e2e_tps": 76.34,
+          "stream_decode_tps_median": 83.81,
+          "ttft_ms_median": 1828.84,
+          "ttft_ms_max": 3528.15,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 33.75,
+          "itl_p99_ms": 34.59
+        },
+        {
+          "ok": true,
+          "wall_s": 7.2297,
+          "total_completion_tokens": 512,
+          "agg_decode_tps": 71.81,
+          "agg_e2e_tps": 70.82,
+          "stream_decode_tps_median": 77.01,
+          "ttft_ms_median": 2009.04,
+          "ttft_ms_max": 3890.86,
+          "itl_p50_ms": 0.16,
+          "itl_p95_ms": 33.9,
+          "itl_p99_ms": 34.75
+        },
+        {
+          "ok": true,
+          "wall_s": 6.5665,
+          "total_completion_tokens": 512,
+          "agg_decode_tps": 79.19,
+          "agg_e2e_tps": 77.97,
+          "stream_decode_tps_median": 80.73,
+          "ttft_ms_median": 1752.95,
+          "ttft_ms_max": 3380.39,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 33.85,
+          "itl_p99_ms": 34.63
+        }
+      ],
+      "agg_decode_tps_med": 77.54,
+      "agg_e2e_tps_med": 76.34,
+      "stream_decode_tps_med": 80.73,
+      "ttft_ms_med": 1828.84,
+      "itl_p50_ms_med": 0.15,
+      "itl_p95_ms_med": 33.85,
+      "itl_p99_ms_med": 34.63
+    },
+    "chat_T0.7_c4": {
+      "key": "chat_T0.7_c4",
+      "workload": "chat",
+      "temperature": 0.7,
+      "concurrency": 4,
+      "runs": [
+        {
+          "ok": true,
+          "wall_s": 13.8331,
+          "total_completion_tokens": 1024,
+          "agg_decode_tps": 74.43,
+          "agg_e2e_tps": 74.03,
+          "stream_decode_tps_median": 80.3,
+          "ttft_ms_median": 5435.32,
+          "ttft_ms_max": 10679.9,
+          "itl_p50_ms": 0.15,
+          "itl_p95_ms": 33.96,
+          "itl_p99_ms": 35.63
+        },
+        {
+          "ok": true,
+          "wall_s": 14.8413,
+          "total_completion_tokens": 1024,
+          "agg_decode_tps": 69.33,
+          "agg_e2e_tps": 69.0,
+          "stream_decode_tps_median": 75.09,
+          "ttft_ms_median": 5346.5,
+          "ttft_ms_max": 11331.08,
+          "itl_p50_ms": 0.27,
+          "itl_p95_ms": 34.34,
+          "itl_p99_ms": 41.73
+        },
+        {
+          "ok": true,
+          "wall_s": 14.6295,
+          "total_completion_tokens": 1024,
+          "agg_decode_tps": 70.4,
+          "agg_e2e_tps": 70.0,
+          "stream_decode_tps_median": 76.84,
+          "ttft_ms_median": 5600.64,
+          "ttft_ms_max": 11354.16,
+          "itl_p50_ms": 0.26,
+          "itl_p95_ms": 34.04,
+          "itl_p99_ms": 35.19
+        }
+      ],
+      "agg_decode_tps_med": 70.4,
+      "agg_e2e_tps_med": 70.0,
+      "stream_decode_tps_med": 76.84,
+      "ttft_ms_med": 5435.32,
+      "itl_p50_ms_med": 0.26,
+      "itl_p95_ms_med": 34.04,
+      "itl_p99_ms_med": 35.63
+    },
+    "ram_after_perf": {
+      "total_mib": 515613,
+      "used_mib": 194318,
+      "avail_mib": 321294
+    }
+  },
+  "cold_prefill": {
+    "2048": {
+      "target_tokens": 2048,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 2059,
+          "cached_tokens": 0,
+          "ttft_ms": 1963.09,
+          "prefill_tps": 1048.9,
+          "decode_tps": 93.94,
+          "ram": {
+            "total_mib": 515613,
+            "used_mib": 194535,
+            "avail_mib": 321077
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 2059,
+          "cached_tokens": 0,
+          "ttft_ms": 1950.94,
+          "prefill_tps": 1055.4,
+          "decode_tps": 88.78,
+          "ram": {
+            "total_mib": 515613,
+            "used_mib": 194478,
+            "avail_mib": 321135
+          }
+        }
+      ],
+      "prompt_tokens_med": 2059,
+      "ttft_ms_med": 1957.01,
+      "prefill_tps_med": 1052.2,
+      "decode_tps_med": 91.36
+    },
+    "8192": {
+      "target_tokens": 8192,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 8203,
+          "cached_tokens": 0,
+          "ttft_ms": 4193.95,
+          "prefill_tps": 1955.9,
+          "decode_tps": 82.48,
+          "ram": {
+            "total_mib": 515613,
+            "used_mib": 191801,
+            "avail_mib": 323811
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 8203,
+          "cached_tokens": 0,
+          "ttft_ms": 4264.17,
+          "prefill_tps": 1923.7,
+          "decode_tps": 92.73,
+          "ram": {
+            "total_mib": 515613,
+            "used_mib": 192695,
+            "avail_mib": 322918
+          }
+        }
+      ],
+      "prompt_tokens_med": 8203,
+      "ttft_ms_med": 4229.06,
+      "prefill_tps_med": 1939.8,
+      "decode_tps_med": 87.61
+    },
+    "32768": {
+      "target_tokens": 32768,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 32780,
+          "cached_tokens": 0,
+          "ttft_ms": 15696.54,
+          "prefill_tps": 2088.4,
+          "decode_tps": 81.58,
+          "ram": {
+            "total_mib": 515613,
+            "used_mib": 192542,
+            "avail_mib": 323071
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 32780,
+          "cached_tokens": 0,
+          "ttft_ms": 15965.53,
+          "prefill_tps": 2053.2,
+          "decode_tps": 87.22,
+          "ram": {
+            "total_mib": 515613,
+            "used_mib": 193250,
+            "avail_mib": 322363
+          }
+        }
+      ],
+      "prompt_tokens_med": 32780,
+      "ttft_ms_med": 15831.03,
+      "prefill_tps_med": 2070.8,
+      "decode_tps_med": 84.4
+    },
+    "65536": {
+      "target_tokens": 65536,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 65548,
+          "cached_tokens": 0,
+          "ttft_ms": 31360.97,
+          "prefill_tps": 2090.1,
+          "decode_tps": 81.87,
+          "ram": {
+            "total_mib": 515613,
+            "used_mib": 192012,
+            "avail_mib": 323600
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 65547,
+          "cached_tokens": 0,
+          "ttft_ms": 31675.31,
+          "prefill_tps": 2069.3,
+          "decode_tps": 74.6,
+          "ram": {
+            "total_mib": 515613,
+            "used_mib": 192881,
+            "avail_mib": 322731
+          }
+        }
+      ],
+      "prompt_tokens_med": 65547,
+      "ttft_ms_med": 31518.14,
+      "prefill_tps_med": 2079.7,
+      "decode_tps_med": 78.23
+    },
+    "131072": {
+      "target_tokens": 131072,
+      "runs": [
+        {
+          "ok": true,
+          "prompt_tokens": 131085,
+          "cached_tokens": 0,
+          "ttft_ms": 64453.61,
+          "prefill_tps": 2033.8,
+          "decode_tps": 69.26,
+          "ram": {
+            "total_mib": 515613,
+            "used_mib": 194836,
+            "avail_mib": 320776
+          }
+        },
+        {
+          "ok": true,
+          "prompt_tokens": 131084,
+          "cached_tokens": 0,
+          "ttft_ms": 65022.85,
+          "prefill_tps": 2016.0,
+          "decode_tps": 71.94,
+          "ram": {
+            "total_mib": 515613,
+            "used_mib": 198149,
+            "avail_mib": 317464
+          }
+        }
+      ],
+      "prompt_tokens_med": 131084,
+      "ttft_ms_med": 64738.23,
+      "prefill_tps_med": 2024.9,
+      "decode_tps_med": 70.6
+    }
+  },
+  "agentic": {
+    "c1": {
+      "concurrency": 1,
+      "total_wall_s": 27.96,
+      "turns": [
+        {
+          "turn": 1,
+          "ok": true,
+          "wall_s": 7.945,
+          "avg_prompt_tokens": 7836.0,
+          "avg_cached_tokens": 0.0,
+          "cache_hit_pct": 0.0,
+          "ttft_ms_med": 6546.3,
+          "agg_decode_tps": 90.82,
+          "itl_p95_ms": 38.53,
+          "total_completion_tokens": 128
+        },
+        {
+          "turn": 2,
+          "ok": true,
+          "wall_s": 4.502,
+          "avg_prompt_tokens": 11415.0,
+          "avg_cached_tokens": 7829.0,
+          "cache_hit_pct": 68.6,
+          "ttft_ms_med": 3133.9,
+          "agg_decode_tps": 60.68,
+          "itl_p95_ms": 37.64,
+          "total_completion_tokens": 84
+        },
+        {
+          "turn": 3,
+          "ok": true,
+          "wall_s": 4.103,
+          "avg_prompt_tokens": 14950.0,
+          "avg_cached_tokens": 11500.0,
+          "cache_hit_pct": 76.9,
+          "ttft_ms_med": 2775.0,
+          "agg_decode_tps": 70.04,
+          "itl_p95_ms": 36.61,
+          "total_completion_tokens": 94
+        },
+        {
+          "turn": 4,
+          "ok": true,
+          "wall_s": 3.823,
+          "avg_prompt_tokens": 18495.0,
+          "avg_cached_tokens": 15045.0,
+          "cache_hit_pct": 81.3,
+          "ttft_ms_med": 2780.8,
+          "agg_decode_tps": 85.41,
+          "itl_p95_ms": 44.12,
+          "total_completion_tokens": 90
+        },
+        {
+          "turn": 5,
+          "ok": true,
+          "wall_s": 3.775,
+          "avg_prompt_tokens": 22036.0,
+          "avg_cached_tokens": 18586.0,
+          "cache_hit_pct": 84.3,
+          "ttft_ms_med": 2806.2,
+          "agg_decode_tps": 73.32,
+          "itl_p95_ms": 35.0,
+          "total_completion_tokens": 72
+        },
+        {
+          "turn": 6,
+          "ok": true,
+          "wall_s": 3.765,
+          "avg_prompt_tokens": 25559.0,
+          "avg_cached_tokens": 22108.0,
+          "cache_hit_pct": 86.5,
+          "ttft_ms_med": 2809.2,
+          "agg_decode_tps": 78.54,
+          "itl_p95_ms": 35.24,
+          "total_completion_tokens": 76
+        }
+      ],
+      "turn1_cold_ttft_ms": 6546.3,
+      "turns2_6_ttft_ms_med": 2806.2,
+      "turns2_6_cache_hit_pct": 79.5,
+      "final_ctx_per_stream": 25635.0,
+      "peak_used_mib": 197817
+    },
+    "c2": {
+      "concurrency": 2,
+      "total_wall_s": 47.57,
+      "turns": [
+        {
+          "turn": 1,
+          "ok": true,
+          "wall_s": 8.113,
+          "avg_prompt_tokens": 7836.0,
+          "avg_cached_tokens": 3914.5,
+          "cache_hit_pct": 50.0,
+          "ttft_ms_med": 3571.3,
+          "agg_decode_tps": 32.87,
+          "itl_p95_ms": 35.44,
+          "total_completion_tokens": 256
+        },
+        {
+          "turn": 2,
+          "ok": true,
+          "wall_s": 8.217,
+          "avg_prompt_tokens": 11415.5,
+          "avg_cached_tokens": 7829.0,
+          "cache_hit_pct": 68.6,
+          "ttft_ms_med": 5089.4,
+          "agg_decode_tps": 29.48,
+          "itl_p95_ms": 34.71,
+          "total_completion_tokens": 152
+        },
+        {
+          "turn": 3,
+          "ok": true,
+          "wall_s": 7.922,
+          "avg_prompt_tokens": 14942.5,
+          "avg_cached_tokens": 11492.0,
+          "cache_hit_pct": 76.9,
+          "ttft_ms_med": 4914.3,
+          "agg_decode_tps": 30.92,
+          "itl_p95_ms": 35.39,
+          "total_completion_tokens": 161
+        },
+        {
+          "turn": 4,
+          "ok": true,
+          "wall_s": 7.825,
+          "avg_prompt_tokens": 18474.0,
+          "avg_cached_tokens": 15024.0,
+          "cache_hit_pct": 81.3,
+          "ttft_ms_med": 4920.0,
+          "agg_decode_tps": 29.16,
+          "itl_p95_ms": 35.35,
+          "total_completion_tokens": 145
+        },
+        {
+          "turn": 5,
+          "ok": true,
+          "wall_s": 7.471,
+          "avg_prompt_tokens": 21997.5,
+          "avg_cached_tokens": 18545.5,
+          "cache_hit_pct": 84.3,
+          "ttft_ms_med": 4810.6,
+          "agg_decode_tps": 26.73,
+          "itl_p95_ms": 35.46,
+          "total_completion_tokens": 123
+        },
+        {
+          "turn": 6,
+          "ok": true,
+          "wall_s": 7.978,
+          "avg_prompt_tokens": 25510.0,
+          "avg_cached_tokens": 22058.5,
+          "cache_hit_pct": 86.5,
+          "ttft_ms_med": 4937.9,
+          "agg_decode_tps": 28.8,
+          "itl_p95_ms": 35.46,
+          "total_completion_tokens": 150
+        }
+      ],
+      "turn1_cold_ttft_ms": 3571.3,
+      "turns2_6_ttft_ms_med": 4920.0,
+      "turns2_6_cache_hit_pct": 79.5,
+      "final_ctx_per_stream": 25585.0,
+      "peak_used_mib": 198420
+    },
+    "c4": {
+      "concurrency": 4,
+      "total_wall_s": 91.3,
+      "turns": [
+        {
+          "turn": 1,
+          "ok": true,
+          "wall_s": 15.928,
+          "avg_prompt_tokens": 7836.0,
+          "avg_cached_tokens": 3914.5,
+          "cache_hit_pct": 50.0,
+          "ttft_ms_med": 4937.7,
+          "agg_decode_tps": 32.23,
+          "itl_p95_ms": 35.33,
+          "total_completion_tokens": 512
+        },
+        {
+          "turn": 2,
+          "ok": true,
+          "wall_s": 13.503,
+          "avg_prompt_tokens": 11415.2,
+          "avg_cached_tokens": 8757.5,
+          "cache_hit_pct": 76.7,
+          "ttft_ms_med": 6512.6,
+          "agg_decode_tps": 22.59,
+          "itl_p95_ms": 34.31,
+          "total_completion_tokens": 304
+        },
+        {
+          "turn": 3,
+          "ok": true,
+          "wall_s": 15.705,
+          "avg_prompt_tokens": 14942.0,
+          "avg_cached_tokens": 11491.8,
+          "cache_hit_pct": 76.9,
+          "ttft_ms_med": 8870.6,
+          "agg_decode_tps": 23.71,
+          "itl_p95_ms": 34.97,
+          "total_completion_tokens": 307
+        },
+        {
+          "turn": 4,
+          "ok": true,
+          "wall_s": 15.817,
+          "avg_prompt_tokens": 18469.8,
+          "avg_cached_tokens": 15019.5,
+          "cache_hit_pct": 81.3,
+          "ttft_ms_med": 8924.2,
+          "agg_decode_tps": 23.72,
+          "itl_p95_ms": 35.03,
+          "total_completion_tokens": 310
+        },
+        {
+          "turn": 5,
+          "ok": true,
+          "wall_s": 15.39,
+          "avg_prompt_tokens": 21998.2,
+          "avg_cached_tokens": 18547.5,
+          "cache_hit_pct": 84.3,
+          "ttft_ms_med": 8684.8,
+          "agg_decode_tps": 21.95,
+          "itl_p95_ms": 35.17,
+          "total_completion_tokens": 277
+        },
+        {
+          "turn": 6,
+          "ok": true,
+          "wall_s": 14.912,
+          "avg_prompt_tokens": 25518.5,
+          "avg_cached_tokens": 22067.8,
+          "cache_hit_pct": 86.5,
+          "ttft_ms_med": 8786.3,
+          "agg_decode_tps": 23.04,
+          "itl_p95_ms": 43.21,
+          "total_completion_tokens": 278
+        }
+      ],
+      "turn1_cold_ttft_ms": 4937.7,
+      "turns2_6_ttft_ms_med": 8786.3,
+      "turns2_6_cache_hit_pct": 81.1,
+      "final_ctx_per_stream": 25588.0,
+      "peak_used_mib": 198552
+    }
+  },
+  "vision": {
+    "c1": [
+      {
+        "id": "vis_512",
+        "n_images": 1,
+        "resolution": "512x512",
+        "ok": true,
+        "runs": [
+          {
+            "ok": true,
+            "prompt_tokens": 295,
+            "completion_tokens": 63,
+            "ttft_ms": 2413.8,
+            "decode_tps": 68.42,
+            "itl_p95_ms": 61.73,
+            "score": 3,
+            "total": 4,
+            "sample_text": "```json\n{\n  \"red_box\": \"ALPHA-74\",\n  \"green_box\": \"BETA-29\",\n  \"footer_code\": \"GAMMA-83\",\n  \"blue_shape\": \"GAMMA-83\"\n}\n```"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 295,
+            "completion_tokens": 63,
+            "ttft_ms": 175.9,
+            "decode_tps": 95.16,
+            "itl_p95_ms": 46.3,
+            "score": 3,
+            "total": 4,
+            "sample_text": "```json\n{\n  \"red_box\": \"ALPHA-74\",\n  \"green_box\": \"BETA-29\",\n  \"footer_code\": \"GAMMA-83\",\n  \"blue_shape\": \"GAMMA-83\"\n}\n```"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 295,
+            "completion_tokens": 63,
+            "ttft_ms": 98.3,
+            "decode_tps": 101.31,
+            "itl_p95_ms": 41.58,
+            "score": 3,
+            "total": 4,
+            "sample_text": "```json\n{\n  \"red_box\": \"ALPHA-74\",\n  \"green_box\": \"BETA-29\",\n  \"footer_code\": \"GAMMA-83\",\n  \"blue_shape\": \"GAMMA-83\"\n}\n```"
+          }
+        ],
+        "prompt_tokens": 295,
+        "ttft_ms_med": 175.9,
+        "decode_tps_med": 95.16,
+        "accuracy_str": "3/4",
+        "passed": false
+      },
+      {
+        "id": "vis_1024",
+        "n_images": 1,
+        "resolution": "1024x1024",
+        "ok": true,
+        "runs": [
+          {
+            "ok": true,
+            "prompt_tokens": 1070,
+            "completion_tokens": 101,
+            "ttft_ms": 9579.9,
+            "decode_tps": 77.01,
+            "itl_p95_ms": 51.07,
+            "score": 3,
+            "total": 3,
+            "sample_text": "Based on the bar chart provided:\n\n- The value for **Q1** is **142**\n- The value for **Q4** is **356**\n\nNow, calculating **Q4 minus Q1**:\n\n**356 - 142 = 214**\n\n---\n\n\u2705 Final Answer:  \n**Q1 = 142, Q4 = 3"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 1070,
+            "completion_tokens": 100,
+            "ttft_ms": 114.0,
+            "decode_tps": 95.34,
+            "itl_p95_ms": 39.3,
+            "score": 3,
+            "total": 3,
+            "sample_text": "Based on the bar chart provided:\n\n- The value for **Q1** is **142**.\n- The value for **Q4** is **356**.\n\nTo find **Q4 minus Q1**:\n\n**356 - 142 = 214**\n\n---\n\n\u2705 Final Answer:  \n**Q1 = 142, Q4 = 356, Q4 "
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 1070,
+            "completion_tokens": 100,
+            "ttft_ms": 109.6,
+            "decode_tps": 99.03,
+            "itl_p95_ms": 37.72,
+            "score": 3,
+            "total": 3,
+            "sample_text": "Based on the bar chart provided:\n\n- The value for **Q1** is **142**.\n- The value for **Q4** is **356**.\n\nTo find **Q4 minus Q1**:\n\n**356 - 142 = 214**\n\n---\n\n\u2705 Final Answer:  \n**Q1 = 142, Q4 = 356, Q4 "
+          }
+        ],
+        "prompt_tokens": 1070,
+        "ttft_ms_med": 114.0,
+        "decode_tps_med": 95.34,
+        "accuracy_str": "3/3",
+        "passed": true
+      },
+      {
+        "id": "vis_1080p",
+        "n_images": 1,
+        "resolution": "1920x1080",
+        "ok": true,
+        "runs": [
+          {
+            "ok": true,
+            "prompt_tokens": 2074,
+            "completion_tokens": 71,
+            "ttft_ms": 23696.5,
+            "decode_tps": 90.88,
+            "itl_p95_ms": 35.92,
+            "score": 4,
+            "total": 4,
+            "sample_text": "Based on the terminal screenshot, here are the requested details:\n\n- **Filename:** `allocator.py` (full path shown in traceback: `/srv/engine/allocator.py`)\n- **Line number:** `42`\n- **Exception type:"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 2074,
+            "completion_tokens": 77,
+            "ttft_ms": 224.7,
+            "decode_tps": 93.45,
+            "itl_p95_ms": 35.45,
+            "score": 4,
+            "total": 4,
+            "sample_text": "Based on the terminal screenshot, here are the extracted details:\n\n*   **Filename:** `allocator.py` (specifically `/srv/engine/allocator.py` as shown in the traceback)\n*   **Line Number:** `42`\n*   **"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 2074,
+            "completion_tokens": 71,
+            "ttft_ms": 130.9,
+            "decode_tps": 94.28,
+            "itl_p95_ms": 34.33,
+            "score": 4,
+            "total": 4,
+            "sample_text": "Based on the terminal screenshot, here are the requested details:\n\n- **Filename:** `allocator.py` (full path shown in traceback: `/srv/engine/allocator.py`)\n- **Line number:** `42`\n- **Exception type:"
+          }
+        ],
+        "prompt_tokens": 2074,
+        "ttft_ms_med": 224.7,
+        "decode_tps_med": 93.45,
+        "accuracy_str": "4/4",
+        "passed": true
+      },
+      {
+        "id": "vis_multi4",
+        "n_images": 4,
+        "resolution": "1024x1024",
+        "ok": true,
+        "runs": [
+          {
+            "ok": true,
+            "prompt_tokens": 4139,
+            "completion_tokens": 78,
+            "ttft_ms": 34347.4,
+            "decode_tps": 98.63,
+            "itl_p95_ms": 37.01,
+            "score": 4,
+            "total": 4,
+            "sample_text": "Based on the images provided, here are the exact VERIFY CODEs for each panel:\n\n- **Panel 1:** `K7-904`\n- **Panel 2:** `M3-218`\n- **Panel 3:** `P9-551`\n- **Panel 4:** `R2-670`"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 4139,
+            "completion_tokens": 78,
+            "ttft_ms": 255.4,
+            "decode_tps": 102.89,
+            "itl_p95_ms": 35.53,
+            "score": 4,
+            "total": 4,
+            "sample_text": "Based on the images provided, here are the exact VERIFY CODEs for each panel:\n\n- **Panel 1:** `K7-904`\n- **Panel 2:** `M3-218`\n- **Panel 3:** `P9-551`\n- **Panel 4:** `R2-670`"
+          },
+          {
+            "ok": true,
+            "prompt_tokens": 4139,
+            "completion_tokens": 78,
+            "ttft_ms": 179.3,
+            "decode_tps": 103.32,
+            "itl_p95_ms": 34.89,
+            "score": 4,
+            "total": 4,
+            "sample_text": "Based on the images provided, here are the exact VERIFY CODEs for each panel:\n\n- **Panel 1:** `K7-904`\n- **Panel 2:** `M3-218`\n- **Panel 3:** `P9-551`\n- **Panel 4:** `R2-670`"
+          }
+        ],
+        "prompt_tokens": 4139,
+        "ttft_ms_med": 255.4,
+        "decode_tps_med": 102.89,
+        "accuracy_str": "4/4",
+        "passed": true
+      }
+    ],
+    "c4": {
+      "id": "vis_1080p",
+      "concurrency": 4,
+      "ok_count": 4,
+      "wall_s": 3.59,
+      "ttft_ms_med": 1450.0,
+      "agg_decode_tps": 85.93,
+      "errors": []
+    },
+    "ram_after_vision": {
+      "total_mib": 515613,
+      "used_mib": 194041,
+      "avail_mib": 321571
+    }
+  },
+  "tasks": {
+    "total": 60,
+    "passed": 44,
+    "accuracy_pct": 73.33,
+    "by_category": {
+      "math": {
+        "passed": 25,
+        "total": 25,
+        "pct": 100.0
+      },
+      "code": {
+        "passed": 5,
+        "total": 20,
+        "pct": 25.0
+      },
+      "logic": {
+        "passed": 14,
+        "total": 15,
+        "pct": 93.3
+      }
+    },
+    "items": [
+      {
+        "id": "math_00",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "2015",
+        "got_tail": "88 + 27$$\n\nCalculation:\n$$1988 + 20 = 2008$$\n$$2008 + 7 = 2015$$\n\nSo, $(142 \\times 14) + 27 = 2015$.\n\nFINAL_ANSWER: 2015"
+      },
+      {
+        "id": "math_01",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "1434",
+        "got_tail": "m the initial total.\n$$ \\text{Remaining Widgets} = 1482 - 48 $$\n\nCalculation:\n$$ 1482 - 48 = 1434 $$\n\nFINAL_ANSWER: 1434"
+      },
+      {
+        "id": "math_02",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4880",
+        "got_tail": "d a zero:\n    $$122 \\times 4 = 488$$\n    $$488 \\times 10 = 4880$$\n\nSo, $(42 + 80) \\times 40 = 4880$.\n\nFINAL_ANSWER: 4880"
+      },
+      {
+        "id": "math_03",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4156",
+        "got_tail": "form the addition**\n$$4140 + 16$$\n\n$$4140 + 10 = 4150$$\n$$4150 + 6 = 4156$$\n\nSo, $4140 + 16 = 4156$.\n\nFINAL_ANSWER: 4156"
+      },
+      {
+        "id": "math_04",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "14932",
+        "got_tail": "nitial total.\n$$ \\text{Remaining Widgets} = 15,010 - 78 $$\n\nCalculation:\n$$ 15,010 - 78 = 14,932 $$\n\nFINAL_ANSWER: 14932"
+      },
+      {
+        "id": "math_05",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3690",
+        "got_tail": "    410 & (82 \\times 5) \\\\\n     3280 & (82 \\times 40) \\\\\n    \\hline\n     3690\n    \\end{array}\n    $$\n\nFINAL_ANSWER: 3690"
+      },
+      {
+        "id": "math_06",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3196",
+        "got_tail": "result**\n\n$$3168 + 28$$\n\n$$3168 + 20 = 3188$$\n$$3188 + 8 = 3196$$\n\nSo, $(36 \\times 88) + 28 = 3196$.\n\nFINAL_ANSWER: 3196"
+      },
+      {
+        "id": "math_07",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3717",
+        "got_tail": "843 - 100 = 3743 $$\n$$ 3743 - 20 = 3723 $$\n$$ 3723 - 6 = 3717 $$\n\nThere are 3,717 widgets remaining.\n\nFINAL_ANSWER: 3717"
+      },
+      {
+        "id": "math_08",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3367",
+        "got_tail": "\\begin{array}{r}\n  2730 \\\\\n+  637 \\\\\n\\hline\n  3367\n\\end{array}\n$$\n\nSo, $(19 + 72) \\times 37 = 3367$.\n\nFINAL_ANSWER: 3367"
+      },
+      {
+        "id": "math_09",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "10129",
+        "got_tail": " partial products:\n  $632 + 9480 = 10112$\n\n**Step 2: Add 17 to the result**\n\n$$10112 + 17 = 10129$$\n\nFINAL_ANSWER: 10129"
+      },
+      {
+        "id": "math_10",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "1376",
+        "got_tail": "m the initial total.\n$$ \\text{Remaining Widgets} = 1445 - 69 $$\n\nCalculation:\n$$ 1445 - 69 = 1376 $$\n\nFINAL_ANSWER: 1376"
+      },
+      {
+        "id": "math_11",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4248",
+        "got_tail": "rd vertical multiplication:\n```\n  118\nx  36\n-----\n  708  (118 * 6)\n 3540  (118 * 30)\n-----\n 4248\n```\n\nFINAL_ANSWER: 4248"
+      },
+      {
+        "id": "math_12",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "2425",
+        "got_tail": "Step 2: Add 17**\n\n$$2408 + 17$$\n\n$$2408 + 10 = 2418$$\n$$2418 + 7 = 2425$$\n\nThe final result is 2425.\n\nFINAL_ANSWER: 2425"
+      },
+      {
+        "id": "math_13",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "492",
+        "got_tail": " 555 - 63 $$\n\nCalculation:\n$$ 555 - 60 = 495 $$\n$$ 495 - 3 = 492 $$\n\nThere are 492 widgets remaining.\n\nFINAL_ANSWER: 492"
+      },
+      {
+        "id": "math_14",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4284",
+        "got_tail": "\n```\n  252\nx  17\n-----\n 1764  (7 * 252)\n 2520  (10 * 252)\n-----\n 4284\n```\n\nThe final result is 4284.\n\nFINAL_ANSWER: 4284"
+      },
+      {
+        "id": "math_15",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4451",
+        "got_tail": "Add 43 to the result**\n\n$$4408 + 43 = 4451$$\n\n**Verification:**\n$4408 + 40 = 4448$\n$4448 + 3 = 4451$\n\nFINAL_ANSWER: 4451"
+      },
+      {
+        "id": "math_16",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "6316",
+        "got_tail": "dgets.**\nSubtract the shipped widgets from the initial total.\n$$6,355 - 39 = 6,316 \\text{ widgets}$$\n\nFINAL_ANSWER: 6316"
+      },
+      {
+        "id": "math_17",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "328",
+        "got_tail": "mes 8$$\n\n    Breaking it down:\n    $$40 \\times 8 = 320$$\n    $$1 \\times 8 = 8$$\n    $$320 + 8 = 328$$\n\nFINAL_ANSWER: 328"
+      },
+      {
+        "id": "math_18",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "5695",
+        "got_tail": "76 + 19$$\n\nCalculation:\n$$5676 + 10 = 5686$$\n$$5686 + 9 = 5695$$\n\nSo, $(132 \\times 43) + 19 = 5695$.\n\nFINAL_ANSWER: 5695"
+      },
+      {
+        "id": "math_19",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "13234",
+        "got_tail": "nitial total.\n$$ \\text{Remaining Widgets} = 13,300 - 66 $$\n\nCalculation:\n$$ 13,300 - 66 = 13,234 $$\n\nFINAL_ANSWER: 13234"
+      },
+      {
+        "id": "math_20",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "3735",
+        "got_tail": "rd vertical multiplication:\n```\n  249\nx  15\n-----\n 1245  (5 * 249)\n 2490  (10 * 249)\n-----\n 3735\n```\n\nFINAL_ANSWER: 3735"
+      },
+      {
+        "id": "math_21",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "741",
+        "got_tail": " the result**\n\n$$714 + 27$$\n\nCalculation:\n$$714 + 20 = 734$$\n$$734 + 7 = 741$$\n\nSo, $714 + 27 = 741$.\n\nFINAL_ANSWER: 741"
+      },
+      {
+        "id": "math_22",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "4836",
+        "got_tail": "m the initial total.\n$$ \\text{Remaining Widgets} = 4914 - 78 $$\n\nCalculation:\n$$ 4914 - 78 = 4836 $$\n\nFINAL_ANSWER: 4836"
+      },
+      {
+        "id": "math_23",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "5136",
+        "got_tail": "\n```\n  107\nx  48\n-----\n  856  (107 * 8)\n 4280  (107 * 40)\n-----\n 5136\n```\n\nThe final result is 5136.\n\nFINAL_ANSWER: 5136"
+      },
+      {
+        "id": "math_24",
+        "category": "math",
+        "ok": true,
+        "pass": true,
+        "expected": "864",
+        "got_tail": "+ 336 = 816 $$\n\nNext, add 48 to the result:\n$$ 816 + 48 = 864 $$\n\nBoth methods yield the same result.\n\nFINAL_ANSWER: 864"
+      },
+      {
+        "id": "code_00",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "1033",
+        "got_tail": " = 512 + 8 + 1 = 521$.\n4. Update `val`: `val = 521`.\n\nThe loop ends. The final value of `val` is 521.\n\nFINAL_ANSWER: 521"
+      },
+      {
+        "id": "code_01",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "109694",
+        "got_tail": "$2028 / 2 = 1014$ R 0\n    - $1014 / 2 = 507$ R 0\n    - $507 / 2 = 253$ R 1\n    - $253 / 2 = 126$ R 1\n    - $126 / 2 = 63"
+      },
+      {
+        "id": "code_02",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "81032",
+        "got_tail": " 26308$\n   - **`val` becomes 26308**\n\n**Iteration 8: `step = 7`**\n1. `step % 4` = $7 \\pmod 4 = 3$\n2. `val * 3 + 3` = $26"
+      },
+      {
+        "id": "code_03",
+        "category": "code",
+        "ok": true,
+        "pass": true,
+        "expected": "3001",
+        "got_tail": "\\oplus 7 = 3001$\n4. Update `val`: `val = 3001`\n\nThe loop finishes. The final value of `val` is 3001.\n\nFINAL_ANSWER: 3001"
+      },
+      {
+        "id": "code_04",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "1002",
+        "got_tail": ".\n     $1005 - 5 + 2 = 1002$.\n     Let's verify with full binary conversion:\n     `1111101010`\n     $512 + 256 + 128 + 6"
+      },
+      {
+        "id": "code_05",
+        "category": "code",
+        "ok": true,
+        "pass": true,
+        "expected": "6960",
+        "got_tail": "y: $6967 \\oplus 7 = 6960$.\n4. New `val = 6960`\n\nThe loop finishes. The final value of `val` is 6960.\n\nFINAL_ANSWER: 6960"
+      },
+      {
+        "id": "code_06",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "267158",
+        "got_tail": " (6).\n   - So, $9889 - 1 + 6 = 9894$.\n   - `val` becomes **9894**.\n\n**Iteration 7: `step = 6`**\n1. Calculate `step % 4`:"
+      },
+      {
+        "id": "code_07",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "89051",
+        "got_tail": "`3303 ^ 7`:\n   - $3303$ in binary:\n     - $3303 = 2048 + 1024 + 128 + 64 + 32 + 4 + 2 + 1$? Let's check.\n     - $2048+10"
+      },
+      {
+        "id": "code_08",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "81032",
+        "got_tail": " 26308$\n   - **`val` becomes 26308**\n\n**Iteration 8: `step = 7`**\n1. `step % 4` = $7 \\pmod 4 = 3$\n2. `val * 3 + 3` = $26"
+      },
+      {
+        "id": "code_09",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "83719",
+        "got_tail": "`011 ^ 111` = `100` (which is 4).\n   - So, $3099 - 3 + 4 = 3100$.\n   - `val` becomes **3100**.\n\n**Iteration 6: `step = 5"
+      },
+      {
+        "id": "code_10",
+        "category": "code",
+        "ok": true,
+        "pass": true,
+        "expected": "275",
+        "got_tail": " = 275$. Correct.)\n4. Update `val`: `val = 275`.\n\nThe loop finishes. The final value of `val` is 275.\n\nFINAL_ANSWER: 275"
+      },
+      {
+        "id": "code_11",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "1883",
+        "got_tail": "B): `00111010111` -> `11101011100`\n     Let's verify: $1024 + 512 + 256 + 64 + 16 + 8 + 4 = 1884$.\n     $1024+512=1536$."
+      },
+      {
+        "id": "code_12",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "7473",
+        "got_tail": "inder $3$. ($311 \\times 8 = 2488$, $2491-2488=3$).\n     - So last 3 bits are `011`.\n   - XOR with 7 (`111`): `011` $\\opl"
+      },
+      {
+        "id": "code_13",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "50898",
+        "got_tail": ",8, 6, 4,3,2\n     Value: $1024 + 512 + 256 + 64 + 16 + 8 + 4 = 1884$. Correct.\n     XOR with 7 (`...00111`):\n     Bits 0"
+      },
+      {
+        "id": "code_14",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "3100",
+        "got_tail": "45 \\times 3 = 1035$\n3. Add the modulo result: $1035 + 3 = 1038$\n4. XOR with 7: $1038 \\oplus 7$\n   - Binary of 1038:\n    "
+      },
+      {
+        "id": "code_15",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "7271",
+        "got_tail": "= 64 + 50$\n     - $50 = 32 + 18$\n     - $18 = 16 + 2$\n     - $2418 = 2048 + 256 + 64 + 32 + 16 + 2$\n     - Binary: `1001"
+      },
+      {
+        "id": "code_16",
+        "category": "code",
+        "ok": true,
+        "pass": true,
+        "expected": "830",
+        "got_tail": "0$.\n     $800 + 16 = 816$.\n     $816 + 8 = 824$.\n     $824 + 4 = 828$.\n     $828 + 2 = 830$.\n4. Update `val`: `val = 830"
+      },
+      {
+        "id": "code_17",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "3827",
+        "got_tail": " 3 + 0 = 3828$.\n3. Calculate `3828 ^ 7`:\n   - Check last 3 bits of 3828.\n   - $3828 / 8 = 478.5$. $478 \\times 8 = 3824$."
+      },
+      {
+        "id": "code_18",
+        "category": "code",
+        "ok": true,
+        "pass": true,
+        "expected": "914",
+        "got_tail": "4$\n4. Update `val`: `val = 914`\n\nThe loop finishes after `step = 6`. The final value of `val` is 914.\n\nFINAL_ANSWER: 914"
+      },
+      {
+        "id": "code_19",
+        "category": "code",
+        "ok": true,
+        "pass": false,
+        "expected": "31231",
+        "got_tail": "00111 = 110110001010`\n   - `110110001010` in decimal:\n     $2048 + 1024 + 256 + 128 + 8 + 2 = 3466$\n     (Note: The last"
+      },
+      {
+        "id": "logic_00",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "[92, 53, 41, 18, 7]",
+        "got_tail": "   18 is the next.\n    -   7 is the smallest.\n\n    Ordered list: `92, 53, 41, 18, 7`.\n\nFINAL_ANSWER: [92, 53, 41, 18, 7]"
+      },
+      {
+        "id": "logic_01",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "144",
+        "got_tail": "+ F(9) = 55 + 34 = 89$\n12. $F(12) = F(11) + F(10) = 89 + 55 = 144$\n\nThe 12th Fibonacci number is 144.\n\nFINAL_ANSWER: 144"
+      },
+      {
+        "id": "logic_02",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "F5",
+        "got_tail": "the output:**\n    The requirement is uppercase hexadecimal without the `0x` prefix.\n    Result: **F5**\n\nFINAL_ANSWER: F5"
+      },
+      {
+        "id": "logic_03",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "16",
+        "got_tail": "\n    *   Number of leaf nodes = $2^H$\n    *   Given $H = 4$:\n    *   Number of leaf nodes = $2^4 = 16$\n\nFINAL_ANSWER: 16"
+      },
+      {
+        "id": "logic_04",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "True",
+        "got_tail": "on becomes: `True or False`\n\n3.  **Evaluate the `or` operation**:\n    *   `True or False` is `True`.\n\nFINAL_ANSWER: True"
+      },
+      {
+        "id": "logic_05",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "7",
+        "got_tail": "1, 43, 47.\n\nCounting them:\n1.  23\n2.  29\n3.  31\n4.  37\n5.  41\n6.  43\n7.  47\n\nThere are 7 prime numbers.\n\nFINAL_ANSWER: 7"
+      },
+      {
+        "id": "logic_06",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "28000",
+        "got_tail": "= 28 \\text{ KiB/token} \\times 1000 \\text{ tokens} $$\n$$ \\text{Total Memory} = 28,000 \\text{ KiB} $$\n\nFINAL_ANSWER: 28000"
+      },
+      {
+        "id": "logic_07",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "64",
+        "got_tail": " \\times 60)$$\n$$1024 - 1020 = 4$$\n\nSo, $1024 \\% 17 = 4$.\n\n**Step 3: Add the results**\n\n$$60 + 4 = 64$$\n\nFINAL_ANSWER: 64"
+      },
+      {
+        "id": "logic_08",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "18",
+        "got_tail": " and $3^2$.\n    $$\\text{GCD} = 2^1 \\times 3^2 = 2 \\times 9 = 18$$\n\nBoth methods yield the same result.\n\nFINAL_ANSWER: 18"
+      },
+      {
+        "id": "logic_09",
+        "category": "logic",
+        "ok": true,
+        "pass": false,
+        "expected": "EVITALUCEPS",
+        "got_tail": "FINAL_ANSWER: EVITALECUPS"
+      },
+      {
+        "id": "logic_10",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "16",
+        "got_tail": "for $t$.**\n$$ t = \\frac{48}{3} $$\n$$ t = 16 $$\n\nSo, 3 workers will take 16 hours to complete the task.\n\nFINAL_ANSWER: 16"
+      },
+      {
+        "id": "logic_11",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "2",
+        "got_tail": " 35$$\n    $$35 = 3 \\times 11 + 2 \\implies 35 \\equiv 2 \\pmod{11}$$\n\nBoth methods yield a remainder of 2.\n\nFINAL_ANSWER: 2"
+      },
+      {
+        "id": "logic_12",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "36",
+        "got_tail": "ination $\\binom{9}{2}$:\n\n$$ \\binom{9}{2} = \\frac{9!}{2!(9-2)!} = \\frac{9 \\times 8}{2 \\times 1} = 36 $$\n\nFINAL_ANSWER: 36"
+      },
+      {
+        "id": "logic_13",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "225",
+        "got_tail": "rac{15}{2}(30) $$\n$$ S_{15} = 15 \\times 15 $$\n$$ S_{15} = 225 $$\n\nBoth methods yield the same result.\n\nFINAL_ANSWER: 225"
+      },
+      {
+        "id": "logic_14",
+        "category": "logic",
+        "ok": true,
+        "pass": true,
+        "expected": "23",
+        "got_tail": "g this implicit leading 1.\n\nTherefore, the number of explicit bits stored in the fraction field is 23.\n\nFINAL_ANSWER: 23"
+      }
+    ]
+  }
+}

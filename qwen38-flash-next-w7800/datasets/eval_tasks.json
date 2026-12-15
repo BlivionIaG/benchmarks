@@ -1,0 +1,362 @@
+[
+  {
+    "id": "math_00",
+    "category": "math",
+    "prompt": "Compute (142 * 14) + 27. End your answer with 'FINAL_ANSWER: <number>'.",
+    "answer": "2015"
+  },
+  {
+    "id": "math_01",
+    "category": "math",
+    "prompt": "A warehouse has 38 crates with 39 widgets each, and ships 16 packs of 3 widgets. How many widgets remain? End with 'FINAL_ANSWER: <number>'.",
+    "answer": "1434"
+  },
+  {
+    "id": "math_02",
+    "category": "math",
+    "prompt": "Compute (42 + 80) * 40. End your answer with 'FINAL_ANSWER: <number>'.",
+    "answer": "4880"
+  },
+  {
+    "id": "math_03",
+    "category": "math",
+    "prompt": "Compute (69 * 60) + 16. End your answer with 'FINAL_ANSWER: <number>'.",
+    "answer": "4156"
+  },
+  {
+    "id": "math_04",
+    "category": "math",
+    "prompt": "A warehouse has 158 crates with 95 widgets each, and ships 26 packs of 3 widgets. How many widgets remain? End with 'FINAL_ANSWER: <number>'.",
+    "answer": "14932"
+  },
+  {
+    "id": "math_05",
+    "category": "math",
+    "prompt": "Compute (22 + 60) * 45. End your answer with 'FINAL_ANSWER: <number>'.",
+    "answer": "3690"
+  },
+  {
+    "id": "math_06",
+    "category": "math",
+    "prompt": "Compute (36 * 88) + 28. End your answer with 'FINAL_ANSWER: <number>'.",
+    "answer": "3196"
+  },
+  {
+    "id": "math_07",
+    "category": "math",
+    "prompt": "A warehouse has 63 crates with 61 widgets each, and ships 42 packs of 3 widgets. How many widgets remain? End with 'FINAL_ANSWER: <number>'.",
+    "answer": "3717"
+  },
+  {
+    "id": "math_08",
+    "category": "math",
+    "prompt": "Compute (19 + 72) * 37. End your answer with 'FINAL_ANSWER: <number>'.",
+    "answer": "3367"
+  },
+  {
+    "id": "math_09",
+    "category": "math",
+    "prompt": "Compute (158 * 64) + 17. End your answer with 'FINAL_ANSWER: <number>'.",
+    "answer": "10129"
+  },
+  {
+    "id": "math_10",
+    "category": "math",
+    "prompt": "A warehouse has 17 crates with 85 widgets each, and ships 23 packs of 3 widgets. How many widgets remain? End with 'FINAL_ANSWER: <number>'.",
+    "answer": "1376"
+  },
+  {
+    "id": "math_11",
+    "category": "math",
+    "prompt": "Compute (85 + 33) * 36. End your answer with 'FINAL_ANSWER: <number>'.",
+    "answer": "4248"
+  },
+  {
+    "id": "math_12",
+    "category": "math",
+    "prompt": "Compute (28 * 86) + 17. End your answer with 'FINAL_ANSWER: <number>'.",
+    "answer": "2425"
+  },
+  {
+    "id": "math_13",
+    "category": "math",
+    "prompt": "A warehouse has 37 crates with 15 widgets each, and ships 21 packs of 3 widgets. How many widgets remain? End with 'FINAL_ANSWER: <number>'.",
+    "answer": "492"
+  },
+  {
+    "id": "math_14",
+    "category": "math",
+    "prompt": "Compute (164 + 88) * 17. End your answer with 'FINAL_ANSWER: <number>'.",
+    "answer": "4284"
+  },
+  {
+    "id": "math_15",
+    "category": "math",
+    "prompt": "Compute (116 * 38) + 43. End your answer with 'FINAL_ANSWER: <number>'.",
+    "answer": "4451"
+  },
+  {
+    "id": "math_16",
+    "category": "math",
+    "prompt": "A warehouse has 155 crates with 41 widgets each, and ships 13 packs of 3 widgets. How many widgets remain? End with 'FINAL_ANSWER: <number>'.",
+    "answer": "6316"
+  },
+  {
+    "id": "math_17",
+    "category": "math",
+    "prompt": "Compute (20 + 21) * 8. End your answer with 'FINAL_ANSWER: <number>'.",
+    "answer": "328"
+  },
+  {
+    "id": "math_18",
+    "category": "math",
+    "prompt": "Compute (132 * 43) + 19. End your answer with 'FINAL_ANSWER: <number>'.",
+    "answer": "5695"
+  },
+  {
+    "id": "math_19",
+    "category": "math",
+    "prompt": "A warehouse has 140 crates with 95 widgets each, and ships 22 packs of 3 widgets. How many widgets remain? End with 'FINAL_ANSWER: <number>'.",
+    "answer": "13234"
+  },
+  {
+    "id": "math_20",
+    "category": "math",
+    "prompt": "Compute (174 + 75) * 15. End your answer with 'FINAL_ANSWER: <number>'.",
+    "answer": "3735"
+  },
+  {
+    "id": "math_21",
+    "category": "math",
+    "prompt": "Compute (17 * 42) + 27. End your answer with 'FINAL_ANSWER: <number>'.",
+    "answer": "741"
+  },
+  {
+    "id": "math_22",
+    "category": "math",
+    "prompt": "A warehouse has 63 crates with 78 widgets each, and ships 26 packs of 3 widgets. How many widgets remain? End with 'FINAL_ANSWER: <number>'.",
+    "answer": "4836"
+  },
+  {
+    "id": "math_23",
+    "category": "math",
+    "prompt": "Compute (64 + 43) * 48. End your answer with 'FINAL_ANSWER: <number>'.",
+    "answer": "5136"
+  },
+  {
+    "id": "math_24",
+    "category": "math",
+    "prompt": "Compute (48 * 17) + 48. End your answer with 'FINAL_ANSWER: <number>'.",
+    "answer": "864"
+  },
+  {
+    "id": "code_00",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 11\nfor step in range(4):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "1033"
+  },
+  {
+    "id": "code_01",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 7\nfor step in range(9):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "109694"
+  },
+  {
+    "id": "code_02",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 12\nfor step in range(8):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "81032"
+  },
+  {
+    "id": "code_03",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 12\nfor step in range(5):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "3001"
+  },
+  {
+    "id": "code_04",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 12\nfor step in range(4):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "1002"
+  },
+  {
+    "id": "code_05",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 9\nfor step in range(6):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "6960"
+  },
+  {
+    "id": "code_06",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 15\nfor step in range(9):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "267158"
+  },
+  {
+    "id": "code_07",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 15\nfor step in range(8):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "89051"
+  },
+  {
+    "id": "code_08",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 12\nfor step in range(8):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "81032"
+  },
+  {
+    "id": "code_09",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 11\nfor step in range(8):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "83719"
+  },
+  {
+    "id": "code_10",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 5\nfor step in range(4):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "275"
+  },
+  {
+    "id": "code_11",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 6\nfor step in range(5):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "1883"
+  },
+  {
+    "id": "code_12",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 5\nfor step in range(7):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "7473"
+  },
+  {
+    "id": "code_13",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 6\nfor step in range(8):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "50898"
+  },
+  {
+    "id": "code_14",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 11\nfor step in range(5):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "3100"
+  },
+  {
+    "id": "code_15",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 8\nfor step in range(6):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "7271"
+  },
+  {
+    "id": "code_16",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 5\nfor step in range(5):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "830"
+  },
+  {
+    "id": "code_17",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 14\nfor step in range(5):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "3827"
+  },
+  {
+    "id": "code_18",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 2\nfor step in range(7):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "914"
+  },
+  {
+    "id": "code_19",
+    "category": "code",
+    "prompt": "Execute this Python snippet mentally and give the exact final integer value of `val`.\n```python\nval = 3\nfor step in range(8):\n    val = (val * 3 + (step % 4)) ^ 7\n```\nEnd with 'FINAL_ANSWER: <number>'.",
+    "answer": "31231"
+  },
+  {
+    "id": "logic_00",
+    "category": "logic",
+    "prompt": "Sort the integers [41, 7, 92, 18, 7, 53] in strictly descending order (deduplicated). End with 'FINAL_ANSWER: [..]'.",
+    "answer": "[92, 53, 41, 18, 7]"
+  },
+  {
+    "id": "logic_01",
+    "category": "logic",
+    "prompt": "What is the 12th Fibonacci number starting with F(1)=1, F(2)=1? End with 'FINAL_ANSWER: <number>'.",
+    "answer": "144"
+  },
+  {
+    "id": "logic_02",
+    "category": "logic",
+    "prompt": "Convert decimal 245 to uppercase hexadecimal without 0x prefix. End with 'FINAL_ANSWER: <hex>'.",
+    "answer": "F5"
+  },
+  {
+    "id": "logic_03",
+    "category": "logic",
+    "prompt": "In a binary tree of height 4 (root at height 0), what is the maximum number of leaf nodes? End with 'FINAL_ANSWER: <number>'.",
+    "answer": "16"
+  },
+  {
+    "id": "logic_04",
+    "category": "logic",
+    "prompt": "Evaluate boolean expression: (True and not False) or (False and True). Answer True or False after 'FINAL_ANSWER: '.",
+    "answer": "True"
+  },
+  {
+    "id": "logic_05",
+    "category": "logic",
+    "prompt": "How many prime numbers lie strictly between 20 and 50? End with 'FINAL_ANSWER: <number>'.",
+    "answer": "7"
+  },
+  {
+    "id": "logic_06",
+    "category": "logic",
+    "prompt": "If a KV block holds 28 KiB per token and 1000 tokens are active, how many KiB is that? End with 'FINAL_ANSWER: <number>'.",
+    "answer": "28000"
+  },
+  {
+    "id": "logic_07",
+    "category": "logic",
+    "prompt": "Compute 1024 // 17 + (1024 % 17). End with 'FINAL_ANSWER: <number>'.",
+    "answer": "64"
+  },
+  {
+    "id": "logic_08",
+    "category": "logic",
+    "prompt": "What is the GCD of 252 and 198? End with 'FINAL_ANSWER: <number>'.",
+    "answer": "18"
+  },
+  {
+    "id": "logic_09",
+    "category": "logic",
+    "prompt": "Reverse the word 'SPECULATIVE' and give only uppercase letters after 'FINAL_ANSWER: '.",
+    "answer": "EVITALUCEPS"
+  },
+  {
+    "id": "logic_10",
+    "category": "logic",
+    "prompt": "If 8 workers take 6 hours at constant rate, how many hours do 3 workers take? End with 'FINAL_ANSWER: <number>'.",
+    "answer": "16"
+  },
+  {
+    "id": "logic_11",
+    "category": "logic",
+    "prompt": "Find the remainder when 7^3 is divided by 11. End with 'FINAL_ANSWER: <number>'.",
+    "answer": "2"
+  },
+  {
+    "id": "logic_12",
+    "category": "logic",
+    "prompt": "How many edges does a complete undirected graph K_9 have? End with 'FINAL_ANSWER: <number>'.",
+    "answer": "36"
+  },
+  {
+    "id": "logic_13",
+    "category": "logic",
+    "prompt": "Sum the first 15 positive odd integers. End with 'FINAL_ANSWER: <number>'.",
+    "answer": "225"
+  },
+  {
+    "id": "logic_14",
+    "category": "logic",
+    "prompt": "In IEEE-754 binary32 (float32), how many explicit fraction/mantissa bits exist (not counting implicit leading 1)? End with 'FINAL_ANSWER: <number>'.",
+    "answer": "23"
+  }
+]

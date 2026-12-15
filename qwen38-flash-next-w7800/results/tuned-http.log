@@ -1,0 +1,27 @@
+[perf] code_T0.0_c1: agg_dec=82.52 tok/s, stream=82.52, ttft=405.14 ms, itl_p95=33.35 ms
+[perf] code_T0.0_c2: agg_dec=80.04 tok/s, stream=84.85, ttft=1864.54 ms, itl_p95=34.2 ms
+[perf] code_T0.0_c4: agg_dec=82.46 tok/s, stream=90.92, ttft=5046.1 ms, itl_p95=34.69 ms
+[perf] code_T0.7_c1: agg_dec=75.39 tok/s, stream=75.39, ttft=124.08 ms, itl_p95=34.07 ms
+[perf] code_T0.7_c2: agg_dec=78.4 tok/s, stream=80.08, ttft=1902.62 ms, itl_p95=34.08 ms
+[perf] code_T0.7_c4: agg_dec=78.79 tok/s, stream=88.24, ttft=5407.74 ms, itl_p95=35.08 ms
+[perf] chat_T0.0_c1: agg_dec=83.76 tok/s, stream=83.76, ttft=463.84 ms, itl_p95=34.24 ms
+[perf] chat_T0.0_c2: agg_dec=78.73 tok/s, stream=84.99, ttft=1840.37 ms, itl_p95=33.74 ms
+[perf] chat_T0.0_c4: agg_dec=74.25 tok/s, stream=81.5, ttft=5007.35 ms, itl_p95=33.86 ms
+[perf] chat_T0.7_c1: agg_dec=79.95 tok/s, stream=79.95, ttft=125.3 ms, itl_p95=34.02 ms
+[perf] chat_T0.7_c2: agg_dec=77.54 tok/s, stream=80.73, ttft=1828.84 ms, itl_p95=33.85 ms
+[perf] chat_T0.7_c4: agg_dec=70.4 tok/s, stream=76.84, ttft=5435.32 ms, itl_p95=34.04 ms
+[cold] 2048: prompt=2059, ttft=1957.01 ms, prefill=1052.2 tok/s
+[cold] 8192: prompt=8203, ttft=4229.06 ms, prefill=1939.8 tok/s
+[cold] 32768: prompt=32780, ttft=15831.03 ms, prefill=2070.8 tok/s
+[cold] 65536: prompt=65547, ttft=31518.14 ms, prefill=2079.7 tok/s
+[cold] 131072: prompt=131084, ttft=64738.23 ms, prefill=2024.9 tok/s
+[agentic] c=1: wall=27.96s cold_t1=6546.3ms cached_t2_6=2806.2ms hit=79.5% peak_ram=197817MiB
+[agentic] c=2: wall=47.57s cold_t1=3571.3ms cached_t2_6=4920.0ms hit=79.5% peak_ram=198420MiB
+[agentic] c=4: wall=91.3s cold_t1=4937.7ms cached_t2_6=8786.3ms hit=81.1% peak_ram=198552MiB
+[vision c=1] vis_512: ok=True ptoks=295 ttft=175.9ms dec=95.16 score=3/4
+[vision c=1] vis_1024: ok=True ptoks=1070 ttft=114.0ms dec=95.34 score=3/3
+[vision c=1] vis_1080p: ok=True ptoks=2074 ttft=224.7ms dec=93.45 score=4/4
+[vision c=1] vis_multi4: ok=True ptoks=4139 ttft=255.4ms dec=102.89 score=4/4
+[vision c=4] ok=4/4 wall=3.59s ttft=1450.0ms agg_dec=85.93
+[tasks] 44/60 (73.33%) {'math': {'passed': 25, 'total': 25, 'pct': 100.0}, 'code': {'passed': 5, 'total': 20, 'pct': 25.0}, 'logic': {'passed': 14, 'total': 15, 'pct': 93.3}}
+Wrote results/tuned-http.json

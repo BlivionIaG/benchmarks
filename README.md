@@ -6,14 +6,15 @@ Each benchmark ships with the scripts, frozen datasets, and raw JSON results beh
 
 ## Latest
 
-**[DeepSeek-V4.1-Flash TrellisMX 2.35 bpw on Two DGX Sparks with FLARE TP2](deepseek-v41-flash-flare-spark-tp2/REPORT.md)** · 2026-12-14
+**[Qwen3.8-Flash-Next UD-Q4_K_XL on one W7800 48GB with Strata RDNA3](qwen38-flash-next-w7800/REPORT.md)** · 2026-12-14
 
-[![DeepSeek-V4.1-Flash TrellisMX 2.35 bpw on 2x DGX Spark: 54.2 tok/s BetterBench combined decode, 125.0 tok/s at c=8, 150.3 tok/s at c=16](deepseek-v41-flash-flare-spark-tp2/charts/headline.png)](deepseek-v41-flash-flare-spark-tp2/REPORT.md)
+[![Qwen3.8-Flash-Next UD-Q4_K_XL on 1x Radeon Pro W7800 48GB: 83.8 tok/s decode at c=1, 74.2 tok/s at c=4, 2,071 tok/s prefill at 32K, 262,144-token window](qwen38-flash-next-w7800/charts/headline.png)](qwen38-flash-next-w7800/REPORT.md)
 
 ## All benchmarks
 
 | Date | Model | Hardware | Engines | Headline | Report |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-14 | `Qwen3.8-Flash-Next` UD-Q4_K_XL | 1× Radeon Pro W7800 48GB (gfx1100) | Strata RDNA3 (single GPU, MTP-4), BetterBench pending | 83.8 tok/s decode c=1 and 74.2 tok/s at c=4; 2,071 tok/s prefill at 32K; 259,966-token prompt accepted; tasks 44/60 | [Read](qwen38-flash-next-w7800/REPORT.md) |
 | 2026-12-14 | `DeepSeek-V4.1-Flash-1017` LIL TrellisMX 2.35 bpw | 2× NVIDIA DGX Spark (`GB10`, 128 GiB, dual-200GbE CX-7 RoCE), `TP=2` | FLARE SM121 (`PR #406` + `PR #497`), BetterBench 0.6.1, SpecBench, LIL Bench 1.7.1 | 58.3 tok/s SpecBench N=7 adaptive (+11.4%); 260.0 tok/s LIL sustained c=16 @ 128K (+15.1%); 6,411 tok/s 128K prefill; 945K cold prefill 5,539 tok/s (7/7 needle) | [Read](deepseek-v41-flash-flare-spark-tp2/REPORT.md) |
 | 2026-12-06 | `Qwen4-35B-A3B` HI2 v5.0 4 bpw | 1, 2 and 4× Radeon Pro V620 (gfx1030, 32 GB), ROCm 7.14 | vllm-rdna `rdna_extras` `6f64da6d99`, BetterBench 0.6.1 | TP=4 155.5 tok/s at c=1 and 459.0 tok/s at c=8 (2.78× TP=1); 47K prefill 4,300 tok/s; Launch80 verification pending | [Read](qwen4-35b-a3b-hi2-v620/REPORT.md) |
 | 2026-12-05 | `Qwen4-35B-A3B` (`oQ8e` / `FP8`) | Apple M5 Ultra (256 GiB, Metal 4) vs 1× DGX Spark (`GB10`, 121.6 GiB, CUDA 13.0) | TensorFold `v1.3.8`, oMLX `v0.8.5`, SGLang `PR #55182` | M5U oMLX MTP 222.9 tok/s at c=1 (N=2), Plain 386.7 tok/s at c=8 and 9,686 tok/s prefill at 28K; Spark TF DFlash2 73.4 tok/s, SGLang DFlash2 96.3 tok/s on LiveCodeBench | [Read](qwen4-35b-a3b-spark-vs-m5u/REPORT.md) |
