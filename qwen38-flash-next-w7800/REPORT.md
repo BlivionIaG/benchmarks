@@ -6,7 +6,7 @@
 
 [![headline](charts/headline.png)](charts/headline.png)
 
-- 83.8 tok/s decode at c=1 on 1K prompts, ITL p95 34 ms throughout; BetterBench 0.6.1 weighted combined decode 76.9 tok/s.
+- 83.8 tok/s decode at c=1 on 1K prompts. ITL p95 stays at 34-35 ms in every cell. BetterBench weighted decode 76.9 tok/s.
 - Cold prefill holds 2,071 tok/s at 32K and 2,025 tok/s at 128K, so a 128K prompt reaches first token in 64.7 s.
 - 259,966-token prompt accepted at c=1, and 8 x 47,973 tokens accepted concurrently, every cell clean.
 - Task suite 44/60. Every c>1 row queues behind one decode slot; four slots were tested and do not fit this card.
@@ -25,7 +25,7 @@
 
 ## 1. Bottom line
 
-One 48GB RDNA3 card serves a 176.9B-parameter MoE model at 68 to 89 tok/s decode, weighted across BetterBench's eight categories at 76.9 tok/s, with a 128K prompt inside the 34 ms ITL band that interactive use needs. Prefill is the constraint, not decode: 2,071 tok/s at 32K and 2,025 tok/s at 128K put a 32K agentic session at 15.8 s to first token and a 128K one at 64.7 s. Aggregate throughput does not rise with concurrency, and that is a memory-budget fact on this card: no batching was enabled in the matrix, and the four-slot configurations that were then tested collapse because each slot needs its own session and verify VRAM.
+One 48GB RDNA3 card runs a 176.9B-parameter MoE model at 68 to 89 tok/s decode, or 76.9 tok/s weighted across BetterBench's eight categories. Latency holds: ITL p95 stays inside 33.4 to 35.1 ms in every measured cell. Prefill is the constraint, not decode. At 2,071 tok/s a 32K prompt reaches first token in 15.8 s, and at 2,025 tok/s a 128K prompt takes 64.7 s. Aggregate throughput does not rise with concurrency because each extra request queues behind one decode slot; section 3 tests four slots and they collapse.
 
 | Dimension | Value | Cell |
 |---|---:|---|
@@ -97,9 +97,9 @@ Concurrency, measured with BetterBench's 48-request ladder and with bench_http's
 | 4 | 68.7 | 48/48 | 280.3 |
 | 8 | 68.1 | 48/48 | 285.5 |
 
-A flat curve at this shape is diagnostic: the engine was started without `--batch`/`--slots` (server `--parallel` unset), so one decode slot serves all requests and the rest queue. The 74.2 tok/s "c=4 aggregate" row in the matrix is therefore the same single slot under load, not four streams sharing the card.
+The curve is flat because the engine ran one decode slot: server `--parallel` was unset, so all extra requests queue. The 74.2 tok/s c=4 row is that one slot under load, not four streams sharing the card.
 
-Four slots were then tested directly, twice, and they do not fit this card. With `--parallel 4 --batch-mtp` and full KV residency the engine ran out of VRAM at load (330 MiB free) and collapsed at c=4. With `--kv-grow`, which allocates K/V only for the cells requests reach, the c=4 cells still collapse:
+Four slots were tested twice and do not fit. With `--parallel 4 --batch-mtp` and full KV residency the engine loaded with 330 MiB of VRAM to spare and collapsed at c=4. With `--kv-grow`, which allocates K/V only for the cells a request reaches, c=4 still collapses:
 
 | Cell, grow mode | Aggregate tok/s | Per stream | TTFT |
 |---|---:|---:|---:|
@@ -108,7 +108,7 @@ Four slots were then tested directly, twice, and they do not fit this card. With
 
 ![one slot versus four slots](charts/batching_slots.png)
 
-The mechanism is in the engine's own flags: each batch slot keeps "VRAM like the main one" and `--batch-mtp` needs VRAM per slot for its verify window, while a 262,144-cell context with `--kv-resident` at the maximum is explicitly not streamed. Grow mode moves the K/V cost to request time, and two of its c=1 cells show the bill: 22.1 s and 22.0 s TTFT where the single-slot engine answers in 0.5 s. Two slots do batch honestly (per-stream halves, aggregate holds at about 70 tok/s), but that is latency isolation, not more throughput. One slot stays the right serving shape for this card, and the flat curve above is a memory-budget fact rather than a configuration oversight.
+The engine's own flags explain it. Each batch slot keeps "VRAM like the main one", `--batch-mtp` needs verify VRAM per slot, and a 262,144-cell window with `--kv-resident` at the maximum is not streamed. Grow mode pays at request time instead: two of its c=1 cells show 22.1 s and 22.0 s TTFT where one slot answers in 0.5 s. Two slots batch properly at half the per-stream rate with no aggregate gain, which is latency isolation, not more throughput. This card serves one slot.
 
 ## 4. Cold prefill scaling
 
@@ -150,7 +150,7 @@ Every row below is from `results/tuned-maxctx.json`, one probe per row, no error
 | 8 | 32,768 | 32,733 | 261,864 | 125.4 | 2,088 |
 | 8 | 48,000 | 47,973 | 383,784 | 182.5 | 2,103 |
 
-Two readings matter here. The single-request window is effectively the whole 262,144-token cache: 259,966 tokens is 99.2 % of it. And throughput at 384K prompt tokens in flight is the same as at 131K, which is the single-slot signature again, since the prompts are prefilled one at a time behind the same port. RAM stayed flat at 153 to 162 GiB used across all seven probes.
+The single-request window is effectively the whole cache: 259,966 of 262,144 tokens, or 99.2 %. Aggregate prefill holds near 2,050 tok/s whether 131K or 384K prompt tokens are in flight, because the prompts are prefilled one at a time behind one port. RAM stayed flat at 153 to 162 GiB used across all seven probes.
 
 ## 6. Agentic multi-turn sessions
 
@@ -162,7 +162,7 @@ Six turns of a growing conversation per request, prefix cache on, temperature 0.
 | 2 | 47.6 | 3,571 | 50 % | 32.9 |
 | 4 | 91.3 | 4,938 | 50 % | 32.2 |
 
-Turn 1 is a cold prefill of the system and task text; later turns reuse the prefix, which is why per-request decode falls as four sessions share the card.
+Turn 1 is a cold prefill of the system and task text; later turns reuse the prefix. Aggregate decode drops from 90.8 tok/s at c=1 to 32.9 at c=2 because one slot serves both sessions and each turn prefills its new text before decoding.
 
 ![agentic sessions](charts/agentic_sessions.png)
 
@@ -176,7 +176,7 @@ Turn 1 is a cold prefill of the system and task text; later turns reuse the pref
 | Tasks, code | 5/20 |
 | Tasks, total | 44/60 |
 
-Code tasks reason inside the thinking channel and several exhaust the 1,536-token budget before emitting an answer, so the code score understates arithmetic ability and should not be read as a coding benchmark.
+Code tasks reason inside the thinking channel and several exhaust the 1,536-token budget before emitting an answer, so the code score understates coding ability and should not be read as a coding benchmark.
 
 ## 8. Not measured in this entry
 

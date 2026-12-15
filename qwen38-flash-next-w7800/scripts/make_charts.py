@@ -10,7 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import patches
-from matplotlib.ticker import FuncFormatter
+from matplotlib.ticker import FuncFormatter, NullLocator
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
@@ -132,6 +132,8 @@ def headline():
                     a2.annotate(f"{v:,.0f}", (s, v), ha="center", va="bottom",
                                 fontsize=7.5, color=INK, xytext=(0, 5), textcoords="offset points")
         a2.set_xscale("log")
+        a2.xaxis.set_minor_locator(NullLocator())
+        a2.set_xlim(sizes[0] * 0.78, sizes[-1] * 1.3)
         a2.set_xlabel("prompt tokens (log)")
         a2.set_ylabel("cold prefill (tok/s)")
         a2.set_title("Cold prefill, single request")
