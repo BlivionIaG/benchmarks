@@ -8,7 +8,7 @@ Each benchmark ships with the scripts, frozen datasets, and raw JSON results beh
 
 **[Qwen3.8-Flash-Next UD-Q4_K_XL on one W7800 48GB with Strata RDNA3](qwen38-flash-next-w7800/REPORT.md)** · 2026-12-14
 
-[![Qwen3.8-Flash-Next UD-Q4_K_XL on 1x Radeon Pro W7800 48GB: 83.8 tok/s decode at c=1, BetterBench weighted 76.9 tok/s, 2,071 tok/s prefill at 32K, 259,966-token prompt accepted](qwen38-flash-next-w7800/charts/headline.png)](qwen38-flash-next-w7800/REPORT.md)
+[![Qwen3.8-Flash-Next UD-Q4_K_XL on 1x Radeon Pro W7800 48GB: 83.8 tok/s decode at c=1, BetterBench weighted 76.9 tok/s, 2,071 tok/s prefill at 32K, 259,966-token prompt accepted](qwen38-flash-next-w7800/charts/headline_w7800.png)](qwen38-flash-next-w7800/REPORT.md)
 
 ## All benchmarks
 

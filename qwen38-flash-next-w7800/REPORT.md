@@ -4,7 +4,7 @@
 
 ## TL;DR
 
-[![headline](charts/headline.png)](charts/headline.png)
+[![headline](charts/headline_w7800.png)](charts/headline_w7800.png)
 
 - 83.8 tok/s decode at c=1 on 1K prompts. ITL p95 stays at 34-35 ms in every cell. BetterBench weighted decode 76.9 tok/s.
 - Cold prefill holds 2,071 tok/s at 32K and 2,025 tok/s at 128K, so a 128K prompt reaches first token in 64.7 s.
@@ -71,7 +71,7 @@ One 48GB RDNA3 card runs a 176.9B-parameter MoE model at 68 to 89 tok/s decode, 
 | code T0.7 c=2 | 78.4 | 80.1 | 1,903 | 34.1 |
 | code T0.7 c=4 | 78.8 | 88.2 | 5,408 | 35.1 |
 
-![decode by concurrency](charts/decode_throughput_concurrency.png)
+![decode by concurrency](charts/decode_vs_concurrency.png)
 
 The table above is the salted-prompt matrix. BetterBench 0.6.1, 3 warmup plus 20 measured runs per category, reproduces the order of magnitude and adds the categories the matrix does not cover:
 

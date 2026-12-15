@@ -112,7 +112,8 @@ def headline():
     a1.set_xlabel("concurrent streams")
     a1.set_ylabel("aggregate decode (tok/s)")
     a1.set_title("Decode throughput, 256-token replies")
-    a1.legend(frameon=False, ncol=2, loc="upper right")
+    if len(arms) > 1:
+        a1.legend(frameon=False, ncol=2, loc="upper right")
     zero(a1)
 
     d = http_arm(arms[0])
@@ -142,7 +143,7 @@ def headline():
         zero(a2)
     fig.suptitle("Qwen3.8-Flash-Next UD-Q4_K_XL on 1x Radeon PRO W7800 48 GB (Strata, gfx1100)",
                  fontweight="semibold", color=INK, x=0.012, ha="left")
-    save(fig, "headline.png")
+    save(fig, "headline_w7800.png")
 
 
 def decode_chart():
@@ -194,7 +195,7 @@ def decode_chart():
     ax.set_title("Decode throughput versus concurrency")
     ax.legend(frameon=False, ncol=3, loc="lower left")
     zero(ax)
-    save(fig, "decode_throughput_concurrency.png")
+    save(fig, "decode_vs_concurrency.png")
 
 
 def prefill_chart():
@@ -221,7 +222,9 @@ def prefill_chart():
     ax.set_xlabel("prompt tokens")
     ax.set_ylabel("prefill (tok/s)")
     ax.set_title("Cold prefill scaling, single request")
-    ax.legend(frameon=False, ncol=3, loc="lower right")
+    if len(arms) > 1:
+        ax.legend(handles=[patches.Patch(facecolor=COLOR[a], edgecolor="white", label=LABEL[a]) for a in arms],
+                  frameon=False, ncol=3, loc="lower right")
     zero(ax)
     save(fig, "cold_prefill_scaling.png")
 
@@ -245,14 +248,15 @@ def batching_chart():
             vals.append((k or {}).get("agg_decode_tps_med") or 0)
         xs = [c + (i - 0.5) * w for c in concs]
         bars = ax.bar(xs, vals, width=w, color=col, label=name, edgecolor="white", linewidth=0.8)
-        label_bars(ax, bars, vals, fmt="{:,.2f}" if min(vals) < 5 else "{:,.1f}")
+        label_bars(ax, bars, vals, fs=8.5, fmt="{:,.1f}")
     ax.set_xticks(concs)
     ax.set_xticklabels([f"c={c}" for c in concs])
     ax.set_xlabel("concurrent streams")
     ax.set_ylabel("aggregate decode (tok/s)")
     ax.set_title("Four decode slots do not fit this card (T0.0, chat/code mix)")
-    ax.annotate("23 s TTFT", xy=(4.17, 2), xytext=(3.35, 26), fontsize=8.5, color="#B91C1C",
-                arrowprops={"arrowstyle": "->", "color": "#B91C1C", "linewidth": 1.1})
+    ax.set_xlim(0.55, 5.25)
+    ax.annotate("0.43 tok/s\n23 s TTFT", xy=(4.62, 6.5), fontsize=8.5, color="#B91C1C",
+                ha="left", va="bottom", linespacing=1.5)
     ax.legend(frameon=False, loc="upper right")
     zero(ax)
     save(fig, "batching_slots.png")
@@ -309,11 +313,11 @@ def agentic_chart():
     axes[0].set_xlabel("conversation turn")
     axes[0].set_ylabel("aggregate decode (tok/s)")
     axes[0].set_title("Decode rate through an agentic conversation")
-    axes[0].legend(frameon=False, title="concurrency (wall)", title_fontsize=8.5)
+    axes[0].legend(frameon=False, title="concurrency (wall)", title_fontsize=8.5, loc="upper right")
     axes[1].set_xlabel("conversation turn")
     axes[1].set_ylabel("TTFT (s)")
     axes[1].set_title("Time to first token per turn (prefix cache on)")
-    axes[1].legend(frameon=False, title="concurrency", title_fontsize=8.5)
+    axes[1].legend(frameon=False, title="concurrency", title_fontsize=8.5, loc="upper left")
     for ax in axes:
         ax.set_xticks(sorted({t["turn"] for t in turns}))
         zero(ax)
