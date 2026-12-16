@@ -25,9 +25,9 @@ wrote /tmp/ds41-bench/raw/betterbench_tp2_mtp7_adaptive.json
 # BetterBench report
 
 - **endpoint**: `http://127.0.0.1:8000/v1`  ·  **model**: `deepseek-ai/DeepSeek-V4.1-Flash-1017`  ·  **host**: spark-2
-- **corpus**: v1.0  ·  **sampling**: temp 0.7  ·  **passes/cat**: 20  ·  prefix-cache: cold (nonce)  ·  **⚠️ 392 requests served from the server's prefix cache — these numbers are not cold**
-- **notes**: `engine=flare-sm121`  ·  `quant=trellismx-2.35bpw`  ·  `tp=2`  ·  `hardware=2x-dgx-spark-gb10-cx7`  ·  `engram=disk-8w`  ·  `mtp=7-adaptive`  ·  `kv_cache=16M-tokens`
-- **gpu**: nvidia ['NVIDIA GB10, 580.173.02, 2405 MHz, 58, 12.09 W']
+- **corpus**: v1.0  ·  **sampling**: temp 0.7  ·  **passes/cat**: 20  ·  prefix-cache: cold (nonce)  ·  **⚠️ 216 requests served from the server's prefix cache — these numbers are not cold**
+- **notes**: `engine=flare-sm121`  ·  `engram=disk-8w-resident-scales`  ·  `hardware=2x-dgx-spark-gb10-cx7`  ·  `kv_cache=4M-tokens`  ·  `mtp=7-adaptive`  ·  `quant=trellismx-2.35bpw`  ·  `tp=2`
+- **gpu**: nvidia ['NVIDIA GB10, 580.196.07, 2405 MHz, 59, 12.12 W']
 
 ## Single-stream (batch = 1)
 
@@ -35,18 +35,18 @@ This server packs several tokens into one stream update (speculative decoding), 
 
 | category | passes | TTFT p50 | TTFT p99 | update p50 (ms) | update p99 (ms) | tok/update | decode t/s (med) | ±IQR | CV |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| chat | 20 | 317.3 | 334.0† | 0.0 | 64.8 | 1.01 | 45.5 | 5.2 | 7.6% |
-| code | 20 | 300.0 | 312.5† | 0.0 | 67.7 | 1.00 | 55.5 | 8.5 | 14.5% |
-| file_edit | 20 | 321.2 | 328.8† | 0.0 | 67.9 | 1.02 | 62.9 | 8.0 | 9.6% |
-| json | 20 | 304.0 | 316.7† | 0.0 | 68.2 | 1.01 | 65.7 | 5.2 | 9.6% |
-| math | 20 | 281.9 | 320.1† | 0.0 | 66.3 | 1.00 | 65.8 | 12.8 | 10.7% |
-| prose | 20 | 296.5 | 313.8† | 0.0 | 64.3 | 1.00 | 44.4 | 7.3 | 10.4% |
-| reasoning | 20 | 302.7 | 315.2† | 0.0 | 65.5 | 1.00 | 45.4 | 9.5 | 14.9% |
-| summarization | 20 | 321.0 | 327.0† | 0.0 | 65.9 | 1.01 | 56.3 | 6.4 | 6.8% |
+| chat | 20 | 289.6 | 411.8† | 0.0 | 58.4 | 1.01 | 51.5 | 7.5 | 9.6% |
+| code | 20 | 274.6 | 283.5† | 0.0 | 61.7 | 1.01 | 62.4 | 10.9 | 12.2% |
+| file_edit | 20 | 295.4 | 304.4† | 0.0 | 62.5 | 1.02 | 68.4 | 8.0 | 11.9% |
+| json | 20 | 277.9 | 286.4† | 0.0 | 61.9 | 1.01 | 77.7 | 6.4 | 6.6% |
+| math | 20 | 260.4 | 292.6† | 0.0 | 60.4 | 1.00 | 75.9 | 8.9 | 7.8% |
+| prose | 20 | 274.0 | 291.9† | 0.0 | 59.0 | 1.00 | 47.8 | 8.4 | 12.4% |
+| reasoning | 20 | 276.7 | 298.8† | 0.0 | 60.7 | 1.00 | 50.2 | 11.9 | 12.0% |
+| summarization | 20 | 296.3 | 302.8† | 0.0 | 62.1 | 1.01 | 65.4 | 6.8 | 7.4% |
 
-**Combined (weighted code:0.3, reasoning:0.2, prose:0.15, json:0.15, file_edit:0.1, summarization:0.1)** — decode t/s median ≈ **54.2**, update p99 ≈ **66.7 ms**, TTFT p50 ≈ **305 ms**
+**Combined (weighted code:0.3, reasoning:0.2, prose:0.15, json:0.15, file_edit:0.1, summarization:0.1)** — decode t/s median ≈ **61.0**, update p99 ≈ **61.2 ms**, TTFT p50 ≈ **280 ms**
 
-*14 of 160 runs streamed several tokens per update (`chunk_token_mismatch`). Per-token ITL is not reported for them — see METHODOLOGY.md §chunk-token.*
+*13 of 160 runs streamed several tokens per update (`chunk_token_mismatch`). Per-token ITL is not reported for them — see METHODOLOGY.md §chunk-token.*
 
 ## Reasoning / answer split
 
@@ -54,27 +54,27 @@ A per-token rate cannot see how much of a run was spent thinking. Two configs wi
 
 | category | runs w/ split | reasoning share (est) | TTFA p50 (ms) | never reached answer |
 |---|--:|--:|--:|--:|
-| chat | 20/20 | 98% | — | 18/20 |
-| code | 20/20 | 87% | 5897.9 | 6/20 |
-| file_edit | 20/20 | 96% | 2490.7 | 11/20 |
-| json | 20/20 | 58% | 1728.8 | 5/20 |
-| math | 20/20 | 69% | 2360.3 | 5/20 |
-| prose | 20/20 | 98% | 5169.3 | 15/20 |
-| reasoning | 20/20 | 81% | 2638.5 | 11/20 |
-| summarization | 20/20 | 52% | 1578.6 | 1/20 |
+| chat | 20/20 | 100% | — | 20/20 |
+| code | 20/20 | 87% | 5553.7 | 9/20 |
+| file_edit | 20/20 | 98% | 2120.4 | 13/20 |
+| json | 20/20 | 56% | 1433.5 | 5/20 |
+| math | 20/20 | 67% | 1909.4 | 5/20 |
+| prose | 20/20 | 94% | 3331.9 | 14/20 |
+| reasoning | 20/20 | 88% | 1262.9 | 11/20 |
+| summarization | 20/20 | 59% | 1509.8 | 2/20 |
 
 *A `—` means too few runs reached an answer to say (fewer than 5, or under half the passes). Runs cut off before any answer began are counted, not folded in: crediting their output as an answer would flatter the result. Token counts are apportioned by character count, so the share is an estimate — punctuation-dense answers (json, code) are under-counted.*
 
-*Stopped at `max_tokens`: **101/160** runs (63%). On a thinking model a truncated run measures the thinking phase, not a complete answer.*
+*Stopped at `max_tokens`: **100/160** runs (62%). On a thinking model a truncated run measures the thinking phase, not a complete answer.*
 
 ## Concurrency sweep
 
 | level | ok/req | aggregate t/s | TTFT p50 | TTFT p99 | per-req decode t/s (med) |
 |--:|--:|--:|--:|--:|--:|
-| 1 | 48/48 | 52.3 | 289.1 | 571.2† | 59.2 |
-| 2 | 48/48 | 73.4 | 446.0 | 915.3† | 43.8 |
-| 4 | 48/48 | 97.9 | 601.3 | 1728.5† | 30.7 |
-| 8 | 48/48 | 125.0 | 759.6 | 4438.4† | 21.9 |
+| 1 | 48/48 | 57.8 | 276.3 | 437.9† | 65.2 |
+| 2 | 48/48 | 83.4 | 426.4 | 554.4† | 49.2 |
+| 4 | 48/48 | 110.8 | 562.0 | 1130.2† | 36.5 |
+| 8 | 48/48 | 143.2 | 747.1 | 2931.1† | 23.6 |
 
 ## Prompt processing (prefill) sweep
 
@@ -82,13 +82,16 @@ Prefill throughput = prompt tokens ÷ TTFT, at increasing input depth (tiny deco
 
 | target depth | prompt tokens (med) | TTFT p50 (ms) | PP t/s 1% low | PP t/s median | PP t/s 99% high |
 |--:|--:|--:|--:|--:|--:|
-| 2000 | 1528 | 566.6 | 1723.7† | 2687.5 | 2777.8† |
-| 8000 | 5926 | 1371.1 | 4279.0† | 4317.9 | 4368.7† |
-| 16000 | 11827 | 2489.0 | 4714.0† | 4752.3 | 4799.9† |
-| 32000 | 23563 | 4446.0 | 5273.0† | 5312.7 | 5341.2† |
-| 64000 | 47158 | 8371.0 | 5484.5† | 5632.1 | 5750.0† |
+| 2000 | 1526 | 566.2 | 2597.0† | 2653.7 | 2734.4† |
+| 8000 | 5944 | 1334.3 | 4366.5† | 4450.8 | 4580.7† |
+| 16000 | 11838 | 2336.6 | 4813.1† | 5057.4 | 5089.2† |
+| 32000 | 23579 | 4147.6 | 5575.6† | 5687.4 | 5774.5† |
+| 64000 | 47016 | 7645.1 | 6085.0† | 6143.3 | 6219.4† |
 
 ---
 *† this percentile rests on fewer samples than `n · tail ≥ 5` requires — a p99 needs 500 observations, and 20 passes give 20. Read it as "roughly the worst observed", not as a percentile. The full list is under `sample_gate` in `results.json`.*
 
 *Generated by BetterBench. See METHODOLOGY.md §sample-size.*
+
+A newer BetterBench is available: v26.12.1.1 (running 0.6.1) — https://github.com/GGZ14/BetterBench/releases
+    (silence this with --no-update-check or BETTERBENCH_NO_UPDATE_CHECK=1)

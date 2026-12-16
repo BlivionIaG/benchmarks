@@ -1,43 +1,43 @@
 {
   "text": {
-    "seconds": 0.703,
+    "seconds": 0.531,
     "text": "Paris",
     "tool_calls": null,
     "finish_reason": "stop",
     "usage": {
       "prompt_tokens": 42,
-      "completion_tokens": 19,
-      "total_tokens": 61,
+      "completion_tokens": 18,
+      "total_tokens": 60,
       "prompt_tokens_details": {
         "cached_tokens": 1
       },
       "completion_tokens_details": {
-        "reasoning_tokens": 16
+        "reasoning_tokens": 15
       }
     },
     "timings": {
       "cache_n": 1,
       "prompt_n": 41,
-      "prompt_ms": 240.604179,
-      "prompt_per_token_ms": 5.8683946097560975,
-      "prompt_per_second": 170.40435527929878,
-      "predicted_n": 19,
-      "predicted_ms": 411.233178,
-      "predicted_per_token_ms": 22.84628766666667,
-      "predicted_per_second": 43.770787385253236,
-      "draft_n": 22,
-      "draft_n_accepted": 11
+      "prompt_ms": 216.665281,
+      "prompt_per_token_ms": 5.284519048780488,
+      "prompt_per_second": 189.2319794420593,
+      "predicted_n": 18,
+      "predicted_ms": 270.209923,
+      "predicted_per_token_ms": 15.894701352941176,
+      "predicted_per_second": 62.91404775686198,
+      "draft_n": 25,
+      "draft_n_accepted": 12
     }
   },
   "vision_448_red": {
-    "seconds": 0.735,
+    "seconds": 0.809,
     "text": "Red",
     "tool_calls": null,
     "finish_reason": "stop",
     "usage": {
       "prompt_tokens": 227,
-      "completion_tokens": 17,
-      "total_tokens": 244,
+      "completion_tokens": 28,
+      "total_tokens": 255,
       "prompt_tokens_details": {
         "cached_tokens": 1,
         "multimodal_tokens": {
@@ -45,32 +45,32 @@
         }
       },
       "completion_tokens_details": {
-        "reasoning_tokens": 14
+        "reasoning_tokens": 25
       }
     },
     "timings": {
       "cache_n": 1,
       "prompt_n": 226,
-      "prompt_ms": 336.568533,
-      "prompt_per_token_ms": 1.489241296460177,
-      "prompt_per_second": 671.4828566579039,
-      "predicted_n": 17,
-      "predicted_ms": 356.559956,
-      "predicted_per_token_ms": 22.28499725,
-      "predicted_per_second": 44.87323865386611,
-      "draft_n": 18,
-      "draft_n_accepted": 10
+      "prompt_ms": 287.116338,
+      "prompt_per_token_ms": 1.270426274336283,
+      "prompt_per_second": 787.1373728652112,
+      "predicted_n": 28,
+      "predicted_ms": 483.497184,
+      "predicted_per_token_ms": 17.907303111111112,
+      "predicted_per_second": 55.84313806468829,
+      "draft_n": 45,
+      "draft_n_accepted": 19
     }
   },
   "vision_512_blue": {
-    "seconds": 0.65,
+    "seconds": 0.588,
     "text": "Blue",
     "tool_calls": null,
     "finish_reason": "stop",
     "usage": {
       "prompt_tokens": 227,
-      "completion_tokens": 23,
-      "total_tokens": 250,
+      "completion_tokens": 9,
+      "total_tokens": 236,
       "prompt_tokens_details": {
         "cached_tokens": 1,
         "multimodal_tokens": {
@@ -78,29 +78,29 @@
         }
       },
       "completion_tokens_details": {
-        "reasoning_tokens": 20
+        "reasoning_tokens": 6
       }
     },
     "timings": {
       "cache_n": 1,
       "prompt_n": 226,
-      "prompt_ms": 328.616178,
-      "prompt_per_token_ms": 1.4540538849557523,
-      "prompt_per_second": 687.7324219868445,
-      "predicted_n": 23,
-      "predicted_ms": 310.513072,
-      "predicted_per_token_ms": 14.114230545454546,
-      "predicted_per_second": 70.85047936403785,
-      "draft_n": 18,
-      "draft_n_accepted": 16
+      "prompt_ms": 280.372652,
+      "prompt_per_token_ms": 1.2405869557522125,
+      "prompt_per_second": 806.0700585019968,
+      "predicted_n": 9,
+      "predicted_ms": 268.615465,
+      "predicted_per_token_ms": 33.576933125,
+      "predicted_per_second": 29.782350766736386,
+      "draft_n": 25,
+      "draft_n_accepted": 4
     }
   },
   "tool_call": {
-    "seconds": 1.088,
+    "seconds": 0.977,
     "text": "I'll look that up for you.",
     "tool_calls": [
       {
-        "id": "call_77cfdb38e061725bcd2816f668dee4d1",
+        "id": "call_c30ef0bec5f08563f7e7174cde4517e5",
         "type": "function",
         "function": {
           "name": "get_weather",
@@ -123,14 +123,14 @@
     "timings": {
       "cache_n": 1,
       "prompt_n": 300,
-      "prompt_ms": 365.017862,
-      "prompt_per_token_ms": 1.2167262066666666,
-      "prompt_per_second": 821.8775880069124,
+      "prompt_ms": 345.487394,
+      "prompt_per_token_ms": 1.1516246466666666,
+      "prompt_per_second": 868.3384841532019,
       "predicted_n": 47,
-      "predicted_ms": 684.103336,
-      "predicted_per_token_ms": 14.871811652173914,
-      "predicted_per_second": 67.24130343957276,
-      "draft_n": 58,
+      "predicted_ms": 599.279188,
+      "predicted_per_token_ms": 13.027808434782608,
+      "predicted_per_second": 76.75888120446459,
+      "draft_n": 55,
       "draft_n_accepted": 36
     }
   }

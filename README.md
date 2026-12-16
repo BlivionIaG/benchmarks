@@ -6,16 +6,16 @@ Each benchmark ships with the scripts, frozen datasets, and raw JSON results beh
 
 ## Latest
 
-**[Qwen3.8-Flash-Next UD-Q4_K_XL on one W7800 48GB with Strata RDNA3](qwen38-flash-next-w7800/REPORT.md)** · 2026-12-14
+**[DeepSeek-V4.1-Flash 2.35 bpw on 2x DGX Spark: baseline core vs tuned FLARE TP2](deepseek-v41-flash-flare-spark-tp2/REPORT.md)** · 2026-12-16
 
-[![Qwen3.8-Flash-Next UD-Q4_K_XL on 1x Radeon Pro W7800 48GB: 83.8 tok/s decode at c=1, BetterBench weighted 76.9 tok/s, 2,071 tok/s prefill at 32K, 259,966-token prompt accepted](qwen38-flash-next-w7800/charts/headline_w7800.png)](qwen38-flash-next-w7800/REPORT.md)
+[![Tuned SM121 FLARE TP2 reaches 59.8 tok/s SpecBench and 268.9 tok/s at c=16](deepseek-v41-flash-flare-spark-tp2/charts/headline.png)](deepseek-v41-flash-flare-spark-tp2/REPORT.md)
 
 ## All benchmarks
 
 | Date | Model | Hardware | Engines | Headline | Report |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | `DeepSeek-V4.1-Flash-1017` LIL TrellisMX 2.35 bpw | 2× NVIDIA DGX Spark (`GB10`, 128 GiB, dual-200GbE CX-7 RoCE), `TP=2` | FLARE SM121 (`PR #406` + `PR #497`), BetterBench 0.6.1, SpecBench, LIL Bench 1.7.1 | 59.8 tok/s SpecBench N=7 adaptive (+14.4%); BetterBench combined 61.0; 268.9 tok/s LIL sustained c=16 @ 128K (+19.0%); 6,262 tok/s 128K prefill; 945K cold prefill 5,539 tok/s (7/7 needle, baseline core) | [Read](deepseek-v41-flash-flare-spark-tp2/REPORT.md) |
 | 2026-12-14 | `Qwen3.8-Flash-Next` UD-Q4_K_XL | 1× Radeon Pro W7800 48GB (gfx1100) | Strata RDNA3 (single GPU, MTP-4, one decode slot), BetterBench 0.6.1 | 83.8 tok/s decode c=1, BetterBench weighted 76.9; 2,071 tok/s prefill at 32K; 259,966-token prompt accepted, 8×47,973 concurrently; tasks 44/60 | [Read](qwen38-flash-next-w7800/REPORT.md) |
-| 2026-12-14 | `DeepSeek-V4.1-Flash-1017` LIL TrellisMX 2.35 bpw | 2× NVIDIA DGX Spark (`GB10`, 128 GiB, dual-200GbE CX-7 RoCE), `TP=2` | FLARE SM121 (`PR #406` + `PR #497`), BetterBench 0.6.1, SpecBench, LIL Bench 1.7.1 | 58.3 tok/s SpecBench N=7 adaptive (+11.4%); 260.0 tok/s LIL sustained c=16 @ 128K (+15.1%); 6,411 tok/s 128K prefill; 945K cold prefill 5,539 tok/s (7/7 needle) | [Read](deepseek-v41-flash-flare-spark-tp2/REPORT.md) |
 | 2026-12-06 | `Qwen4-35B-A3B` HI2 v5.0 4 bpw | 1, 2 and 4× Radeon Pro V620 (gfx1030, 32 GB), ROCm 7.14 | vllm-rdna `rdna_extras` `6f64da6d99`, BetterBench 0.6.1 | TP=4 155.5 tok/s at c=1 and 459.0 tok/s at c=8 (2.78× TP=1); 47K prefill 4,300 tok/s; Launch80 verification pending | [Read](qwen4-35b-a3b-hi2-v620/REPORT.md) |
 | 2026-12-05 | `Qwen4-35B-A3B` (`oQ8e` / `FP8`) | Apple M5 Ultra (256 GiB, Metal 4) vs 1× DGX Spark (`GB10`, 121.6 GiB, CUDA 13.0) | TensorFold `v1.3.8`, oMLX `v0.8.5`, SGLang `PR #55182` | M5U oMLX MTP 222.9 tok/s at c=1 (N=2), Plain 386.7 tok/s at c=8 and 9,686 tok/s prefill at 28K; Spark TF DFlash2 73.4 tok/s, SGLang DFlash2 96.3 tok/s on LiveCodeBench | [Read](qwen4-35b-a3b-spark-vs-m5u/REPORT.md) |
 | 2026-12-04 | `LFM3-1.7B`, `LFM3-Omni-2B`, `Inkling-2-Mini-HI2` | 1× Jetson AGX Xavier (`sm_72`, 30.4 GiB, 25W) | Stock CUDA `12.6` vs `volta-forever` `13.0` vs open `nvdriver` (`TensorFold` `v1.3.7`) | `LFM3-1.7B` 50.5 tok/s c=1 & 224.2 tok/s c=8 · `Omni-2B` 48.3 tok/s 4-img vision · `Inkling-2-Mini-HI2` 18.5 tok/s (`nvdriver` 100% SHA parity) | [Read](lfm3-inkling2-xavier/REPORT.md) |

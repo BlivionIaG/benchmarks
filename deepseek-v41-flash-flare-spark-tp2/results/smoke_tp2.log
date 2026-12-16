@@ -1,0 +1,22 @@
+{
+  "text": {
+    "seconds": 0.531,
+    "text": "Paris",
+    "finish_reason": "stop"
+  },
+  "vision_448_red": {
+    "seconds": 0.809,
+    "text": "Red",
+    "finish_reason": "stop"
+  },
+  "vision_512_blue": {
+    "seconds": 0.588,
+    "text": "Blue",
+    "finish_reason": "stop"
+  },
+  "tool_call": {
+    "seconds": 0.977,
+    "text": "I'll look that up for you.",
+    "finish_reason": "tool_calls"
+  }
+}

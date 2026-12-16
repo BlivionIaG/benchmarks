@@ -83,7 +83,7 @@ def main() -> None:
             a.base_url,
             {
                 "model": a.model,
-                "max_tokens": 128,
+                "max_tokens": 256,
                 "messages": [
                     {
                         "role": "user",

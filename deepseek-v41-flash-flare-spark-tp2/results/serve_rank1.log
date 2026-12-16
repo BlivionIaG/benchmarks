@@ -1,30 +1,120 @@
-Dec 13 19:04:37 spark-1 systemd[1]: Started spark-ds41f-flare-rank1.service - DeepSeek-V4.1-Flash-1017 LIL TrellisMX 2.35bpw SM121 FLARE TP=2 (Rank 1).
-Dec 13 19:04:37 spark-1 flare[537478]: [ PENDING  ] Verify core.  0.0s
-Dec 13 19:04:37 spark-1 flare[537478]: [    OK    ] Verify core.  3 signatures  0.0s
-Dec 13 19:04:37 spark-1 flare[537478]: [ PENDING  ] Verify stored data.  0.0s
-Dec 13 19:04:38 spark-1 flare[537478]: [    OK    ] Verify stored data.  426.7 MiB  0.5s
-Dec 13 19:04:38 spark-1 flare[537478]: [ PENDING  ] Prepare model.  0.0s
-Dec 13 19:04:38 spark-1 flare[537478]: [    OK    ] Prepare model.  1 rank  0.0s
-Dec 13 19:04:38 spark-1 flare[537478]: [ PENDING  ] Initialize GPU.  0.0s
-Dec 13 19:04:38 spark-1 flare[537478]: [    OK    ] Initialize GPU.  GPU 0 · SM121  0.3s
-Dec 13 19:04:38 spark-1 flare[537478]: [ PENDING  ] Allocate model memory.  0.0s
-Dec 13 19:04:41 spark-1 flare[537478]: [    OK    ] Allocate model memory.  88.3 GiB GPU · 0.4 GiB host (overlapping)  3.5s
-Dec 13 19:04:41 spark-1 flare[537478]: [ PENDING  ] Load weights.  0.0s
-Dec 13 19:04:51 spark-1 flare[537478]: [ PENDING  ] Load weights.  48.6 / 86.8 GiB  10.0s
-Dec 13 19:04:59 spark-1 flare[537478]: [    OK    ] Load weights.  86.8 GiB  17.9s
-Dec 13 19:04:59 spark-1 flare[537478]: [ PENDING  ] Prepare kernels.  0.0s
-Dec 13 19:05:00 spark-1 flare[537478]: [    OK    ] Prepare kernels.  8208 kernels · stack 320 B (max 304 B in kernel_cutlass_kernel_b12xattention_sharedcontiguousforwardContiguousAttentionForwardKernel_object_at__tensor000o6416111012_tensor000o6416111012_tensor000o6416111012_tensorptrbf16gmemalig_0, recorded 1024 B)  0.7s
-Dec 13 19:05:00 spark-1 flare[537478]: [ PENDING  ] Prepare execution.  0.0s
-Dec 13 19:05:01 spark-1 flare[537478]: [    OK    ] Prepare execution.  concurrency 16 · 112 graphs uploaded  1.3s
-Dec 13 19:05:01 spark-1 flare[537478]: [ PENDING  ] Prepare embedding tables.  0.0s
-Dec 13 19:05:01 spark-1 flare[537478]: [    OK    ] Prepare embedding tables.  disk · 1024 MiB row cache · lookahead prefetch  0.0s
-Dec 13 19:05:01 spark-1 flare[537478]: [ PENDING  ] Plan cache.  0.0s
-Dec 13 19:05:01 spark-1 flare[537478]: [    OK    ] Plan cache.  per GPU: 93.52 GiB loaded · 15.25 GiB cache budget · 125048 KV pages · 3788 shared snapshot slots · MemFree 22.68 GiB / MemAvailable 23.45 GiB / Cached 1.66 GiB  0.0s
-Dec 13 19:05:01 spark-1 flare[537478]: [ PENDING  ] Allocate cache.  0.0s
-Dec 13 19:05:02 spark-1 flare[537478]: [    OK    ] Allocate cache.  13.3 GiB · 16006144 KV tokens · 3788 shared snapshot slots · limited by memory  0.8s
-Dec 13 19:05:02 spark-1 flare[537478]: [ PENDING  ] Connect RoCE transport.  0.0s
-Dec 13 19:05:02 spark-1 flare[537478]: [    OK    ] Connect RoCE transport.  2 rails per peer: rank 0 rocep1s0f1,roceP2p1s0f1  0.1s
-Dec 13 19:05:02 spark-1 flare[537478]: [ PENDING  ] Join host prefix stores.  0.0s
-Dec 13 19:05:02 spark-1 flare[537478]: [    OK    ] Join host prefix stores.  none  0.0s
-Dec 13 19:05:02 spark-1 flare[537478]: [    OK    ] Startup complete.  25.6s
-Dec 13 19:05:02 spark-1 flare[537478]: Serving rank 1 of 2 for rank zero at <lan-ip>:29800
+Dec 16 06:22:17 spark-1 flare[324795]: [    OK    ] Prepare kernels.  7223 kernels · stack 320 B (max 304 B in kernel_cutlass_kernel_b12xattention_sharedcontiguousforwardContiguousAttentionForwardKernel_object_at__tensor000o6416111012_tensor000o6416111012_tensor000o6416111012_tensorptrbf16gmemalig_0, recorded 1024 B)  0.5s
+Dec 16 06:22:17 spark-1 flare[324795]: [ PENDING  ] Prepare execution.  0.0s
+Dec 16 06:22:18 spark-1 flare[324795]: [    OK    ] Prepare execution.  concurrency 16 · 116 graphs uploaded  1.1s
+Dec 16 06:22:18 spark-1 flare[324795]: [ PENDING  ] Prepare embedding tables.  0.0s
+Dec 16 06:22:18 spark-1 flare[324795]: [    OK    ] Prepare embedding tables.  2.9 GiB · disk weights, RAM scales · 4096 MiB row cache · lookahead prefetch  0.0s
+Dec 16 06:22:18 spark-1 flare[324795]: [ PENDING  ] Plan cache.  0.0s
+Dec 16 06:22:18 spark-1 flare[324795]: [    OK    ] Plan cache.  per GPU: 99.97 GiB loaded · 8.94 GiB cache budget · KV target 4194304 tokens · 32768 KV pages · 992 shared snapshot slots · MemFree 14.48 GiB / MemAvailable 17.14 GiB / Cached 6.28 GiB  0.0s
+Dec 16 06:22:18 spark-1 flare[324795]: [ PENDING  ] Allocate cache.  0.0s
+Dec 16 06:22:18 spark-1 flare[324795]: [    OK    ] Allocate cache.  3.5 GiB · 4194304 KV tokens · 992 shared snapshot slots · limited by token limit  0.2s
+Dec 16 06:22:18 spark-1 flare[324795]: [ PENDING  ] Connect RoCE transport.  0.0s
+Dec 16 06:22:18 spark-1 flare[324795]: [    OK    ] Connect RoCE transport.  2 rails per peer: rank 0 rocep1s0f1,roceP2p1s0f1  0.1s
+Dec 16 06:22:18 spark-1 flare[324795]: [ PENDING  ] Join host prefix stores.  0.0s
+Dec 16 06:22:18 spark-1 flare[324795]: [    OK    ] Join host prefix stores.  none  0.0s
+Dec 16 06:22:18 spark-1 flare[324795]: [    OK    ] Startup complete.  1573.7s
+Dec 16 06:22:18 spark-1 flare[324795]: Serving rank 1 of 2 for rank zero at <lan-ip>:29800
+Dec 16 07:44:43 spark-1 flare[324795]: Error: native replay did not drain: tensor-parallel peer disconnected
+Dec 16 07:44:45 spark-1 systemd[1]: spark-ds41f-flare-rank1.service: Main process exited, code=exited, status=1/FAILURE
+Dec 16 07:44:45 spark-1 systemd[1]: spark-ds41f-flare-rank1.service: Failed with result 'exit-code'.
+Dec 16 07:44:45 spark-1 systemd[1]: spark-ds41f-flare-rank1.service: Consumed 2h 14min 52.085s CPU time, 9.3G memory peak, 0B memory swap peak.
+Dec 16 07:44:50 spark-1 systemd[1]: spark-ds41f-flare-rank1.service: Scheduled restart job, restart counter is at 10.
+Dec 16 07:44:50 spark-1 systemd[1]: Started spark-ds41f-flare-rank1.service - DeepSeek-V4.1-Flash-1017 LIL TrellisMX 2.35bpw SM121 FLARE TP=2 (Rank 1).
+Dec 16 07:44:56 spark-1 flare[636400]: [ PENDING  ] Verify core.  0.0s
+Dec 16 07:44:56 spark-1 flare[636400]: [    OK    ] Verify core.  3 signatures  0.0s
+Dec 16 07:44:56 spark-1 flare[636400]: [ PENDING  ] Verify stored data.  0.0s
+Dec 16 07:44:57 spark-1 flare[636400]: [    OK    ] Verify stored data.  434.9 MiB  0.5s
+Dec 16 07:44:57 spark-1 flare[636400]: [ PENDING  ] Prepare model.  0.0s
+Dec 16 07:44:57 spark-1 flare[636400]: [    OK    ] Prepare model.  1 rank  0.0s
+Dec 16 07:44:57 spark-1 flare[636400]: [ PENDING  ] Initialize GPU.  0.0s
+Dec 16 07:44:57 spark-1 flare[636400]: [    OK    ] Initialize GPU.  GPU 0 · SM121  0.2s
+Dec 16 07:44:57 spark-1 flare[636400]: [ PENDING  ] Allocate model memory.  0.0s
+Dec 16 07:45:00 spark-1 flare[636400]: [    OK    ] Allocate model memory.  88.7 GiB GPU · 0.4 GiB host (overlapping)  3.1s
+Dec 16 07:45:00 spark-1 flare[636400]: [ PENDING  ] Load weights.  0.0s
+Dec 16 07:45:10 spark-1 flare[636400]: [ PENDING  ] Load weights.  45.4 / 87.3 GiB  10.0s
+Dec 16 07:45:19 spark-1 flare[636400]: [    OK    ] Load weights.  87.3 GiB  18.7s
+Dec 16 07:45:19 spark-1 flare[636400]: [ PENDING  ] Prepare kernels.  0.0s
+Dec 16 07:45:20 spark-1 flare[636400]: [    OK    ] Prepare kernels.  7223 kernels · stack 320 B (max 304 B in kernel_cutlass_kernel_b12xattention_sharedcontiguousforwardContiguousAttentionForwardKernel_object_at__tensor000o6416111012_tensor000o6416111012_tensor000o6416111012_tensorptrbf16gmemalig_0, recorded 1024 B)  0.5s
+Dec 16 07:45:20 spark-1 flare[636400]: [ PENDING  ] Prepare execution.  0.0s
+Dec 16 07:45:21 spark-1 flare[636400]: [    OK    ] Prepare execution.  concurrency 16 · 116 graphs uploaded  1.1s
+Dec 16 07:45:21 spark-1 flare[636400]: [ PENDING  ] Prepare embedding tables.  0.0s
+Dec 16 07:45:21 spark-1 flare[636400]: [    OK    ] Prepare embedding tables.  2.9 GiB · disk weights, RAM scales · 4096 MiB row cache · lookahead prefetch  0.0s
+Dec 16 07:45:21 spark-1 flare[636400]: [ PENDING  ] Plan cache.  0.0s
+Dec 16 07:45:21 spark-1 flare[636400]: [    OK    ] Plan cache.  per GPU: 99.99 GiB loaded · 8.87 GiB cache budget · KV target 4194304 tokens · 32768 KV pages · 992 shared snapshot slots · MemFree 13.55 GiB / MemAvailable 17.07 GiB / Cached 7.13 GiB  0.0s
+Dec 16 07:45:21 spark-1 flare[636400]: [ PENDING  ] Allocate cache.  0.0s
+Dec 16 07:45:21 spark-1 flare[636400]: [    OK    ] Allocate cache.  3.5 GiB · 4194304 KV tokens · 992 shared snapshot slots · limited by token limit  0.2s
+Dec 16 07:45:21 spark-1 flare[636400]: [ PENDING  ] Connect RoCE transport.  0.0s
+Dec 16 07:45:21 spark-1 flare[636400]: [    OK    ] Connect RoCE transport.  2 rails per peer: rank 0 rocep1s0f1,roceP2p1s0f1  0.1s
+Dec 16 07:45:21 spark-1 flare[636400]: [ PENDING  ] Join host prefix stores.  0.0s
+Dec 16 07:45:21 spark-1 flare[636400]: [    OK    ] Join host prefix stores.  none  0.0s
+Dec 16 07:45:21 spark-1 flare[636400]: [    OK    ] Startup complete.  30.8s
+Dec 16 07:45:21 spark-1 flare[636400]: Serving rank 1 of 2 for rank zero at <lan-ip>:29800
+Dec 16 08:11:15 spark-1 flare[636400]: Error: native replay did not drain: RoCE collective on rank 1 timed out waiting for rank 0, HCA 0, at sequence 2543447; the transport is poisoned
+Dec 16 08:11:16 spark-1 systemd[1]: spark-ds41f-flare-rank1.service: Main process exited, code=exited, status=1/FAILURE
+Dec 16 08:11:16 spark-1 systemd[1]: spark-ds41f-flare-rank1.service: Failed with result 'exit-code'.
+Dec 16 08:11:16 spark-1 systemd[1]: spark-ds41f-flare-rank1.service: Consumed 1h 31min 27.630s CPU time, 9.3G memory peak, 0B memory swap peak.
+Dec 16 08:11:22 spark-1 systemd[1]: spark-ds41f-flare-rank1.service: Scheduled restart job, restart counter is at 11.
+Dec 16 08:11:22 spark-1 systemd[1]: Started spark-ds41f-flare-rank1.service - DeepSeek-V4.1-Flash-1017 LIL TrellisMX 2.35bpw SM121 FLARE TP=2 (Rank 1).
+Dec 16 08:11:28 spark-1 flare[855732]: [ PENDING  ] Verify core.  0.0s
+Dec 16 08:11:28 spark-1 flare[855732]: [    OK    ] Verify core.  3 signatures  0.0s
+Dec 16 08:11:28 spark-1 flare[855732]: [ PENDING  ] Verify stored data.  0.0s
+Dec 16 08:11:28 spark-1 flare[855732]: [    OK    ] Verify stored data.  434.9 MiB  0.5s
+Dec 16 08:11:28 spark-1 flare[855732]: [ PENDING  ] Prepare model.  0.0s
+Dec 16 08:11:28 spark-1 flare[855732]: [    OK    ] Prepare model.  1 rank  0.0s
+Dec 16 08:11:28 spark-1 flare[855732]: [ PENDING  ] Initialize GPU.  0.0s
+Dec 16 08:11:29 spark-1 flare[855732]: [    OK    ] Initialize GPU.  GPU 0 · SM121  0.3s
+Dec 16 08:11:29 spark-1 flare[855732]: [ PENDING  ] Allocate model memory.  0.0s
+Dec 16 08:11:32 spark-1 flare[855732]: [    OK    ] Allocate model memory.  88.7 GiB GPU · 0.4 GiB host (overlapping)  3.1s
+Dec 16 08:11:32 spark-1 flare[855732]: [ PENDING  ] Load weights.  0.0s
+Dec 16 08:11:42 spark-1 flare[855732]: [ PENDING  ] Load weights.  44.8 / 87.3 GiB  10.0s
+Dec 16 08:11:51 spark-1 flare[855732]: [    OK    ] Load weights.  87.3 GiB  18.8s
+Dec 16 08:11:51 spark-1 flare[855732]: [ PENDING  ] Prepare kernels.  0.0s
+Dec 16 08:11:51 spark-1 flare[855732]: [    OK    ] Prepare kernels.  7223 kernels · stack 320 B (max 304 B in kernel_cutlass_kernel_b12xattention_sharedcontiguousforwardContiguousAttentionForwardKernel_object_at__tensor000o6416111012_tensor000o6416111012_tensor000o6416111012_tensorptrbf16gmemalig_0, recorded 1024 B)  0.5s
+Dec 16 08:11:51 spark-1 flare[855732]: [ PENDING  ] Prepare execution.  0.0s
+Dec 16 08:11:52 spark-1 flare[855732]: [    OK    ] Prepare execution.  concurrency 16 · 116 graphs uploaded  1.1s
+Dec 16 08:11:52 spark-1 flare[855732]: [ PENDING  ] Prepare embedding tables.  0.0s
+Dec 16 08:11:52 spark-1 flare[855732]: [    OK    ] Prepare embedding tables.  2.9 GiB · disk weights, RAM scales · 4096 MiB row cache · lookahead prefetch  0.0s
+Dec 16 08:11:52 spark-1 flare[855732]: [ PENDING  ] Plan cache.  0.0s
+Dec 16 08:11:52 spark-1 flare[855732]: [    OK    ] Plan cache.  per GPU: 100.01 GiB loaded · 8.86 GiB cache budget · KV target 4194304 tokens · 32768 KV pages · 992 shared snapshot slots · MemFree 13.54 GiB / MemAvailable 17.06 GiB / Cached 7.12 GiB  0.0s
+Dec 16 08:11:52 spark-1 flare[855732]: [ PENDING  ] Allocate cache.  0.0s
+Dec 16 08:11:52 spark-1 flare[855732]: [    OK    ] Allocate cache.  3.5 GiB · 4194304 KV tokens · 992 shared snapshot slots · limited by token limit  0.2s
+Dec 16 08:11:52 spark-1 flare[855732]: [ PENDING  ] Connect RoCE transport.  0.0s
+Dec 16 08:11:53 spark-1 flare[855732]: [    OK    ] Connect RoCE transport.  2 rails per peer: rank 0 rocep1s0f1,roceP2p1s0f1  0.1s
+Dec 16 08:11:53 spark-1 flare[855732]: [ PENDING  ] Join host prefix stores.  0.0s
+Dec 16 08:11:53 spark-1 flare[855732]: [    OK    ] Join host prefix stores.  none  0.0s
+Dec 16 08:11:53 spark-1 flare[855732]: [    OK    ] Startup complete.  30.8s
+Dec 16 08:11:53 spark-1 flare[855732]: Serving rank 1 of 2 for rank zero at <lan-ip>:29800
+Dec 16 08:51:19 spark-1 flare[855732]: Error: native replay did not drain: tensor-parallel peer disconnected
+Dec 16 08:51:21 spark-1 systemd[1]: spark-ds41f-flare-rank1.service: Main process exited, code=exited, status=1/FAILURE
+Dec 16 08:51:21 spark-1 systemd[1]: spark-ds41f-flare-rank1.service: Failed with result 'exit-code'.
+Dec 16 08:51:21 spark-1 systemd[1]: spark-ds41f-flare-rank1.service: Consumed 2h 21min 57.987s CPU time.
+Dec 16 08:51:26 spark-1 systemd[1]: spark-ds41f-flare-rank1.service: Scheduled restart job, restart counter is at 12.
+Dec 16 08:51:26 spark-1 systemd[1]: Started spark-ds41f-flare-rank1.service - DeepSeek-V4.1-Flash-1017 LIL TrellisMX 2.35bpw SM121 FLARE TP=2 (Rank 1).
+Dec 16 08:51:32 spark-1 flare[1136114]: [ PENDING  ] Verify core.  0.0s
+Dec 16 08:51:32 spark-1 flare[1136114]: [    OK    ] Verify core.  3 signatures  0.0s
+Dec 16 08:51:32 spark-1 flare[1136114]: [ PENDING  ] Verify stored data.  0.0s
+Dec 16 08:51:32 spark-1 flare[1136114]: [    OK    ] Verify stored data.  434.9 MiB  0.5s
+Dec 16 08:51:32 spark-1 flare[1136114]: [ PENDING  ] Prepare model.  0.0s
+Dec 16 08:51:32 spark-1 flare[1136114]: [    OK    ] Prepare model.  1 rank  0.0s
+Dec 16 08:51:32 spark-1 flare[1136114]: [ PENDING  ] Initialize GPU.  0.0s
+Dec 16 08:51:33 spark-1 flare[1136114]: [    OK    ] Initialize GPU.  GPU 0 · SM121  0.2s
+Dec 16 08:51:33 spark-1 flare[1136114]: [ PENDING  ] Allocate model memory.  0.0s
+Dec 16 08:51:36 spark-1 flare[1136114]: [    OK    ] Allocate model memory.  88.7 GiB GPU · 0.4 GiB host (overlapping)  3.1s
+Dec 16 08:51:36 spark-1 flare[1136114]: [ PENDING  ] Load weights.  0.0s
+Dec 16 08:51:46 spark-1 flare[1136114]: [ PENDING  ] Load weights.  45.1 / 87.3 GiB  10.0s
+Dec 16 08:51:55 spark-1 flare[1136114]: [    OK    ] Load weights.  87.3 GiB  18.8s
+Dec 16 08:51:55 spark-1 flare[1136114]: [ PENDING  ] Prepare kernels.  0.0s
+Dec 16 08:51:55 spark-1 flare[1136114]: [    OK    ] Prepare kernels.  7223 kernels · stack 320 B (max 304 B in kernel_cutlass_kernel_b12xattention_sharedcontiguousforwardContiguousAttentionForwardKernel_object_at__tensor000o6416111012_tensor000o6416111012_tensor000o6416111012_tensorptrbf16gmemalig_0, recorded 1024 B)  0.6s
+Dec 16 08:51:55 spark-1 flare[1136114]: [ PENDING  ] Prepare execution.  0.0s
+Dec 16 08:51:56 spark-1 flare[1136114]: [    OK    ] Prepare execution.  concurrency 16 · 116 graphs uploaded  1.2s
+Dec 16 08:51:56 spark-1 flare[1136114]: [ PENDING  ] Prepare embedding tables.  0.0s
+Dec 16 08:51:56 spark-1 flare[1136114]: [    OK    ] Prepare embedding tables.  2.9 GiB · disk weights, RAM scales · 4096 MiB row cache · lookahead prefetch  0.0s
+Dec 16 08:51:56 spark-1 flare[1136114]: [ PENDING  ] Plan cache.  0.0s
+Dec 16 08:51:56 spark-1 flare[1136114]: [    OK    ] Plan cache.  per GPU: 99.98 GiB loaded · 8.88 GiB cache budget · KV target 4194304 tokens · 32768 KV pages · 992 shared snapshot slots · MemFree 13.57 GiB / MemAvailable 17.08 GiB / Cached 7.11 GiB  0.0s
+Dec 16 08:51:56 spark-1 flare[1136114]: [ PENDING  ] Allocate cache.  0.0s
+Dec 16 08:51:57 spark-1 flare[1136114]: [    OK    ] Allocate cache.  3.5 GiB · 4194304 KV tokens · 992 shared snapshot slots · limited by token limit  0.2s
+Dec 16 08:51:57 spark-1 flare[1136114]: [ PENDING  ] Connect RoCE transport.  0.0s
+Dec 16 08:51:57 spark-1 flare[1136114]: [    OK    ] Connect RoCE transport.  2 rails per peer: rank 0 rocep1s0f1,roceP2p1s0f1  0.1s
+Dec 16 08:51:57 spark-1 flare[1136114]: [ PENDING  ] Join host prefix stores.  0.0s
+Dec 16 08:51:57 spark-1 flare[1136114]: [    OK    ] Join host prefix stores.  none  0.0s
+Dec 16 08:51:57 spark-1 flare[1136114]: [    OK    ] Startup complete.  31.0s
+Dec 16 08:51:57 spark-1 flare[1136114]: Serving rank 1 of 2 for rank zero at <lan-ip>:29800

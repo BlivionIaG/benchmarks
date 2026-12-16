@@ -213,7 +213,7 @@ def parse_serve_facts(log_path: Path) -> dict:
         return m.group(1) if m else None
     kv_toks = first(r"([\d]+) KV tokens")
     loaded = first(r"per GPU: ([\d.]+) GiB loaded")
-    kv_gib = first(r"([\d.]+) GiB cache budget")
+    kv_gib = first(r"Allocate cache\.\s+([\d.]+) GiB") or first(r"([\d.]+) GiB cache budget")
     kv_pages = first(r"([\d]+) KV pages")
     return {
         "loaded_gib_per_gpu": float(loaded) if loaded else None,
