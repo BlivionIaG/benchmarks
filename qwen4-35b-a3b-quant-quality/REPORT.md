@@ -6,7 +6,7 @@
 
 [![Size vs logit divergence and retention across Qwen4-35B-A3B quantizations](charts/headline.png)](charts/headline.png)
 
-- **Smallest disk footprint:** `HI2 v7.0 3.75 KFC` (v2) packs to 35.76 GiB with 0.048799 PyTorch `W+A8` KLD, 0.052403 `hix2` KLD, and 159/160 accuracy.
+- **Smallest disk footprint:** `HI2 v7.0 3.75 KFC` packs to 35.76 GiB with 0.048799 PyTorch `W+A8` KLD, 0.052403 `hix2` KLD, and 159/160 accuracy.
 - **Lowest live logit loss:** `UD-IQ4_NL` scores 0.032699 Mean KLD on `llama.cpp` at 40.37 GiB text size and 159/160 greedy accuracy.
 - **Exact runtime offsets measured:** `hix2` adds 0.003604 Mean KLD on `HI2 v7.0 3.75` Metal 4 and 0.007231 on `HI2 v6.0` TP=2.
 
@@ -118,7 +118,7 @@ All nine live logit dumps used the frozen token array `eval_windows_18x2048.pt` 
 
 - Evaluation windows: `datasets/eval_windows_18x2048.json` (`ids_sha256`: `3c4575cbbb04453ade1cad854cdd7fe084d1c112fd90e3aa2d2cbe2ba3bba4bf`, 18 × 2,048 tokens = 36,846 predicted tokens).
 - `HI2 v6.0` text size is 39.72 GiB (40.55 GiB including the vision tower on the full multimodal HF release).
-- `HI2 v7.0 3.75 KFC` v2 clean re-quant (`hi2` `edc1c79`, `hi2#182` PLE-before-`attn_hc` fix, `final_kl = false`) replaces v1 as the published `BlivionIaG/Qwen4-35B-A3B-HI2-v7-3.75bpw` checkpoint (safetensors only, `44` shards, `39.917 GiB`, BF16 `vision.safetensors` `333` tensors / `851.80 MiB`, BF16 `mtp.safetensors` `31` tensors / `1,637.70 MiB`, `quantization_config`, `model.safetensors.index.json`, `tensor_sha256_manifest.json` `93,675` tensors, and `hi2v7_report.json`). Prior v1 receipts remain archived under `results/qwen4_375_kfc_*.json` and `results/qad_375_kfc.json`. `3.50 KFC` remains text-only (`42` shards).
+- `HI2 v7.0 3.75 KFC` is published at `BlivionIaG/Qwen4-35B-A3B-HI2-v7-3.75bpw` (safetensors only, `44` shards, `39.917 GiB`, BF16 `vision.safetensors` `333` tensors / `851.80 MiB`, BF16 `mtp.safetensors` `31` tensors / `1,637.70 MiB`, `quantization_config`, `model.safetensors.index.json`, `tensor_sha256_manifest.json` `93,675` tensors, and `hi2v7_report.json`). `3.50 KFC` remains text-only (`42` shards).
 - `HI2 v7.0` calibration bundle (`results/qad_375_kfc_v2.json`, `results/qad_350_kfc.json`): `hi2-v7-curated-real-v1`, 1,048,576 train + 16,384 eval real-text tokens across 15 categories, `synthetic_tokens: 0`, `corpus_verified: true`, `disjoint_verified: true`.
 - `corpus_sha256`: `ce3bbea8e0b2db9bad1e6b46a5de57bf3e2a48e981ac901146f7d55e9eb4dd3e`.
 - `manifest_sha256`: `71040917f93b83661cf380b374d5665408c5412598661e1942b034be7f4dbaca`.
@@ -141,16 +141,16 @@ Across all 36,846 predicted tokens against the HF BF16 teacher (`PPL = 3.8676`),
 | `HI2 v6.0 4bpw` (ref)* | PyTorch | 0.035941 | — | 0.007883 | 6.153% | 99.753% | 94.380% | 3.8400 (0.99115) |
 | `HI2 v6.0 4bpw` | `hix2` TP=2 | 0.043172 | 0.008993 | 0.009399 | 6.986% (2,574) | 99.723% | 93.736% | 3.8207 (0.98787) |
 | `FITQ 2.0 3.75` | `hix2` TP=2 | 0.045207 | 0.010270 | 0.010151 | 7.466% (2,751) | 99.701% | 93.397% | 3.7747 (0.97597) |
-| `HI2 v7.0 3.75 KFC` (v2) | PyTorch `W-only` | 0.048938 | 0.011149 | 0.010470 | 7.309% (2,693) | 99.739% | 93.244% | 3.8633 (0.99889) |
-| `HI2 v7.0 3.75 KFC` (v2) | PyTorch `W+A8` | 0.048799 | 0.011019 | 0.010523 | 7.442% (2,742) | 99.712% | 93.239% | 3.8704 (1.00071) |
-| `HI2 v7.0 3.75 KFC` (v2) | `hix2` M4 | 0.052403 | 0.012017 | 0.011237 | 7.724% (2,846) | 99.669% | 92.978% | 3.8634 (0.99892) |
+| `HI2 v7.0 3.75 KFC` | PyTorch `W-only` | 0.048938 | 0.011149 | 0.010470 | 7.309% (2,693) | 99.739% | 93.244% | 3.8633 (0.99889) |
+| `HI2 v7.0 3.75 KFC` | PyTorch `W+A8` | 0.048799 | 0.011019 | 0.010523 | 7.442% (2,742) | 99.712% | 93.239% | 3.8704 (1.00071) |
+| `HI2 v7.0 3.75 KFC` | `hix2` M4 | 0.052403 | 0.012017 | 0.011237 | 7.724% (2,846) | 99.669% | 92.978% | 3.8634 (0.99892) |
 | `HI2 v7.0 3.50 KFC` | PyTorch `W-only` | 0.060364 | 0.014867 | 0.013083 | 8.587% (3,164) | 99.623% | 92.261% | 3.8777 (1.00260) |
 | `HI2 v7.0 3.50 KFC` | PyTorch `W+A8` | 0.059694 | 0.014832 | 0.012982 | 8.500% (3,132) | 99.658% | 92.279% | 3.8750 (1.00191) |
 | `HI2 v7.0 3.50 KFC` | `hix2` M4 | 0.064691 | 0.015524 | 0.013905 | 8.848% (3,260) | 99.585% | 92.038% | **3.8666** (0.99973) |
 
 \*HF-card reference rows used HF-card BF16 teacher `PPL = 3.8742`. Bold marks the best live-measured engine row per column.
 
-On identical `HI2 v6.0 4bpw` weights, `hix2` TP=2 measures 0.007231 higher Mean KLD than PyTorch (`0.043172` vs `0.035941`). Direct PyTorch `W+A8` measurements on `HI2 v7.0` show smaller `hix2` Metal 4 runtime offsets: 0.003604 on `3.75 KFC` v2 (`0.052403` vs `0.048799`, vs prior v1 `0.052925` vs `0.049157`) and 0.004997 on `3.50 KFC` (`0.064691` vs `0.059694`). In contrast, `pertok_sym_int8` activation quantization changes Mean KLD by -0.000139 on `3.75 KFC` v2 and -0.000670 on `3.50 KFC` relative to `W-only`, consistent with layerwise QAD trained with `rfs_a = 0.06` A8 activations. Compared to prior v1 (before the `hi2#182` PLE-before-`attn_hc` QAD/Fisher ordering fix), v2 improves `hix2` Metal 4 Mean KLD by -0.000522 (`-0.99%`), Median KLD by -0.000547 (`-4.35%`), JSD by -0.000271 (`-2.35%`), Top-1 flips by -69 (`2,915 → 2,846`), Top-5 by +0.011 pp, and expected acceptance by +0.149 pp.
+On identical `HI2 v6.0 4bpw` weights, `hix2` TP=2 measures 0.007231 higher Mean KLD than PyTorch (`0.043172` vs `0.035941`). Direct PyTorch `W+A8` measurements on `HI2 v7.0` show smaller `hix2` Metal 4 runtime offsets: 0.003604 on `3.75 KFC` (`0.052403` vs `0.048799`) and 0.004997 on `3.50 KFC` (`0.064691` vs `0.059694`). In contrast, `pertok_sym_int8` activation quantization changes Mean KLD by -0.000139 on `3.75 KFC` and -0.000670 on `3.50 KFC` relative to `W-only`, consistent with layerwise QAD trained with `rfs_a = 0.06` A8 activations.
 
 ---
 
@@ -160,7 +160,7 @@ On identical `HI2 v6.0 4bpw` weights, `hix2` TP=2 measures 0.007231 higher Mean 
 
 `chat_reasoning` and `tool_use` retain the tightest distributions across every engine (Top-5 agreement 99.67% to 100.00%). `wikitext2` and `deep_research` drive the largest divergence gaps. Data: `results/*_vs_bf16.json`.
 
-### HI2 v7.0 3.75 KFC per domain (v2)
+### HI2 v7.0 3.75 KFC per domain
 
 | Domain | Tokens | BF16 PPL | Cand PPL | PPL ratio | Mean KLD | Med KLD | JSD | Top-1 dis (flips) | Top-5 agree | ExpAcc |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -238,7 +238,7 @@ The storage gap between checkpoints is driven mostly by the 128-shard PLE n-gram
 
 Both `HI2 v7.0` KFC checkpoints quantize all 20,480 routed-MoE tensors (`40` layers × `256` experts × `{w13, w2}`) with `K_out = 4` Tier-1 outlier stripping on every `w13` tensor (10,240 tensors) and `K_out = 0` on `w2`. Dense layer weights (3.37 GiB) and `head.safetensors` (`lm_head` + `final_hc`, 0.96 GiB) stay in BF16. Data: `results/qad_375_kfc_v2.json`, `results/qad_350_kfc.json`, `results/checkpoints_meta.json`.
 
-| `code_id` | Codec | Nominal bpw | `3.75bpw` v2 tensors / codes GiB (share) | `3.50bpw` tensors / GiB (share) |
+| `code_id` | Codec | Nominal bpw | `3.75bpw` tensors / codes GiB (share) | `3.50bpw` tensors / GiB (share) |
 | ---: | --- | ---: | ---: | ---: |
 | 5 | `u24_tri_f1_k2p75_d4` | 2.75 | — | 8,686 / 4.423 GiB (35.74%) |
 | 6 | `u24_tri_f1_k3_d3` | 3.00 | 7,964 / 4.375 GiB (33.15%) | 1,842 / 1.022 GiB (8.26%) |
@@ -249,13 +249,13 @@ Both `HI2 v7.0` KFC checkpoints quantize all 20,480 routed-MoE tensors (`40` lay
 | 23 | `plain8` | 8.00 | 346 / 0.507 GiB (3.84%) | 418 / 0.615 GiB (4.97%) |
 | **Total** | | | **20,480 / 13.198 GiB** (3.5195 avg) | **20,480 / 12.378 GiB** (3.2695 avg) |
 
-Fixing PLE-before-`attn_hc` (`hi2#182`) lifted Full-KFC reverse-mode KL Fisher expert coverage on `3.75bpw` from `7,849` to `8,192 / 10,240` (`+343` experts) and cut `plain8` allocations from `482` to `346` tensors (`5.32% → 3.84%` code bytes), redirecting that budget into `3.25–4.00 bpw` trellis experts. Layerwise QAD (`200` steps, `batch=4`, `seq_len=2048`, `rfs_a=0.060`, `l2_reg=1e-2`, `final_kl=false`) improved 37/40 layers on `3.75bpw` v2 (mean validation MSE reduction 9.34%, vs prior v1 8.30%) and 36/40 layers on `3.50bpw` (mean 11.53%). Rejected layers kept their PTQ weights (`3.75bpw` v2: L24, L30, L31; `3.50bpw`: L6, L24, L30, L31).
+On `3.75bpw`, Full-KFC reverse-mode KL Fisher covers `8,192 / 10,240` experts, and `plain8` accounts for `346` tensors (`3.84%` code bytes), leaving budget for `3.25–4.00 bpw` trellis experts. Layerwise QAD (`200` steps, `batch=4`, `seq_len=2048`, `rfs_a=0.060`, `l2_reg=1e-2`, `final_kl=false`) improved 37/40 layers on `3.75bpw` (mean validation MSE reduction 9.34%) and 36/40 layers on `3.50bpw` (mean 11.53%). Rejected layers kept their PTQ weights (`3.75bpw`: L24, L30, L31; `3.50bpw`: L6, L24, L30, L31).
 
 ---
 
 ## 7. Methodology caveats and open issues
 
-Runtime arithmetic offset: identical `HI2 v6.0` weights score 0.043172 Mean KLD in `hix2` TP=2 versus 0.035941 in PyTorch (+0.007231), while identical `HI2 v7.0` weights score +0.003604 (`3.75 KFC` v2) and +0.004997 (`3.50 KFC`) higher in `hix2` Metal 4 than in PyTorch `W+A8`. Comparing a `hix2` dump directly against a PyTorch or `llama.cpp` reference mixes weight quantization error with engine kernel precision (`FP16`/`INT8` vs `FP32`/`BF16`).
+Runtime arithmetic offset: identical `HI2 v6.0` weights score 0.043172 Mean KLD in `hix2` TP=2 versus 0.035941 in PyTorch (+0.007231), while identical `HI2 v7.0` weights score +0.003604 (`3.75 KFC`) and +0.004997 (`3.50 KFC`) higher in `hix2` Metal 4 than in PyTorch `W+A8`. Comparing a `hix2` dump directly against a PyTorch or `llama.cpp` reference mixes weight quantization error with engine kernel precision (`FP16`/`INT8` vs `FP32`/`BF16`).
 
 Entropy-driven PPL inversion: `FITQ 2.0 3.75` produces higher mean output entropy (0.9752 nats, top-1 prob 0.7381) than BF16 (0.9277 nats, 0.7482), `HI2 v6.0` (0.9325 nats), and `UD-IQ4_NL` (0.9459 nats). That lowers raw PPL (3.7747) while worsening KLD (0.045207) and Top-1 flips (2,751).
 
