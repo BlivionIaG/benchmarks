@@ -137,16 +137,16 @@ def make_headline(data: dict) -> None:
         "hi2_v7_350_kfc_pt_a8": (-1.4, -0.0016, "right", "top"),
         "hi2_v7_350_kfc": (-1.4, 0.0018, "right", "bottom"),
     }
-    short_names = {
-        "ud_q4_k_xl_ref": "UD-Q4_K_XL (ref)\n43.3 GiB · 0.0284",
-        "ud_iq4_nl": "UD-IQ4_NL (llama.cpp)\n40.4 GiB · 0.0327",
-        "hi2_v6_pt_ref": "HI2 v6.0 (PT ref)\n39.7 GiB · 0.0359",
-        "hi2_v6_hix2": "HI2 v6.0 (hix2)\n39.7 GiB · 0.0432",
-        "fitq2_375": "FITQ 2.0 3.75 (hix2)\n54.6 GiB · 0.0452",
-        "hi2_v7_375_kfc_pt_a8": "HI2 v7.0 3.75 (PT W+A8)\n37.5 GiB · 0.0488",
-        "hi2_v7_375_kfc": "HI2 v7.0 3.75 (hix2 M4)\n37.5 GiB · 0.0524",
-        "hi2_v7_350_kfc_pt_a8": "HI2 v7.0 3.50 (PT W+A8)\n36.5 GiB · 0.0597",
-        "hi2_v7_350_kfc": "HI2 v7.0 3.50 (hix2 M4)\n36.5 GiB · 0.0647",
+    base_names = {
+        "ud_q4_k_xl_ref": "UD-Q4_K_XL (ref)",
+        "ud_iq4_nl": "UD-IQ4_NL (llama.cpp)",
+        "hi2_v6_pt_ref": "HI2 v6.0 (PT ref)",
+        "hi2_v6_hix2": "HI2 v6.0 (hix2)",
+        "fitq2_375": "FITQ 2.0 3.75 (hix2)",
+        "hi2_v7_375_kfc_pt_a8": "HI2 v7.0 3.75 (PT W+A8)",
+        "hi2_v7_375_kfc": "HI2 v7.0 3.75 (hix2 M4)",
+        "hi2_v7_350_kfc_pt_a8": "HI2 v7.0 3.50 (PT W+A8)",
+        "hi2_v7_350_kfc": "HI2 v7.0 3.50 (hix2 M4)",
     }
     for a in arms:
         x = a["text_gib"]
@@ -155,7 +155,7 @@ def make_headline(data: dict) -> None:
         ax1.scatter(x, y, s=size, c=a["color"], marker=a["marker"], edgecolor="white", linewidth=1.1, zorder=4)
         dx, dy, ha, va = offsets[a["id"]]
         ax1.annotate(
-            short_names[a["id"]],
+            f"{base_names[a['id']]}\n{x:.1f} GiB · {y:.4f}",
             xy=(x, y),
             xytext=(x + dx, y + dy),
             ha=ha,
@@ -169,11 +169,13 @@ def make_headline(data: dict) -> None:
     # Brackets highlighting hix2 vs PyTorch W+A8 offsets (identical weights)
     v6_pt = next(a for a in arms if a["id"] == "hi2_v6_pt_ref")
     v6_hx = next(a for a in arms if a["id"] == "hi2_v6_hix2")
+    v6_delta = v6_hx["pooled"]["kld"] - v6_pt["pooled"]["kld"]
+    v6_mid_y = (v6_pt["pooled"]["kld"] + v6_hx["pooled"]["kld"]) / 2.0
     ax1.plot([39.72, 39.72], [v6_pt["pooled"]["kld"], v6_hx["pooled"]["kld"]], color="#475569", lw=1.1, ls="--", zorder=3)
     ax1.annotate(
-        "+0.0072\n(v6 TP=2)",
-        xy=(39.72, 0.0395),
-        xytext=(46.2, 0.0395),
+        f"+{v6_delta:.4f}\n(v6 TP=2)",
+        xy=(39.72, v6_mid_y),
+        xytext=(46.2, v6_mid_y),
         ha="center",
         va="center",
         fontsize=7.1,
@@ -183,11 +185,13 @@ def make_headline(data: dict) -> None:
     )
     v7_pt = next(a for a in arms if a["id"] == "hi2_v7_375_kfc_pt_a8")
     v7_hx = next(a for a in arms if a["id"] == "hi2_v7_375_kfc")
+    v7_delta = v7_hx["pooled"]["kld"] - v7_pt["pooled"]["kld"]
+    v7_mid_y = (v7_pt["pooled"]["kld"] + v7_hx["pooled"]["kld"]) / 2.0
     ax1.plot([37.49, 37.49], [v7_pt["pooled"]["kld"], v7_hx["pooled"]["kld"]], color="#7C3AED", lw=1.1, ls="--", zorder=3)
     ax1.annotate(
-        "+0.0036\n(v7 M4)",
-        xy=(37.49, 0.0506),
-        xytext=(31.8, 0.0506),
+        f"+{v7_delta:.4f}\n(v7 M4)",
+        xy=(37.49, v7_mid_y),
+        xytext=(31.8, v7_mid_y),
         ha="center",
         va="center",
         fontsize=7.1,
@@ -392,7 +396,7 @@ def make_domain_breakdown(data: dict) -> None:
 
 def make_task_quality_and_footprint(data: dict) -> None:
     task_arms = [a for a in data["arms"] if a["tasks"] is not None]
-    all_arms = [a for a in data["arms"] if a["kind"] in ("live", "ref")]
+    all_arms = [a for a in data["arms"] if a["kind"] in ("live", "ref") and a["id"] != "hi2_v6_pt_ref"]
     bf16 = data["bf16_teacher"]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.8, 5.2), layout="constrained", gridspec_kw={"width_ratios": [1.22, 1.0]})

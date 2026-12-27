@@ -315,8 +315,6 @@
     "hi2_v7_350_hix2_vs_pt_a8_kld_delta": 0.004997,
     "hi2_v7_375_a8_minus_wonly_kld": -0.000139,
     "hi2_v7_350_a8_minus_wonly_kld": -0.000670,
-    "hi2_v7_375_v1_hix2_kld": 0.052925,
-    "hi2_v7_375_v1_pt_a8_kld": 0.049157,
     "eval_windows_ids_sha256": "3c4575cbbb04453ade1cad854cdd7fe084d1c112fd90e3aa2d2cbe2ba3bba4bf",
     "hi2_zig_eval_qwen4_bug_bf16_ppl": 6.6671,
     "true_hf_bf16_ppl": 3.8676
