@@ -143,8 +143,8 @@ def make_headline(data: dict) -> None:
         "hi2_v6_pt_ref": "HI2 v6.0 (PT ref)\n39.7 GiB · 0.0359",
         "hi2_v6_hix2": "HI2 v6.0 (hix2)\n39.7 GiB · 0.0432",
         "fitq2_375": "FITQ 2.0 3.75 (hix2)\n54.6 GiB · 0.0452",
-        "hi2_v7_375_kfc_pt_a8": "HI2 v7.0 3.75 (PT W+A8)\n37.5 GiB · 0.0492",
-        "hi2_v7_375_kfc": "HI2 v7.0 3.75 (hix2 M4)\n37.5 GiB · 0.0529",
+        "hi2_v7_375_kfc_pt_a8": "HI2 v7.0 3.75 (PT W+A8)\n37.5 GiB · 0.0488",
+        "hi2_v7_375_kfc": "HI2 v7.0 3.75 (hix2 M4)\n37.5 GiB · 0.0524",
         "hi2_v7_350_kfc_pt_a8": "HI2 v7.0 3.50 (PT W+A8)\n36.5 GiB · 0.0597",
         "hi2_v7_350_kfc": "HI2 v7.0 3.50 (hix2 M4)\n36.5 GiB · 0.0647",
     }
@@ -185,9 +185,9 @@ def make_headline(data: dict) -> None:
     v7_hx = next(a for a in arms if a["id"] == "hi2_v7_375_kfc")
     ax1.plot([37.49, 37.49], [v7_pt["pooled"]["kld"], v7_hx["pooled"]["kld"]], color="#7C3AED", lw=1.1, ls="--", zorder=3)
     ax1.annotate(
-        "+0.0038\n(v7 M4)",
-        xy=(37.49, 0.0510),
-        xytext=(31.8, 0.0510),
+        "+0.0036\n(v7 M4)",
+        xy=(37.49, 0.0506),
+        xytext=(31.8, 0.0506),
         ha="center",
         va="center",
         fontsize=7.1,
@@ -535,7 +535,7 @@ def build_summary(data: dict) -> dict:
                 "avg_layer_bpw": float(np.mean([r["bpw"] for r in lr])),
                 "train_tokens": sum(a["qad"]["provenance"]["per_category_train_tokens"].values()),
                 "eval_tokens": sum(a["qad"]["provenance"]["per_category_eval_tokens"].values()),
-                "final_kl_applied": a["qad"]["final_kl"]["applied"],
+                "final_kl_applied": a["qad"]["final_kl"]["applied"] if "final_kl" in a["qad"] else False,
                 "bundle_id": a["qad"]["provenance"]["bundle_id"],
                 "corpus_sha256": a["qad"]["provenance"]["corpus_sha256"],
                 "manifest_sha256": a["qad"]["provenance"]["manifest_sha256"],

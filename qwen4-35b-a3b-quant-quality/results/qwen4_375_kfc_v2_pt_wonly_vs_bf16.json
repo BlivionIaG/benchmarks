@@ -1,0 +1,103 @@
+{
+  "pooled": {
+    "tokens": 36846,
+    "windows": 18,
+    "ppl_bf16": 3.8676,
+    "ppl": 3.8633,
+    "ppl_ratio": 0.99889,
+    "kld": 0.048938,
+    "med_kld": 0.011149,
+    "jsd": 0.01047,
+    "top1_agree_pct": 92.691,
+    "top1_disagree_pct": 7.309,
+    "top1_flips": 2693,
+    "top5_agree_pct": 99.739,
+    "expected_accept_pct": 93.244
+  },
+  "by_domain": {
+    "wikitext2": {
+      "tokens": 6141,
+      "ppl_bf16": 7.4833,
+      "ppl": 7.5423,
+      "ppl_ratio": 1.00788,
+      "kld": 0.084985,
+      "med_kld": 0.026209,
+      "jsd": 0.017816,
+      "top1_agree_pct": 88.764,
+      "top1_disagree_pct": 11.236,
+      "top1_flips": 690,
+      "top5_agree_pct": 99.3,
+      "expected_accept_pct": 90.158
+    },
+    "chat_reasoning": {
+      "tokens": 6141,
+      "ppl_bf16": 3.88,
+      "ppl": 3.8504,
+      "ppl_ratio": 0.99236,
+      "kld": 0.024997,
+      "med_kld": 0.011765,
+      "jsd": 0.005915,
+      "top1_agree_pct": 93.535,
+      "top1_disagree_pct": 6.465,
+      "top1_flips": 397,
+      "top5_agree_pct": 99.967,
+      "expected_accept_pct": 94.203
+    },
+    "agentic_coding": {
+      "tokens": 6141,
+      "ppl_bf16": 2.0731,
+      "ppl": 2.0684,
+      "ppl_ratio": 0.99777,
+      "kld": 0.059399,
+      "med_kld": 0.000322,
+      "jsd": 0.010553,
+      "top1_agree_pct": 95.506,
+      "top1_disagree_pct": 4.494,
+      "top1_flips": 276,
+      "top5_agree_pct": 99.674,
+      "expected_accept_pct": 95.399
+    },
+    "tool_use": {
+      "tokens": 6141,
+      "ppl_bf16": 3.1353,
+      "ppl": 3.1155,
+      "ppl_ratio": 0.99369,
+      "kld": 0.029329,
+      "med_kld": 0.006988,
+      "jsd": 0.006722,
+      "top1_agree_pct": 94.463,
+      "top1_disagree_pct": 5.537,
+      "top1_flips": 340,
+      "top5_agree_pct": 99.919,
+      "expected_accept_pct": 94.615
+    },
+    "deep_research": {
+      "tokens": 6141,
+      "ppl_bf16": 4.5685,
+      "ppl": 4.5632,
+      "ppl_ratio": 0.99884,
+      "kld": 0.061549,
+      "med_kld": 0.017565,
+      "jsd": 0.013877,
+      "top1_agree_pct": 91.288,
+      "top1_disagree_pct": 8.712,
+      "top1_flips": 535,
+      "top5_agree_pct": 99.625,
+      "expected_accept_pct": 91.721
+    },
+    "long_tail": {
+      "tokens": 6141,
+      "ppl_bf16": 3.8821,
+      "ppl": 3.8932,
+      "ppl_ratio": 1.00286,
+      "kld": 0.033371,
+      "med_kld": 0.013206,
+      "jsd": 0.007939,
+      "top1_agree_pct": 92.591,
+      "top1_disagree_pct": 7.409,
+      "top1_flips": 455,
+      "top5_agree_pct": 99.951,
+      "expected_accept_pct": 93.369
+    }
+  }
+}
