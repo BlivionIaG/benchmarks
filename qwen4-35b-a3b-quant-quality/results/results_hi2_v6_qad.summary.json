@@ -1,0 +1,78 @@
+{
+  "label": "hi2_v6_qad",
+  "model_name": "Qwen4-35B-A3B-hi2-v6-4bpw-qad",
+  "url": "http://127.0.0.1:18200",
+  "categories": {
+    "math": {
+      "total": 40,
+      "scored": 40,
+      "ok": 40,
+      "wrong": 0,
+      "truncated": 0,
+      "error": 0,
+      "accuracy_pct": 100.0,
+      "trunc_pct": 0.0,
+      "avg_completion_tok": 395.5,
+      "total_elapsed_s": 194.1
+    },
+    "code": {
+      "total": 30,
+      "scored": 30,
+      "ok": 30,
+      "wrong": 0,
+      "truncated": 0,
+      "error": 0,
+      "accuracy_pct": 100.0,
+      "trunc_pct": 0.0,
+      "avg_completion_tok": 149.8,
+      "total_elapsed_s": 56.6
+    },
+    "stem_mcq": {
+      "total": 50,
+      "scored": 50,
+      "ok": 50,
+      "wrong": 0,
+      "truncated": 0,
+      "error": 0,
+      "accuracy_pct": 100.0,
+      "trunc_pct": 0.0,
+      "avg_completion_tok": 116.3,
+      "total_elapsed_s": 74.2
+    },
+    "tool_calling": {
+      "total": 30,
+      "scored": 30,
+      "ok": 30,
+      "wrong": 0,
+      "truncated": 0,
+      "error": 0,
+      "accuracy_pct": 100.0,
+      "trunc_pct": 0.0,
+      "avg_completion_tok": 52.1,
+      "total_elapsed_s": 21.6
+    },
+    "long_context": {
+      "total": 10,
+      "scored": 10,
+      "ok": 10,
+      "wrong": 0,
+      "truncated": 0,
+      "error": 0,
+      "accuracy_pct": 100.0,
+      "trunc_pct": 0.0,
+      "avg_completion_tok": 20.5,
+      "total_elapsed_s": 227.5
+    }
+  },
+  "overall": {
+    "total": 160,
+    "scored": 160,
+    "ok": 160,
+    "wrong": 0,
+    "truncated": 0,
+    "error": 0,
+    "accuracy_pct": 100.0,
+    "trunc_pct": 0.0,
+    "unreliable_categories": []
+  }
+}

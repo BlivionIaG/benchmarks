@@ -1,0 +1,78 @@
+{
+  "label": "ud_iq4_nl",
+  "model_name": "/srv/bench/models/Qwen4-35B-A3B-UD-IQ4_NL/UD-IQ4_NL/Qwen4-35B-A3B-UD-IQ4_NL-00001-of-00002.gguf",
+  "url": "http://127.0.0.1:18201",
+  "categories": {
+    "math": {
+      "total": 40,
+      "scored": 40,
+      "ok": 39,
+      "wrong": 1,
+      "truncated": 0,
+      "error": 0,
+      "accuracy_pct": 97.5,
+      "trunc_pct": 0.0,
+      "avg_completion_tok": 320.1,
+      "total_elapsed_s": 420.7
+    },
+    "code": {
+      "total": 30,
+      "scored": 30,
+      "ok": 30,
+      "wrong": 0,
+      "truncated": 0,
+      "error": 0,
+      "accuracy_pct": 100.0,
+      "trunc_pct": 0.0,
+      "avg_completion_tok": 133.7,
+      "total_elapsed_s": 190.1
+    },
+    "stem_mcq": {
+      "total": 50,
+      "scored": 50,
+      "ok": 50,
+      "wrong": 0,
+      "truncated": 0,
+      "error": 0,
+      "accuracy_pct": 100.0,
+      "trunc_pct": 0.0,
+      "avg_completion_tok": 109.0,
+      "total_elapsed_s": 262.2
+    },
+    "tool_calling": {
+      "total": 30,
+      "scored": 30,
+      "ok": 30,
+      "wrong": 0,
+      "truncated": 0,
+      "error": 0,
+      "accuracy_pct": 100.0,
+      "trunc_pct": 0.0,
+      "avg_completion_tok": 52.1,
+      "total_elapsed_s": 95.9
+    },
+    "long_context": {
+      "total": 10,
+      "scored": 10,
+      "ok": 10,
+      "wrong": 0,
+      "truncated": 0,
+      "error": 0,
+      "accuracy_pct": 100.0,
+      "trunc_pct": 0.0,
+      "avg_completion_tok": 20.5,
+      "total_elapsed_s": 896.1
+    }
+  },
+  "overall": {
+    "total": 160,
+    "scored": 160,
+    "ok": 159,
+    "wrong": 1,
+    "truncated": 0,
+    "error": 0,
+    "accuracy_pct": 99.38,
+    "trunc_pct": 0.0,
+    "unreliable_categories": []
+  }
+}

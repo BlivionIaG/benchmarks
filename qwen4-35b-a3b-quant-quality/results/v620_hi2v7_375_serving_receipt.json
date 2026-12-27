@@ -1,0 +1,78 @@
+{
+  "model": "Qwen4-35B-A3B-HI2-v7-3.75bpw",
+  "model_dir": "<model-dir>/Qwen4-35B-A3B-HI2-v7-3.75bpw",
+  "hix2_commit": "f275c315",
+  "timestamp_utc": "2026-12-27T14:17:39Z",
+  "hardware": "AMD Radeon PRO V620 (gfx1030, 32 GiB, 175.0 W cap)",
+  "gpu_power_caps": [
+    "GPU[0]\t\t: Max Graphics Package Power (W): 175.0",
+    "GPU[1]\t\t: Max Graphics Package Power (W): 175.0",
+    "GPU[2]\t\t: Max Graphics Package Power (W): 175.0",
+    "GPU[3]\t\t: Max Graphics Package Power (W): 175.0",
+    "GPU[4]\t\t: Max Graphics Package Power (W): 175.0",
+    "GPU[5]\t\t: Max Graphics Package Power (W): 175.0",
+    "GPU[6]\t\t: Max Graphics Package Power (W): 175.0",
+    "GPU[7]\t\t: Max Graphics Package Power (W): 175.0",
+    "GPU[0]\t\t: GPU use (%): 0",
+    "GPU[1]\t\t: GPU use (%): 0",
+    "GPU[2]\t\t: GPU use (%): 0",
+    "GPU[3]\t\t: GPU use (%): 0",
+    "GPU[4]\t\t: GPU use (%): 0",
+    "GPU[5]\t\t: GPU use (%): 0",
+    "GPU[6]\t\t: GPU use (%): 0",
+    "GPU[7]\t\t: GPU use (%): 0"
+  ],
+  "status": "blocked_by_hix2_hip_gaps",
+  "pack_verification": {
+    "pass": true,
+    "command": "hix2 serve (auto pack_qwen4_hi2v7)",
+    "entries": 21634,
+    "payload_gib": 35.76,
+    "sha256_ok": true,
+    "note": "Packs text/PLE shards only; skips vision.safetensors and mtp.safetensors."
+  },
+  "tp1_load_verification": {
+    "pass": true,
+    "gpu": "0 (id=19007, drm=renderD128, simd=144)",
+    "tp": 1,
+    "load_wall_ms": 8480.9,
+    "upload_gib": 1.54,
+    "max_seq_len": 262144,
+    "chunk": 768,
+    "max_seqs": 3,
+    "kv_cache": "int8_per32",
+    "ple_storage": "ram",
+    "zero_rocm_maps": true,
+    "evicted_ms": 0,
+    "serve_line": "[hix2-serve] arch=qwen4_moe model=Qwen4-35B-A3B-HI2-v7-3.75bpw tp=1 layers=40 max_seq_len=262144 chunk=768 max_seqs=3 vram_snaps=16 kv=int8_per32 host_embed=false ple_storage=ram moe_offload_vram_mb=0 megakernel=false verify_mega=false steer=off speculator=none mtp_max_draft=0 moe_topk=8/8 moe_token_alpha=auto(off) memlock_unlimited=true compact_unevictable=0 evicted_ms=0 autotune=off",
+    "first_inference_error": "MissingHi2V7Kernels"
+  },
+  "rdna2_serving_blockers": [
+    {
+      "id": "config_json_v7_version_rejected",
+      "error": "UnsupportedHi2Version",
+      "location": "hix2 origin/main src/loader/model_config.zig:706-759,2611-2612",
+      "detail": "parseHi2QuantVersion only accepts v4/v5/v6.0-6.3 and explicitly tests that format_version=\"7.0\" returns UnsupportedHi2Version; qad_qwen4_run_v1 is currently detected only via qad.json."
+    },
+    {
+      "id": "vision_mtp_not_packed",
+      "error": "not_implemented",
+      "location": "hix2 origin/main src/model/qwen4/hi2_v7_pack.zig",
+      "detail": "Repacks 21,634 text/PLE entries from ple_static/head/layer_00..39.safetensors only; skips vision.safetensors (333 BF16 tensors) and mtp.safetensors (31 BF16 tensors)."
+    },
+    {
+      "id": "tp_gt_1_unsupported",
+      "error": "UnsupportedHi2V7TpSharding",
+      "location": "hix2 origin/main src/model/qwen4/weights.zig:2597,2670,4036,4105",
+      "detail": "TP>1 sharding of .hi2v7blob entries is not implemented yet; only TP=1 loads."
+    },
+    {
+      "id": "hip_moe_kernels_missing",
+      "error": "MissingHi2V7Kernels",
+      "location": "hix2 origin/main src/quant/hi2_v7_loader.zig:129-131 & kernels/metal/quant/hi2_v7.metal:791-793",
+      "detail": "The 3 Qwen4 HI2 v7 MoE kernels (hix2_qwen4_hi2v7_moe_fwht_i8, hix2_qwen4_hi2v7_moe_gemv_pair, hix2_qwen4_hi2v7_moe_gemv_pair_unrot128) are implemented for Metal only on origin/main f275c315 and set to null on HIP/gfx1030."
+    }
+  ],
+  "benchmark_cells_run": false,
+  "build_note": "Built origin/main f275c315 with -Donly-models=qwen4, which omitted hi2_v6.hsaco; copied byte-identical hi2_v6.hsaco (hi2_v6.hip sha256=be02cf1137345c9fcf62fd7846a6ad53bd281f52c54264cff44bd20e9059fd1e) from hix2_bench_b before TP=2/TP=1 load tests."
+}
