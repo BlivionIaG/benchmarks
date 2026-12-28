@@ -4,15 +4,17 @@
 
 ## TL;DR
 
-[![Size vs logit divergence and retention across Qwen4-35B-A3B quantizations](charts/headline.png)](charts/headline.png)
+[![Non-PLE weight size vs logit divergence and retention across Qwen4-35B-A3B quantizations](charts/headline.png)](charts/headline.png)
 
-- **Compact 3.75bpw checkpoint:** `HI2 v7.0 3.75 KFC` uses 36.57 GiB text (39.00 GiB multimodal) with 0.046788 PT `W+A8` KLD and 0.049260 `hix2` KLD.
-- **Lowest live logit loss:** `UD-IQ4_NL` scores 0.032699 Mean KLD on `llama.cpp` at 40.37 GiB text size and 159/160 greedy accuracy.
+- **Compact 3.75bpw checkpoint:** `HI2 v7.0 3.75 KFC` uses 16.72 GiB non-PLE (36.57 GiB text) with 0.046788 PT `W+A8` and 0.049260 `hix2` KLD.
+- **Smallest non-PLE footprint:** `FITQ 2.0 3.75` uses 16.47 GiB non-PLE; its 54.62 GiB total comes from keeping PLE in BF16 (38.15 GiB).
+- **Lowest live logit loss:** `UD-IQ4_NL` scores 0.032699 Mean KLD on `llama.cpp` at 20.06 GiB non-PLE (40.37 GiB text) and 159/160 greedy accuracy.
 - **Exact runtime offsets measured:** `hix2` adds 0.002472 Mean KLD on `HI2 v7.0 3.75` Metal 4 and 0.007231 on `HI2 v6.0` TP=2.
 
 | Dimension | Best | Measured | Runner-up |
 | --- | --- | --- | --- |
-| Text checkpoint size (disk) | `HI2 v7.0 3.50 KFC` | **36.55 GiB** (34.83 pack) | `HI2 v7.0 3.75 KFC` (36.57 GiB) |
+| Non-PLE weights (excl. PLE n-gram) | `FITQ 2.0 3.75` | **16.47 GiB** | `HI2 v7.0 3.50 KFC` (16.70 GiB, 14.98 pack) |
+| Total text size on disk (incl. PLE) | `HI2 v7.0 3.50 KFC` | **36.55 GiB** (34.83 pack) | `HI2 v7.0 3.75 KFC` (36.57 GiB) |
 | Mean KLD vs BF16 (PyTorch `W+A8`) | `HI2 v6.0 4bpw` (ref) | **0.035941** nats/tok | `HI2 v7.0 3.75 KFC` (0.046788) |
 | Top-5 agreement (live dump) | `UD-IQ4_NL` (`llama.cpp`) | **99.813%** | `HI2 v6.0` (`hix2`, 99.723%) |
 | Expected acceptance (live dump) | `UD-IQ4_NL` (`llama.cpp`) | **94.403%** | `HI2 v6.0` (`hix2`, 93.736%) |
@@ -101,18 +103,18 @@ Comparing a quantized `hix2` dump directly against a PyTorch reference confounds
 
 All nine live logit dumps used the frozen token array `eval_windows_18x2048.pt` (`ids_sha256` prefix `3c4575cbbb04453a`). Two HF-card reference rows (`UD-Q4_K_XL` and `HI2 v6.0` PyTorch) are included on the same 18 windows for context. Data: `results/checkpoints_meta.json`, `results/summary_tables.json`.
 
-| Checkpoint | Format | Engine and hardware | Text size (GiB) | PLE format (GiB) | Routed MoE bpw |
-| --- | --- | --- | ---: | --- | ---: |
-| `Qwen/Qwen4-35B-A3B` | BF16 multimodal | HF `transformers 5.27.1`, M5U CPU | 105.84 | BF16 (38.15) | 16.00 |
-| `UD-Q4_K_XL` (ref) | GGUF text-only | `llama.cpp` ref | 43.28 | `Q8_0` (20.31) | Mixed |
-| `UD-IQ4_NL` | GGUF text-only | `libllama.so`, 2× V620 `gfx1030` | 40.37 | `Q8_0` (20.31) | Mixed |
-| `HI2 v6.0 4bpw` (PT ref) | HI2 v6.0 + QAD | PyTorch ref | 39.72 | `int8row` (19.85) | 4.4109 |
-| `HI2 v6.0 4bpw` (`hix2`) | HI2 v6.0 + QAD | `hix2` TP=2, 2× V620 `gfx1030` | 39.72 | `int8row` (19.85) | 4.4109 |
-| `FITQ 2.0 3.75` | FITQ 2.0 text-only | `hix2` TP=2, 2× V620 `gfx1030` | 54.62 | BF16 (38.15) | Mixed |
-| `HI2 v7.0 3.75 KFC` | HI2 v7.0 safetensors | PyTorch `W+A8` / `W-only`, M5U MPS | 36.57 (39.00 full) | `int8row` (19.85) | 3.7500 |
-| `HI2 v7.0 3.75 KFC` | HI2 v7.0 text-only | `hix2` Metal 4 TP=1, M5 Ultra | 36.57 (36.62 pack) | `int8row` (19.85) | 3.7500 |
-| `HI2 v7.0 3.50 KFC` | HI2 v7.0 text-only | PyTorch `W+A8` / `W-only`, M5U MPS | 36.55 (34.83 pack) | `int8row` (19.85) | 3.2695 |
-| `HI2 v7.0 3.50 KFC` | HI2 v7.0 text-only | `hix2` Metal 4 TP=1, M5 Ultra | 36.55 (34.83 pack) | `int8row` (19.85) | 3.2695 |
+| Checkpoint | Format | Engine and hardware | Text total (GiB) | Non-PLE (GiB) | PLE n-gram (GiB) | Routed MoE bpw |
+| --- | --- | --- | ---: | ---: | --- | ---: |
+| `Qwen/Qwen4-35B-A3B` | BF16 multimodal | HF `transformers 5.27.1`, M5U CPU | 105.84 | 67.69 | BF16 (38.15) | 16.00 |
+| `UD-Q4_K_XL` (ref) | GGUF text-only | `llama.cpp` ref | 43.28 | 22.97 | `Q8_0` (20.31) | Mixed |
+| `UD-IQ4_NL` | GGUF text-only | `libllama.so`, 2× V620 `gfx1030` | 40.37 | 20.06 | `Q8_0` (20.31) | Mixed |
+| `HI2 v6.0 4bpw` (PT ref) | HI2 v6.0 + QAD | PyTorch ref | 39.72 | 19.87 | `int8row` (19.85) | 4.4109 |
+| `HI2 v6.0 4bpw` (`hix2`) | HI2 v6.0 + QAD | `hix2` TP=2, 2× V620 `gfx1030` | 39.72 | 19.87 | `int8row` (19.85) | 4.4109 |
+| `FITQ 2.0 3.75` | FITQ 2.0 text-only | `hix2` TP=2, 2× V620 `gfx1030` | 54.62 | 16.47 | BF16 (38.15) | Mixed |
+| `HI2 v7.0 3.75 KFC` | HI2 v7.0 safetensors | PyTorch `W+A8` / `W-only`, M5U MPS | 36.57 (39.00 full) | 16.72 | `int8row` (19.85) | 3.7500 |
+| `HI2 v7.0 3.75 KFC` | HI2 v7.0 text-only | `hix2` Metal 4 TP=1, M5 Ultra | 36.57 (36.62 pack) | 16.72 | `int8row` (19.85) | 3.7500 |
+| `HI2 v7.0 3.50 KFC` | HI2 v7.0 text-only | PyTorch `W+A8` / `W-only`, M5U MPS | 36.55 (34.83 pack) | 16.70 | `int8row` (19.85) | 3.2695 |
+| `HI2 v7.0 3.50 KFC` | HI2 v7.0 text-only | `hix2` Metal 4 TP=1, M5 Ultra | 36.55 (34.83 pack) | 16.70 | `int8row` (19.85) | 3.2695 |
 
 <details markdown="1"><summary>Exact provenance hashes, dataset splits, and checkpoint notes</summary>
 
@@ -228,7 +230,7 @@ All four tested engines completed 160/160 items with zero truncations (`finish_r
 | **Pooled (160)** | **160/160 (100.0%)** | **160/160 (100.0%)** | **159/160 (99.38%)** | **157/160 (98.12%)** |
 | Sum elapsed / load (s) | 574.0 / 20.0 | 1,030.6 / 249.0 | 1,865.0 / 5.5 | 5,990.4 / 5.5 |
 
-The storage gap between checkpoints is driven mostly by the 128-shard PLE n-gram embedding table. `FITQ 2.0 3.75` keeps PLE in BF16 (38.15 GiB, total 54.62 GiB), whereas `HI2 v7.0` and `HI2 v6.0` store `int8row` PLE + embeddings (19.85 GiB). Quantizing the 251 safe dense + `lm_head` linears to `plain8` (2.537 GiB) while keeping sensitive tensors in BF16 brings `HI2 v7.0 3.75 KFC` to 36.57 GiB text in safetensors (36.62 GiB packed `.hix2pack`), 18.05 GiB smaller than `FITQ 2.0 3.75` and 3.15 GiB smaller than `HI2 v6.0` text weights.
+To compare transformer quantization fairly, separate the 128-shard PLE n-gram embedding table from the non-PLE weights (routed MoE + dense + `lm_head`). `FITQ 2.0 3.75` keeps PLE in BF16 (38.15 GiB, 54.62 GiB total), whereas `HI2 v7.0` and `HI2 v6.0` store `int8row` PLE + embeddings (19.85 GiB) and GGUF uses `Q8_0` (20.31 GiB). Excluding PLE, `FITQ 2.0 3.75` uses 16.47 GiB, slightly smaller than `HI2 v7.0 3.75 KFC` (16.72 GiB, including 2.537 GiB `plain8` dense + `lm_head`) and `HI2 v7.0 3.50 KFC` (16.70 GiB safetensors, 14.98 GiB packed `.hix2pack` after removing BF16 dense headroom), while `HI2 v7.0 3.75 KFC` saves 3.15 GiB non-PLE vs `HI2 v6.0` (19.87 GiB) and 3.34 GiB vs `UD-IQ4_NL` (20.06 GiB). On disk including PLE, `HI2 v7.0 3.75 KFC` totals 36.57 GiB text (36.62 GiB packed `.hix2pack`), 18.05 GiB smaller than `FITQ 2.0 3.75`.
 
 ---
 

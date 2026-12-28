@@ -32,6 +32,8 @@
       "pack_gib": null,
       "ple_gib": 20.31,
       "ple_format": "Q8_0",
+      "non_ple_gib": 22.97,
+      "dense_head_gib": null,
       "moe_gib": null,
       "moe_bpw": null,
       "pooled_logits": {
@@ -58,6 +60,8 @@
       "pack_gib": null,
       "ple_gib": 20.31,
       "ple_format": "Q8_0",
+      "non_ple_gib": 20.06,
+      "dense_head_gib": null,
       "moe_gib": null,
       "moe_bpw": null,
       "pooled_logits": {
@@ -248,6 +252,8 @@
       "pack_gib": null,
       "ple_gib": 19.85,
       "ple_format": "int8row",
+      "non_ple_gib": 19.87,
+      "dense_head_gib": 2.35,
       "moe_gib": 17.52,
       "moe_bpw": 4.4109,
       "pooled_logits": {
@@ -274,6 +280,8 @@
       "pack_gib": null,
       "ple_gib": 19.85,
       "ple_format": "int8row",
+      "non_ple_gib": 19.87,
+      "dense_head_gib": 2.35,
       "moe_gib": 17.52,
       "moe_bpw": 4.4109,
       "pooled_logits": {
@@ -464,6 +472,8 @@
       "pack_gib": null,
       "ple_gib": 38.15,
       "ple_format": "BF16",
+      "non_ple_gib": 16.47,
+      "dense_head_gib": null,
       "moe_gib": null,
       "moe_bpw": null,
       "pooled_logits": {
@@ -654,6 +664,8 @@
       "pack_gib": 36.62,
       "ple_gib": 19.846,
       "ple_format": "int8row",
+      "non_ple_gib": 16.717,
+      "dense_head_gib": 2.537,
       "moe_gib": 14.18,
       "moe_bpw": 3.75,
       "pooled_logits": {
@@ -768,6 +780,8 @@
       "pack_gib": 36.62,
       "ple_gib": 19.846,
       "ple_format": "int8row",
+      "non_ple_gib": 16.717,
+      "dense_head_gib": 2.537,
       "moe_gib": 14.18,
       "moe_bpw": 3.75,
       "pooled_logits": {
@@ -882,6 +896,8 @@
       "pack_gib": 36.62,
       "ple_gib": 19.846,
       "ple_format": "int8row",
+      "non_ple_gib": 16.717,
+      "dense_head_gib": 2.537,
       "moe_gib": 14.18,
       "moe_bpw": 3.75,
       "pooled_logits": {
@@ -1085,6 +1101,8 @@
       "pack_gib": 34.83,
       "ple_gib": 19.846,
       "ple_format": "int8row",
+      "non_ple_gib": 16.701,
+      "dense_head_gib": 4.323,
       "moe_gib": 12.378,
       "moe_bpw": 3.2695,
       "pooled_logits": {
@@ -1199,6 +1217,8 @@
       "pack_gib": 34.83,
       "ple_gib": 19.846,
       "ple_format": "int8row",
+      "non_ple_gib": 16.701,
+      "dense_head_gib": 4.323,
       "moe_gib": 12.378,
       "moe_bpw": 3.2695,
       "pooled_logits": {
@@ -1313,6 +1333,8 @@
       "pack_gib": 34.83,
       "ple_gib": 19.846,
       "ple_format": "int8row",
+      "non_ple_gib": 16.701,
+      "dense_head_gib": 4.323,
       "moe_gib": 12.378,
       "moe_bpw": 3.2695,
       "pooled_logits": {

@@ -127,17 +127,18 @@ def make_headline(data: dict) -> None:
     arms = [a for a in data["arms"] if a.get("plot_in_main", True)]
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.8, 5.4), layout="constrained", gridspec_kw={"width_ratios": [1.15, 1.12]})
 
-    # Panel 1: Pareto scatter — Text Footprint (GiB) vs Mean KLD (lower is better)
+    # Panel 1: Pareto scatter — Non-PLE transformer weights (GiB) vs Mean KLD (lower is better)
+    # Separates the 128-shard PLE n-gram table (BF16 38.15 GiB, int8row 19.85 GiB, Q8_0 20.31 GiB).
     offsets = {
-        "ud_q4_k_xl_ref": (1.4, -0.0020, "left", "center"),
-        "ud_iq4_nl": (2.6, 0.0018, "left", "bottom"),
-        "hi2_v6_pt_ref": (-2.0, -0.0028, "right", "top"),
-        "hi2_v6_hix2": (2.3, 0.0006, "left", "center"),
-        "fitq2_375": (-0.9, 0.0028, "right", "bottom"),
-        "hi2_v7_375_kfc_pt_a8": (-1.2, -0.0038, "right", "top"),
-        "hi2_v7_375_kfc": (2.2, 0.0026, "left", "bottom"),
-        "hi2_v7_350_kfc_pt_a8": (-1.4, -0.0016, "right", "top"),
-        "hi2_v7_350_kfc": (-1.4, 0.0018, "right", "bottom"),
+        "ud_q4_k_xl_ref": (0.7, -0.0022, "left", "center"),
+        "ud_iq4_nl": (1.0, -0.0022, "left", "center"),
+        "hi2_v6_pt_ref": (-1.0, -0.0022, "right", "top"),
+        "hi2_v6_hix2": (1.0, 0.0040, "left", "bottom"),
+        "fitq2_375": (-1.2, -0.0075, "right", "top"),
+        "hi2_v7_375_kfc_pt_a8": (-1.2, -0.0014, "right", "center"),
+        "hi2_v7_375_kfc": (-1.2, 0.0026, "right", "bottom"),
+        "hi2_v7_350_kfc_pt_a8": (-1.1, 0.0004, "right", "center"),
+        "hi2_v7_350_kfc": (0.9, 0.0018, "left", "bottom"),
     }
     base_names = {
         "ud_q4_k_xl_ref": "UD-Q4_K_XL (ref)",
@@ -151,18 +152,18 @@ def make_headline(data: dict) -> None:
         "hi2_v7_350_kfc": "HI2 v7.0 3.50 (hix2 M4)",
     }
     for a in arms:
-        x = a["text_gib"]
+        x = a["non_ple_gib"]
         y = a["pooled"]["kld"]
         size = 110 if a["kind"] == "live" else 90
         ax1.scatter(x, y, s=size, c=a["color"], marker=a["marker"], edgecolor="white", linewidth=1.1, zorder=4)
         dx, dy, ha, va = offsets[a["id"]]
         ax1.annotate(
-            f"{base_names[a['id']]}\n{x:.1f} GiB · {y:.4f}",
+            f"{base_names[a['id']]}\n{x:.2f} GiB · {y:.4f}",
             xy=(x, y),
             xytext=(x + dx, y + dy),
             ha=ha,
             va=va,
-            fontsize=7.3,
+            fontsize=7.2,
             color="#1E293B",
             arrowprops={"arrowstyle": "-", "color": "#94A3B8", "lw": 0.8},
             zorder=5,
@@ -173,11 +174,12 @@ def make_headline(data: dict) -> None:
     v6_hx = next(a for a in arms if a["id"] == "hi2_v6_hix2")
     v6_delta = v6_hx["pooled"]["kld"] - v6_pt["pooled"]["kld"]
     v6_mid_y = (v6_pt["pooled"]["kld"] + v6_hx["pooled"]["kld"]) / 2.0
-    ax1.plot([39.72, 39.72], [v6_pt["pooled"]["kld"], v6_hx["pooled"]["kld"]], color="#475569", lw=1.1, ls="--", zorder=3)
+    v6_x = v6_pt["non_ple_gib"]
+    ax1.plot([v6_x, v6_x], [v6_pt["pooled"]["kld"], v6_hx["pooled"]["kld"]], color="#475569", lw=1.1, ls="--", zorder=3)
     ax1.annotate(
         f"+{v6_delta:.4f}\n(v6 TP=2)",
-        xy=(39.72, v6_mid_y),
-        xytext=(46.2, v6_mid_y),
+        xy=(v6_x, v6_mid_y),
+        xytext=(v6_x + 2.3, v6_mid_y),
         ha="center",
         va="center",
         fontsize=7.1,
@@ -189,12 +191,13 @@ def make_headline(data: dict) -> None:
     v7_hx = next(a for a in arms if a["id"] == "hi2_v7_375_kfc")
     v7_delta = v7_hx["pooled"]["kld"] - v7_pt["pooled"]["kld"]
     v7_mid_y = (v7_pt["pooled"]["kld"] + v7_hx["pooled"]["kld"]) / 2.0
-    ax1.plot([36.57, 36.57], [v7_pt["pooled"]["kld"], v7_hx["pooled"]["kld"]], color="#7C3AED", lw=1.1, ls="--", zorder=3)
+    v7_x = v7_pt["non_ple_gib"]
+    ax1.plot([v7_x, v7_x], [v7_pt["pooled"]["kld"], v7_hx["pooled"]["kld"]], color="#7C3AED", lw=1.1, ls="--", zorder=3)
     ax1.annotate(
         f"+{v7_delta:.4f}\n(v7 M4)",
-        xy=(36.57, v7_mid_y),
-        xytext=(31.2, v7_mid_y),
-        ha="center",
+        xy=(v7_x, v7_mid_y),
+        xytext=(v7_x + 1.55, v7_mid_y + 0.0025),
+        ha="left",
         va="center",
         fontsize=7.1,
         color="#4C1D95",
@@ -202,11 +205,20 @@ def make_headline(data: dict) -> None:
         arrowprops={"arrowstyle": "->", "color": "#7C3AED", "lw": 0.7},
     )
 
-    ax1.set_xlim(27.0, 56.8)
-    ax1.set_ylim(0.022, 0.072)
-    ax1.set_xlabel("Text checkpoint size on disk (GiB, lower is better)")
+    ax1.set_xlim(11.9, 26.8)
+    ax1.set_ylim(0.022, 0.075)
+    ax1.set_xlabel("Non-PLE transformer weights (GiB, excluding PLE n-gram table)")
     ax1.set_ylabel("Mean KLD vs BF16 (nats/tok, lower is better)")
-    ax1.set_title("Footprint vs logit divergence")
+    ax1.set_title("Non-PLE weights vs logit divergence")
+    ax1.text(
+        0.015,
+        0.02,
+        "PLE n-gram table excluded: BF16 38.15 · Q8_0 20.31 · int8row 19.85 GiB",
+        transform=ax1.transAxes,
+        fontsize=7.0,
+        color="#475569",
+        bbox={"boxstyle": "round,pad=0.2", "fc": "#F8FAFC", "ec": "#E2E8F0", "lw": 0.6},
+    )
 
     # Legend for marker shapes
     h_live = plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#475569", markersize=8, label="In-engine dump (live)")
@@ -452,13 +464,14 @@ def make_task_quality_and_footprint(data: dict) -> None:
     ax2.barh(y, dense_vals, left=ple_vals + moe_vals, color="#0D9488", edgecolor="white", linewidth=0.7, label="Dense + head")
 
     for i, tot in enumerate(tot_vals):
-        ax2.text(tot + 1.0, y[i], f"{tot:.1f} GiB", va="center", ha="left", fontsize=8.0, color="#1E293B")
+        non_ple = moe_vals[i] + dense_vals[i]
+        ax2.text(tot + 1.1, y[i], f"{tot:.1f} GiB ({non_ple:.1f} non-PLE)", va="center", ha="left", fontsize=7.6, color="#1E293B")
     ax2.set_yticks(y)
     ax2.set_yticklabels([r[0] for r in fp_rows], fontsize=8.6)
     ax2.invert_yaxis()
-    ax2.set_xlim(0, 124)
+    ax2.set_xlim(0, 146)
     ax2.set_xlabel("Checkpoint size on disk (GiB, lower is better)")
-    ax2.set_title("Text checkpoint footprint breakdown")
+    ax2.set_title("Text checkpoint footprint (PLE vs non-PLE)")
     ax2.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=8.3)
 
     fig.suptitle("End-to-end greedy task scores and checkpoint storage breakdown")
@@ -562,6 +575,8 @@ def build_summary(data: dict) -> dict:
             "pack_gib": a.get("pack_gib"),
             "ple_gib": a["ple_gib"],
             "ple_format": a["ple_format"],
+            "non_ple_gib": a.get("non_ple_gib"),
+            "dense_head_gib": a.get("dense_head_gib"),
             "moe_gib": a.get("moe_gib"),
             "moe_bpw": a.get("moe_bpw"),
             "pooled_logits": a["pooled"],
