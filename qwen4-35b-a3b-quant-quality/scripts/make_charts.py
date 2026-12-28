@@ -46,6 +46,7 @@ CODEC_ORDER = [
     "u24_p3sum_k3p5",
     "u24_p3sum_k3p75",
     "u24_tri_f2_k4_d2",
+    "u24_tri_f2_k4p25_d1",
     "plain8",
 ]
 CODEC_SHORT = {
@@ -55,6 +56,7 @@ CODEC_SHORT = {
     "u24_p3sum_k3p5": "u24_p3sum k3.5 (3.50)",
     "u24_p3sum_k3p75": "u24_p3sum k3.75 (3.75)",
     "u24_tri_f2_k4_d2": "u24_tri k4 (4.00)",
+    "u24_tri_f2_k4p25_d1": "u24_tri k4.25 (4.25)",
     "plain8": "plain8 (8.00)",
 }
 
@@ -130,10 +132,10 @@ def make_headline(data: dict) -> None:
         "ud_q4_k_xl_ref": (1.4, -0.0020, "left", "center"),
         "ud_iq4_nl": (2.6, 0.0018, "left", "bottom"),
         "hi2_v6_pt_ref": (-2.0, -0.0028, "right", "top"),
-        "hi2_v6_hix2": (2.0, -0.0005, "left", "center"),
+        "hi2_v6_hix2": (2.3, 0.0006, "left", "center"),
         "fitq2_375": (-0.9, 0.0028, "right", "bottom"),
-        "hi2_v7_375_kfc_pt_a8": (-1.5, -0.0026, "right", "top"),
-        "hi2_v7_375_kfc": (1.4, 0.0028, "left", "bottom"),
+        "hi2_v7_375_kfc_pt_a8": (-1.2, -0.0038, "right", "top"),
+        "hi2_v7_375_kfc": (2.2, 0.0026, "left", "bottom"),
         "hi2_v7_350_kfc_pt_a8": (-1.4, -0.0016, "right", "top"),
         "hi2_v7_350_kfc": (-1.4, 0.0018, "right", "bottom"),
     }
@@ -187,11 +189,11 @@ def make_headline(data: dict) -> None:
     v7_hx = next(a for a in arms if a["id"] == "hi2_v7_375_kfc")
     v7_delta = v7_hx["pooled"]["kld"] - v7_pt["pooled"]["kld"]
     v7_mid_y = (v7_pt["pooled"]["kld"] + v7_hx["pooled"]["kld"]) / 2.0
-    ax1.plot([37.49, 37.49], [v7_pt["pooled"]["kld"], v7_hx["pooled"]["kld"]], color="#7C3AED", lw=1.1, ls="--", zorder=3)
+    ax1.plot([36.57, 36.57], [v7_pt["pooled"]["kld"], v7_hx["pooled"]["kld"]], color="#7C3AED", lw=1.1, ls="--", zorder=3)
     ax1.annotate(
         f"+{v7_delta:.4f}\n(v7 M4)",
-        xy=(37.49, v7_mid_y),
-        xytext=(31.8, v7_mid_y),
+        xy=(36.57, v7_mid_y),
+        xytext=(31.2, v7_mid_y),
         ha="center",
         va="center",
         fontsize=7.1,
@@ -424,7 +426,7 @@ def make_task_quality_and_footprint(data: dict) -> None:
             ax1.text(bar.get_x() + bar.get_width() / 2, vals[j] + 0.12, fracs[j], ha="center", va="bottom", fontsize=7.5, rotation=90)
     ax1.set_xticks(x)
     ax1.set_xticklabels([TASK_LABEL[c] for c in cats], rotation=22, ha="right", rotation_mode="anchor", fontsize=9.2)
-    ax1.set_ylim(94.5, 102.2)
+    ax1.set_ylim(88.5, 102.2)
     ax1.set_ylabel("Greedy exact accuracy (%, higher is better)")
     ax1.set_title("160-item greedy accuracy by category")
     ax1.legend(loc="lower left", frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=8.3, ncol=2)
@@ -447,7 +449,7 @@ def make_task_quality_and_footprint(data: dict) -> None:
 
     ax2.barh(y, ple_vals, color="#94A3B8", edgecolor="white", linewidth=0.7, label="PLE + embed table")
     ax2.barh(y, moe_vals, left=ple_vals, color="#2F6DB5", edgecolor="white", linewidth=0.7, label="MoE / non-PLE weights")
-    ax2.barh(y, dense_vals, left=ple_vals + moe_vals, color="#0D9488", edgecolor="white", linewidth=0.7, label="Dense + head (BF16)")
+    ax2.barh(y, dense_vals, left=ple_vals + moe_vals, color="#0D9488", edgecolor="white", linewidth=0.7, label="Dense + head")
 
     for i, tot in enumerate(tot_vals):
         ax2.text(tot + 1.0, y[i], f"{tot:.1f} GiB", va="center", ha="left", fontsize=8.0, color="#1E293B")
@@ -477,7 +479,7 @@ def make_hi2v7_codec_and_qad(data: dict) -> None:
     vals_375 = [map_375.get(k, 0.0) for k in CODEC_ORDER]
     vals_350 = [map_350.get(k, 0.0) for k in CODEC_ORDER]
 
-    b1 = ax1.barh(y - h / 2, vals_375, height=h, color=v7_375["color"], edgecolor="white", linewidth=0.6, label="3.75bpw (3.52 avg)")
+    b1 = ax1.barh(y - h / 2, vals_375, height=h, color=v7_375["color"], edgecolor="white", linewidth=0.6, label="3.75bpw (3.75 avg)")
     b2 = ax1.barh(y + h / 2, vals_350, height=h, color=v7_350["color"], edgecolor="white", linewidth=0.6, label="3.50bpw (3.27 avg)")
     for i, bar in enumerate(b1):
         if vals_375[i] > 0:
