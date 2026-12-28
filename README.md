@@ -6,14 +6,15 @@ Each benchmark ships with the scripts, frozen datasets, and raw JSON results beh
 
 ## Latest
 
-**[Qwen4-35B-A3B quantization quality: HI2 v7 KFC vs HI2 v6, FITQ 2.0, and GGUF](qwen4-35b-a3b-quant-quality/REPORT.md)** · 2026-12-27
+**[Compute cost and roofline: HI2 v6, HI2 v7, FITQ 2.0, and IQ4_NL](quant-compute-cost-hi2-fitq2-iq4/REPORT.md)** · 2026-12-28
 
-[![Size vs logit divergence and retention across Qwen4-35B-A3B quantizations](qwen4-35b-a3b-quant-quality/charts/headline.png)](qwen4-35b-a3b-quant-quality/REPORT.md)
+[![Wave32 decode ALU cost per 4 weights and RDNA2 V620 roofline across single-pass and two-pass](quant-compute-cost-hi2-fitq2-iq4/charts/headline.png)](quant-compute-cost-hi2-fitq2-iq4/REPORT.md)
 
 ## All benchmarks
 
 | Date | Model | Hardware | Engines | Headline | Report |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-28 | `Qwen4-35B-A3B` (`HI2 v6.0`, `HI2 v7.0`, `FITQ 2.0`, `IQ4_NL`) | RDNA1 V520, RDNA2 V620 (175 W), RDNA3 7900 XTX, Apple M5 Ultra | `hix2`, `libllama.so` | Analytical compute/roofline + measured anchors: `HI2 v6.0` `cid=9` 7.0 VALU cyc/4 wts vs `HI2 v7.0` 10.5 vs `FITQ 2.0` `fq4` 11.3 / `fq6` 17.3; prioritized 1.49× `HI2 v7.0` and 1.72× `FITQ 2.0` prefill waterfalls | [Read](quant-compute-cost-hi2-fitq2-iq4/REPORT.md) |
 | 2026-12-28 | `Qwen4-35B-A3B` (`HI2 v7.0 KFC`, `HI2 v6.0`, `FITQ 2.0`, `UD-IQ4_NL`, `UD-Q4_K_XL`) | 2× Radeon Pro V620 (gfx1030) and Apple M5 Ultra | `hix2`, `libllama.so`, HF `transformers 5.27.1` | Full-vocab 18×2048 logits + 160-item greedy suite: `HI2 v7.0 3.75 KFC` 36.57 GiB text (`plain8` dense/`lm_head`), PyTorch `W-only` 0.045067 / `hix2` M4 0.049260 KLD, 157/160 (9/10 64K/128K); `UD-IQ4_NL` 0.032699 KLD, 99.813% Top-5 | [Read](qwen4-35b-a3b-quant-quality/REPORT.md) |
 | 2026-12-16 | `DeepSeek-V4.1-Flash-1017` LIL TrellisMX 2.35 bpw | 2× NVIDIA DGX Spark (`GB10`, 128 GiB, dual-200GbE CX-7 RoCE), `TP=2` | FLARE SM121 (`PR #406` + `PR #497`), BetterBench 0.6.1, SpecBench, LIL Bench 1.7.1 | 59.8 tok/s SpecBench N=7 adaptive (+14.4%); BetterBench combined 61.0; 268.9 tok/s LIL sustained c=16 @ 128K (+19.0%); 6,262 tok/s 128K prefill; 945K cold prefill 5,539 tok/s (7/7 needle, baseline core) | [Read](deepseek-v41-flash-flare-spark-tp2/REPORT.md) |
 | 2026-12-14 | `Qwen3.8-Flash-Next` UD-Q4_K_XL | 1× Radeon Pro W7800 48GB (gfx1100) | Strata RDNA3 (single GPU, MTP-4, one decode slot), BetterBench 0.6.1 | 83.8 tok/s decode c=1, BetterBench weighted 76.9; 2,071 tok/s prefill at 32K; 259,966-token prompt accepted, 8×47,973 concurrently; tasks 44/60 | [Read](qwen38-flash-next-w7800/REPORT.md) |

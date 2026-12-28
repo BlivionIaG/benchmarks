@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "title": "Compute cost and roofline: HI2 v6.0, HI2 v7.0, FITQ 2.0, and IQ4_NL",
+    "model_reference": "Qwen/Qwen4-35B-A3B",
+    "hidden_dim": 2560,
+    "k_reference": 4096,
+    "measured_date": "2026-12-28",
+    "note": "Cycle counts model per-4-weight Wave32 VALU throughput derived from hix2 kernel headers; RDNA1/2/3 treat v_mul_lo_u32 as quarter-rate (4 cycles) and v_mul_u32_u24/v_perm_b32 as full-rate (1 cycle). Apple M5 Ultra models full-rate 32-bit integer mul and Metal 4 NAX matmul2d. Real receipts come from published hix2 and qwen4-35b-a3b-quant-quality runs."
+  },
+  "formats": {
+    "hi2_v6_cid9": {
+      "label": "HI2 v6.0 cid=9 (4.00)",
+      "total_bpw": 4.036,
+      "rdna_valu_cycles_per_4wt": 7.0,
+      "rdna_valu_cycles_per_wt": 1.75,
+      "m5u_valu_cycles_per_4wt": 7.0,
+      "rescales_per_k4096": 1,
+      "rdna2_m2048_1pass_tops": 19.5558,
+      "rdna2_m2048_2pass_tops": 23.9705,
+      "rdna3_m2048_1pass_tops": 87.7009,
+      "rdna3_m2048_2pass_tops": 114.1954,
+      "m5u_m2048_1pass_tops": 53.9058,
+      "m5u_m2048_2pass_tops": 70.1908
+    },
+    "hi2_v6_cid17": {
+      "label": "HI2 v6.0 cid=17/18 (3.50)",
+      "total_bpw": 3.536,
+      "rdna_valu_cycles_per_4wt": 9.0,
+      "rdna_valu_cycles_per_wt": 2.25,
+      "m5u_valu_cycles_per_4wt": 9.0,
+      "rescales_per_k4096": 1,
+      "rdna2_m2048_1pass_tops": 18.6018,
+      "rdna2_m2048_2pass_tops": 23.9472,
+      "rdna3_m2048_1pass_tops": 82.3255,
+      "rdna3_m2048_2pass_tops": 114.0453,
+      "m5u_m2048_1pass_tops": 50.6018,
+      "m5u_m2048_2pass_tops": 70.0985
+    },
+    "hi2_v7_default": {
+      "label": "HI2 v7.0 default (3.75)",
+      "total_bpw": 3.833,
+      "rdna_valu_cycles_per_4wt": 10.5,
+      "rdna_valu_cycles_per_wt": 2.625,
+      "m5u_valu_cycles_per_4wt": 10.5,
+      "rescales_per_k4096": 1,
+      "rdna2_m2048_1pass_tops": 16.8792,
+      "rdna2_m2048_2pass_tops": 23.3975,
+      "rdna3_m2048_1pass_tops": 73.6815,
+      "rdna3_m2048_2pass_tops": 111.3986,
+      "m5u_m2048_1pass_tops": 45.2887,
+      "m5u_m2048_2pass_tops": 68.4717
+    },
+    "hi2_v7_blkk64": {
+      "label": "HI2 v7.0 blk_k=64 (Tier 2)",
+      "total_bpw": 3.88,
+      "rdna_valu_cycles_per_4wt": 13.2,
+      "rdna_valu_cycles_per_wt": 3.3,
+      "m5u_valu_cycles_per_4wt": 12.2,
+      "rescales_per_k4096": 64.0,
+      "rdna2_m2048_1pass_tops": 13.7997,
+      "rdna2_m2048_2pass_tops": 22.3036,
+      "rdna3_m2048_1pass_tops": 58.7431,
+      "rdna3_m2048_2pass_tops": 106.1416,
+      "m5u_m2048_1pass_tops": 37.2676,
+      "m5u_m2048_2pass_tops": 65.2833
+    },
+    "fitq2_fq4": {
+      "label": "FITQ 2.0 fq4 (q2, 4.00)",
+      "total_bpw": 4.036,
+      "rdna_valu_cycles_per_4wt": 11.3,
+      "rdna_valu_cycles_per_wt": 2.825,
+      "m5u_valu_cycles_per_4wt": 8.0,
+      "rescales_per_k4096": 32.0,
+      "rdna2_m2048_1pass_tops": 17.2095,
+      "rdna2_m2048_2pass_tops": 23.7875,
+      "rdna3_m2048_1pass_tops": 74.9085,
+      "rdna3_m2048_2pass_tops": 113.2399,
+      "m5u_m2048_1pass_tops": 51.0237,
+      "m5u_m2048_2pass_tops": 69.7546
+    },
+    "fitq2_fq6": {
+      "label": "FITQ 2.0 fq6 (q3/q4, 6.00)",
+      "total_bpw": 6.036,
+      "rdna_valu_cycles_per_4wt": 17.3,
+      "rdna_valu_cycles_per_wt": 4.325,
+      "m5u_valu_cycles_per_4wt": 10.5,
+      "rescales_per_k4096": 32.0,
+      "rdna2_m2048_1pass_tops": 14.8941,
+      "rdna2_m2048_2pass_tops": 23.7184,
+      "rdna3_m2048_1pass_tops": 62.837,
+      "rdna3_m2048_2pass_tops": 112.7957,
+      "m5u_m2048_1pass_tops": 46.7341,
+      "m5u_m2048_2pass_tops": 69.6401
+    },
+    "iq4_nl": {
+      "label": "GGUF IQ4_NL (4.50)",
+      "total_bpw": 4.5,
+      "rdna_valu_cycles_per_4wt": 10.8,
+      "rdna_valu_cycles_per_wt": 2.7,
+      "m5u_valu_cycles_per_4wt": 9.8,
+      "rescales_per_k4096": 128.0,
+      "rdna2_m2048_1pass_tops": 14.4706,
+      "rdna2_m2048_2pass_tops": 22.0635,
+      "rdna3_m2048_1pass_tops": 62.5587,
+      "rdna3_m2048_2pass_tops": 105.0419,
+      "m5u_m2048_1pass_tops": 39.7702,
+      "m5u_m2048_2pass_tops": 64.607
+    }
+  },
+  "measured_anchors": [
+    {
+      "name": "RDNA3 7900 XTX Qwen4 HI2 v7 3.75 (hix2 #436)",
+      "arch": "gfx1100",
+      "format": "HI2 v7.0 3.75",
+      "prefill_64k_tps": 6034.0,
+      "decode_mtp_tps": 229.9,
+      "decode_c8_tps": 382.2
+    },
+    {
+      "name": "RDNA1 4x V520 FITQ 2.0 persistent mega (hix2 #424)",
+      "arch": "gfx1011",
+      "format": "FITQ 2.0",
+      "decode_speedup_min_pct": 32.0,
+      "decode_speedup_max_pct": 54.0,
+      "itl_256k_delta_ms": -24.0
+    },
+    {
+      "name": "M5 Ultra Qwen4 HI2 v7 3.75 Metal 4 (hix2 #426)",
+      "arch": "Metal 4 NAX",
+      "format": "HI2 v7.0 3.75",
+      "prefill_64k_tps": 2258.7,
+      "prefill_gain_pct": 28.9,
+      "decode_gain_min_pct": 24.0,
+      "decode_gain_max_pct": 30.0
+    },
+    {
+      "name": "Qwen4 160-item paired quality bench (this repo)",
+      "arch": "gfx1030 / Metal 4",
+      "hi2_v6_kld": 0.0432,
+      "fitq2_375_kld": 0.0452,
+      "hi2_v7_375_hix2_kld": 0.0493,
+      "iq4_nl_kld": 0.0327
+    }
+  ]
+}
